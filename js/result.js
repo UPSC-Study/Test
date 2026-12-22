@@ -22,7 +22,8 @@ window.AppResult = {
             <span class="hero-badge">${state.mode === "instant" ? "⚡ Hathohath Practice Complete" : "📝 Exam Result Summary"}</span>
             <h2>${utils.escapeHtml(state.testData.title)}</h2>
             <p>${utils.escapeHtml(state.testData.source || "UPSC Prelims")} • ${utils.escapeHtml(state.testData.subject || "General Studies")} • Time Taken: ${utils.formatTime(timeUsed)}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+            <div class="result-hero-actions">
+              <button class="btn btn-pdf-hero" id="result-pdf-btn">📥 Download PDF</button>
               <button class="btn btn-primary" id="result-retry-btn" style="background:#fff;color:#0f172a;">↺ Reattempt Test</button>
               <button class="btn btn-outline" id="result-home-btn" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28);color:#fff;">⌂ All Tests</button>
             </div>
@@ -63,6 +64,23 @@ window.AppResult = {
           </div>
         </div>
 
+        <!-- Colorful Quick PDF Download Panel -->
+        <div class="pdf-quick-panel">
+          <div class="pdf-qp-info">
+            <div class="pdf-qp-ico">📄</div>
+            <div>
+              <strong>Download Colorful Revision PDF</strong>
+              <span>All • Wrong • Skipped • Right — Only Qs / Answer Key / Full Explanation</span>
+            </div>
+          </div>
+          <div class="pdf-qp-btns">
+            <button type="button" class="qp-pill qp-all" data-pdf-filter="all">📚 All (${stats.totalQuestions})</button>
+            <button type="button" class="qp-pill qp-wrong" data-pdf-filter="wrong" ${stats.wrong === 0 ? "disabled" : ""}>❌ Wrong (${stats.wrong})</button>
+            <button type="button" class="qp-pill qp-skip" data-pdf-filter="skipped" ${stats.skipped === 0 ? "disabled" : ""}>⏭️ Skipped (${stats.skipped})</button>
+            <button type="button" class="qp-pill qp-right" data-pdf-filter="correct" ${stats.correct === 0 ? "disabled" : ""}>✅ Right (${stats.correct})</button>
+          </div>
+        </div>
+
         <div class="review-toolbar">
           <div class="filter-tabs" id="review-filter-tabs">
             <button class="filter-tab active" data-filter="all">All (${stats.totalQuestions})</button>
@@ -70,7 +88,7 @@ window.AppResult = {
             <button class="filter-tab" data-filter="wrong">Wrong (${stats.wrong})</button>
             <button class="filter-tab" data-filter="skipped">Skipped (${stats.skipped})</button>
           </div>
-          <span class="badge badge-primary">Full Bilingual Explanations</span>
+          <button type="button" class="badge badge-primary review-pdf-chip" id="toolbar-pdf-btn">📥 PDF Export</button>
         </div>
 
         <div class="review-list" id="review-list"></div>
@@ -79,6 +97,24 @@ window.AppResult = {
 
     document.getElementById("result-retry-btn").addEventListener("click", onRetry);
     document.getElementById("result-home-btn").addEventListener("click", onBackHome);
+
+    const openPdf = (filter) => {
+      if (window.AppPdfExport) {
+        window.AppPdfExport.openModal(filter);
+      } else {
+        window.AppUtils.showToast("PDF module load nahi hua, page refresh karein.");
+      }
+    };
+
+    document.getElementById("result-pdf-btn").addEventListener("click", () => openPdf(this.currentFilter || "all"));
+    document.getElementById("toolbar-pdf-btn").addEventListener("click", () => openPdf(this.currentFilter || "all"));
+
+    container.querySelectorAll("[data-pdf-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        openPdf(btn.getAttribute("data-pdf-filter"));
+      });
+    });
 
     document.querySelectorAll("#review-filter-tabs .filter-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
