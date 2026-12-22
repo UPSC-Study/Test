@@ -46,21 +46,10 @@
     </div>
 
     <section class="tests-grid" id="tests-grid"></section>
-
-    <section class="card card-pad hidden" id="home-fallback" style="margin-top:20px;">
-      <h3 style="margin-bottom:8px;">Open a Local Test JSON</h3>
-      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">
-        Browser security blocks auto-loading <code>data/tests.json</code> when opened directly via <code>file://</code>. Upload it to GitHub Pages (or run a local server), or select any test JSON file below to start immediately.
-      </p>
-      <div class="upload-zone">
-        <input type="file" id="home-file-input" accept=".json" style="display:none;" />
-        <button class="btn btn-primary" onclick="document.getElementById('home-file-input').click()">Choose day15.json</button>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
-    Built with clean modular architecture for easy future upgrades • GitHub Pages Ready
+    Operation Prelims 2027 • Bilingual UPSC Practice Platform
   </footer>
 
   <script src="js/config.js"></script>
@@ -77,12 +66,13 @@
       const badge = document.getElementById("tests-count-badge");
 
       try {
-        const registry = await window.AppLoader.loadRegistry();
-        if (registry.platformTitle) document.getElementById("platform-title").textContent = registry.platformTitle;
-        if (registry.platformSubtitle) document.getElementById("platform-subtitle").textContent = registry.platformSubtitle;
-
-        const tests = registry.tests || [];
+        const tests = await window.AppLoader.discoverTests();
         badge.textContent = `${tests.length} Test${tests.length === 1 ? "" : "s"}`;
+
+        if (tests.length === 0) {
+          grid.innerHTML = `<div class="card card-pad" style="grid-column:1/-1;text-align:center;color:var(--text-subtle);">Abhi koi test uplabdh nahi hai.</div>`;
+          return;
+        }
 
         grid.innerHTML = tests.map((t) => `
           <article class="card test-card">
@@ -99,35 +89,19 @@
               </div>
             </div>
             <div class="test-card-actions">
-              <a class="btn btn-primary" href="test.html?test=${encodeURIComponent(t.id)}&mode=exam">📝 Exam Mode</a>
-              <a class="btn btn-outline" href="test.html?test=${encodeURIComponent(t.id)}&mode=instant">⚡ Hathohath</a>
+              <a class="btn btn-primary" href="test.html?file=${encodeURIComponent(t.file)}&mode=exam">📝 Exam Mode</a>
+              <a class="btn btn-outline" href="test.html?file=${encodeURIComponent(t.file)}&mode=instant">⚡ Hathohath</a>
             </div>
           </article>
         `).join("");
       } catch (err) {
-        badge.textContent = "Local Mode";
-        document.getElementById("home-fallback").classList.remove("hidden");
+        badge.textContent = "0 Tests";
         grid.innerHTML = `
-          <article class="card test-card">
-            <div>
-              <div class="test-card-top">
-                <span class="badge badge-primary">Day 15</span>
-                <span class="badge badge-accent">Geography &amp; Polity</span>
-              </div>
-              <h3 class="test-card-title">Open Test Runner (day15.json)</h3>
-              <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Click below to open the runner and select <code>data/day15.json</code> when testing offline.</p>
-            </div>
-            <div class="test-card-actions">
-              <a class="btn btn-primary" href="test.html?mode=exam">📝 Exam Mode</a>
-              <a class="btn btn-outline" href="test.html?mode=instant">⚡ Hathohath</a>
-            </div>
-          </article>
+          <div class="card card-pad" style="grid-column:1/-1;text-align:center;">
+            <h3 style="margin-bottom:6px;">Tests load nahi ho paye</h3>
+            <p style="font-size:13.5px;color:var(--text-muted);">Kripya kuch der baad page refresh karein.</p>
+          </div>
         `;
-        document.getElementById("home-file-input").addEventListener("change", (e) => {
-          if (e.target.files?.[0]) {
-            window.location.href = "test.html?mode=exam";
-          }
-        });
       }
     })();
   </script>
