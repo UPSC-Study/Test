@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/setup.css" />
   <link rel="stylesheet" href="css/result.css" />
 </head>
 <body>
@@ -19,7 +20,7 @@
       <a href="index.html" class="brand" title="Back to all tests">
         <div class="brand-icon">UP</div>
         <div class="brand-text">
-          <span class="brand-title" id="nav-test-title">UPSC Prelims Test</span>
+          <span class="brand-title" id="nav-test-title">Operation Prelims 2027</span>
           <span class="brand-subtitle">← All Tests</span>
         </div>
       </a>
@@ -46,41 +47,114 @@
     </div>
   </header>
 
-  <!-- 1. Setup / Mode Selection View -->
-  <section id="setup-view" class="setup-container hidden">
-    <div class="card card-pad">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-        <span class="badge badge-primary" id="setup-subject">General Studies</span>
-        <span class="badge badge-accent">UPSC Prelims Pattern</span>
+  <!-- 1. Attractive Setup / Mode Selection View -->
+  <section id="setup-view" class="setup-stage hidden">
+    <div class="setup-sheet">
+      <!-- Gradient Banner -->
+      <div class="setup-banner">
+        <img src="images/hero-upsc.png" alt="Ashoka Lion Capital" class="setup-banner-bg" />
+        <div class="setup-banner-scrim"></div>
+        <img src="images/upsc-books.png" alt="UPSC Books" class="setup-banner-thumb" />
+        <div class="setup-banner-body">
+          <div class="setup-pill-row">
+            <span class="setup-pill-subj">🌐 <span id="setup-subject">Geography &amp; Polity</span></span>
+            <span class="setup-pill-pat">🎯 UPSC Prelims Pattern</span>
+          </div>
+          <h1 id="setup-title">Loading Test...</h1>
+        </div>
       </div>
-      <h1 id="setup-title" style="font-size:clamp(20px,3vw,26px);line-height:1.4;margin-bottom:8px;">Loading Test...</h1>
 
-      <div class="rules-box">
-        <div class="rule-item">Questions<strong id="setup-qcount">—</strong></div>
-        <div class="rule-item">Time Limit<strong id="setup-duration">—</strong></div>
-        <div class="rule-item">Total Marks<strong id="setup-maxmarks">—</strong></div>
-        <div class="rule-item">Marking Scheme<strong id="setup-marking">+2 / −0.67</strong></div>
+      <!-- 4 Pastel Stat Cards -->
+      <div class="setup-stats-row">
+        <div class="setup-stat-card sc-blue">
+          <div class="stat-ico">📋</div>
+          <div>
+            <span>Questions</span>
+            <strong id="setup-qcount">—</strong>
+          </div>
+        </div>
+        <div class="setup-stat-card sc-green">
+          <div class="stat-ico">⏱️</div>
+          <div>
+            <span>Time Limit</span>
+            <strong id="setup-duration">—</strong>
+          </div>
+        </div>
+        <div class="setup-stat-card sc-amber">
+          <div class="stat-ico">🏆</div>
+          <div>
+            <span>Total Marks</span>
+            <strong id="setup-maxmarks">—</strong>
+          </div>
+        </div>
+        <div class="setup-stat-card sc-pink">
+          <div class="stat-ico">🎯</div>
+          <div>
+            <span>Marking Scheme</span>
+            <strong id="setup-marking">+2 / −0.67</strong>
+          </div>
+        </div>
       </div>
 
-      <h3 style="font-size:15px;font-weight:800;margin-bottom:6px;">Choose Test Mode / मोड चुनें</h3>
-      <div class="mode-grid">
-        <button type="button" class="mode-option selected" data-mode="exam">
-          <h3>📝 Exam Mode (Result After Finish)</h3>
-          <p>Real UPSC exam feel. Answers are saved silently without showing results. Full scorecard &amp; explanations appear after clicking <strong>Finish</strong>.</p>
+      <!-- Centered Choose Mode Divider -->
+      <div class="mode-divider">
+        <span class="mode-divider-pill">⚙️ Choose Test Mode / मोड चुनें</span>
+      </div>
+
+      <!-- 2 Attractive Mode Cards -->
+      <div class="setup-modes-grid">
+        <button type="button" class="mode-option fancy-mode exam-card selected" data-mode="exam">
+          <span class="mode-radio">✓</span>
+          <div class="mode-svg-box">
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="9" y="8" width="26" height="34" rx="5" fill="#fff" stroke="#2563eb" stroke-width="3"/>
+              <rect x="16" y="4" width="12" height="7" rx="3" fill="#2563eb"/>
+              <path d="M15 20l2.5 2.5L22 18" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M25 20h5" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M15 28l2.5 2.5L22 26" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M25 28h5" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M31 37l9-9-3-3-9 9v3h3z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="mode-badge-exam">📝 Exam Mode (Result After Finish)</span>
+            <p>Real UPSC exam feel. Answers are saved silently without showing results. Full scorecard &amp; explanations appear after clicking <strong style="color:#1d4ed8;">Finish</strong>.</p>
+          </div>
         </button>
-        <button type="button" class="mode-option" data-mode="instant">
-          <h3>⚡ Hathohath Mode (Instant Feedback)</h3>
-          <p>Practice mode. See immediately if your selected option is <strong>Right or Wrong</strong> along with the full English + Hindi explanation right below.</p>
+
+        <button type="button" class="mode-option fancy-mode instant-card" data-mode="instant">
+          <span class="mode-radio">✓</span>
+          <div class="mode-svg-box">
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="7" y="10" width="34" height="24" rx="4" fill="#fff" stroke="#6366f1" stroke-width="3"/>
+              <path d="M4 37h40" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="17" cy="19" r="4" fill="#16a34a"/>
+              <path d="M15.2 19l1.3 1.3L19 17.7" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 19h10" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="17" cy="28" r="4" fill="#ef4444"/>
+              <path d="M15.5 26.5l3 3m0-3l-3 3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M24 28h10" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="mode-badge-instant">⚡ Hathohath Mode (Instant Feedback)</span>
+            <p>Practice mode. See immediately if your selected option is <strong style="color:#16a34a;">Right</strong> or <strong style="color:#dc2626;">Wrong</strong> along with the full English + Hindi explanation right below.</p>
+          </div>
         </button>
       </div>
 
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
-        <button type="button" class="btn btn-primary btn-lg" id="start-test-btn">Start Test →</button>
+      <!-- Start Test Button -->
+      <div class="setup-cta-wrap">
+        <span class="sparkle-burst">彡</span>
+        <button type="button" class="btn-start-hero" id="start-test-btn">▶ Start Test →</button>
+        <span class="sparkle-burst" style="transform:scaleX(-1);">彡</span>
         <button type="button" class="btn btn-outline btn-lg hidden" id="resume-test-btn">↺ Resume Saved Attempt</button>
       </div>
-      <p style="font-size:12px;color:var(--text-subtle);margin-top:14px;">
-        Shortcuts: Press <code>A</code> <code>B</code> <code>C</code> <code>D</code> to select an option, and <code>←</code> / <code>→</code> arrow keys to navigate.
-      </p>
+
+      <!-- Keyboard Shortcuts Bar -->
+      <div class="shortcuts-bar">
+        ⌨️ <strong>Shortcuts:</strong> Press <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> to select an option, and <kbd>←</kbd> / <kbd>→</kbd> arrow keys to navigate.
+      </div>
     </div>
   </section>
 
@@ -137,11 +211,11 @@
   <!-- 3. Result & Review View -->
   <section id="result-view" class="hidden"></section>
 
-  <!-- 4. Clean Error View (No Student Upload Button) -->
-  <section id="error-view" class="setup-container hidden">
-    <div class="card card-pad" style="text-align:center;">
+  <!-- 4. Clean Error View -->
+  <section id="error-view" class="setup-stage hidden">
+    <div class="setup-sheet" style="text-align:center;padding:42px 24px;">
       <h2 style="margin-bottom:8px;">Test Load Nahi Ho Paya</h2>
-      <p id="error-msg" style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;"></p>
+      <p id="error-msg" style="font-size:14px;color:var(--text-muted);margin-bottom:18px;"></p>
       <a href="index.html" class="btn btn-primary">← Back to All Tests</a>
     </div>
   </section>
