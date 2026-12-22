@@ -1,0 +1,391 @@
+/* ============================================
+   ATTRACTIVE QUIZ RUNNER STYLES (test.html)
+   Dedicated module keeping components.css clean
+   ============================================ */
+
+/* Soft Lavender-Blue Gradient Canvas behind Runner */
+body.runner-active {
+  background: linear-gradient(135deg, #c7d2fe 0%, #e0e7ff 38%, #f3e8ff 72%, #dbeafe 100%);
+  background-attachment: fixed;
+}
+
+[data-theme="dark"] body.runner-active {
+  background: linear-gradient(135deg, #0b1120 0%, #111b36 55%, #191638 100%);
+}
+
+/* Main Runner Cards */
+.runner-container .card {
+  border-radius: 20px;
+  border: 1.5px solid #e0e7ff;
+  box-shadow: 0 14px 36px rgba(55, 48, 163, 0.1);
+}
+
+[data-theme="dark"] .runner-container .card {
+  border-color: var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Question Header Badges */
+.q-number-pill {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #4338ca, #7c3aed);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);
+}
+
+.mode-pill-runner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 5px 13px;
+  border-radius: var(--radius-full);
+}
+
+.mode-pill-runner.exam {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+[data-theme="dark"] .mode-pill-runner {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+[data-theme="dark"] .mode-pill-runner.exam {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.q-marks .mark-pos {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+.q-marks .mark-neg {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+/* Topbar Timer & Finish Pill Polish */
+.timer-pill {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+  color: #3730a3;
+}
+
+[data-theme="dark"] .timer-pill {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: rgba(129, 140, 248, 0.4);
+  color: #e0e7ff;
+}
+
+/* Q. Section Blocks (English / Hindi) */
+.q-lang-section {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.q-lang-section.hindi-sec {
+  padding-top: 14px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+[data-theme="dark"] .q-lang-section.hindi-sec {
+  border-top-color: var(--border-strong);
+}
+
+.q-badge-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  flex-shrink: 0;
+  margin-top: 2px;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.28);
+}
+
+.q-badge-dot.hi {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+}
+
+.q-intro-line {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.q-stmt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.q-stmt-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.q-stmt-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #93c5fd;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+[data-theme="dark"] .q-stmt-num {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+}
+
+.q-stmt-label {
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+[data-theme="dark"] .q-stmt-label {
+  color: #93c5fd;
+}
+
+/* Soft Lavender Prompt Strip */
+.q-prompt-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, #ede9fe 0%, #f3e8ff 100%);
+  border: 1px solid #ddd6fe;
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1e1b4b;
+  margin-top: 6px;
+}
+
+[data-theme="dark"] .q-prompt-pill {
+  background: rgba(99, 102, 241, 0.22);
+  border-color: rgba(129, 140, 248, 0.35);
+  color: #e0e7ff;
+}
+
+.q-prompt-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #6d28d9;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Smart Options Grid (4-col for short, 2-col for long) */
+.options-list.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.options-list.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.option-btn {
+  border-radius: 14px;
+  padding: 13px 14px;
+  align-items: center;
+  position: relative;
+  border-width: 1.8px;
+}
+
+.option-btn.correct {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  box-shadow: 0 6px 14px rgba(22, 163, 74, 0.14);
+}
+
+.option-btn.wrong {
+  border-color: #dc2626;
+  background: #fef2f2;
+  box-shadow: 0 6px 14px rgba(220, 38, 38, 0.14);
+}
+
+[data-theme="dark"] .option-btn.correct {
+  background: rgba(22, 163, 74, 0.2);
+}
+
+[data-theme="dark"] .option-btn.wrong {
+  background: rgba(220, 38, 38, 0.2);
+}
+
+.opt-status-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.opt-status-icon.ok { background: #16a34a; }
+.opt-status-icon.err { background: #dc2626; }
+
+/* Explanation Box with Green Conclusion Strip */
+.explanation-box {
+  border-radius: 16px;
+  border: 1.5px solid #cbd5e1;
+  border-left-width: 5px;
+  padding: 16px 18px;
+}
+
+.explanation-box.is-correct {
+  border-color: #86efac;
+  border-left-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.explanation-box.is-wrong {
+  border-color: #fca5a5;
+  border-left-color: #dc2626;
+  background: #fef2f2;
+}
+
+[data-theme="dark"] .explanation-box.is-correct {
+  background: rgba(22, 163, 74, 0.14);
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
+[data-theme="dark"] .explanation-box.is-wrong {
+  background: rgba(220, 38, 38, 0.14);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.exp-conclusion {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #14532d;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+[data-theme="dark"] .exp-conclusion {
+  background: rgba(22, 163, 74, 0.28);
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #bbf7d0;
+}
+
+/* Question Palette Finish Button */
+#sidebar-finish-btn {
+  background: linear-gradient(135deg, #4338ca, #7c3aed);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 14.5px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.32);
+}
+
+#sidebar-finish-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* Palette Button Polish */
+.pal-btn {
+  border-radius: 9px;
+  font-weight: 800;
+}
+
+.pal-btn.instant-correct,
+.pal-btn.answered {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.pal-btn.instant-wrong {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.pal-btn.current {
+  outline: 3px solid #4f46e5;
+  outline-offset: 1px;
+}
+
+/* Responsive Option Grids */
+@media (max-width: 1100px) {
+  .options-list.grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .options-list.grid-4,
+  .options-list.grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .q-lang-section {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .q-badge-dot {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+}
