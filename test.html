@@ -50,7 +50,7 @@
   <section id="setup-view" class="setup-container hidden">
     <div class="card card-pad">
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-        <span class="badge badge-primary" id="setup-subject">Geography &amp; Polity</span>
+        <span class="badge badge-primary" id="setup-subject">General Studies</span>
         <span class="badge badge-accent">UPSC Prelims Pattern</span>
       </div>
       <h1 id="setup-title" style="font-size:clamp(20px,3vw,26px);line-height:1.4;margin-bottom:8px;">Loading Test...</h1>
@@ -90,7 +90,7 @@
       <div class="card card-pad">
         <div class="q-header">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="q-number" id="q-number-label">Question 1 of 40</span>
+            <span class="q-number" id="q-number-label">Question 1</span>
             <span class="badge badge-primary" id="runner-mode-badge">📝 Exam Mode</span>
           </div>
           <div class="q-marks" id="q-marks-label">
@@ -137,19 +137,12 @@
   <!-- 3. Result & Review View -->
   <section id="result-view" class="hidden"></section>
 
-  <!-- 4. Fallback Upload View (for direct file:// offline double-click) -->
-  <section id="fallback-view" class="setup-container hidden">
-    <div class="card card-pad">
-      <h2 style="margin-bottom:8px;">Load Test JSON Manually</h2>
-      <p id="fallback-error-msg" style="font-size:13.5px;color:var(--text-muted);"></p>
-      <div class="upload-zone">
-        <p style="font-size:14px;font-weight:700;margin-bottom:10px;">Select your test JSON file (e.g. <code>data/day15.json</code> or <code>day16.json</code>)</p>
-        <input type="file" id="fallback-file-input" accept=".json" style="display:none;" />
-        <button type="button" class="btn btn-primary" onclick="document.getElementById('fallback-file-input').click()">Choose JSON File</button>
-      </div>
-      <p style="font-size:12.5px;color:var(--text-subtle);margin-top:14px;">
-        On GitHub Pages (<code>https://upsc-study.github.io/Test/</code>), JSON files load automatically without choosing a file.
-      </p>
+  <!-- 4. Clean Error View (No Student Upload Button) -->
+  <section id="error-view" class="setup-container hidden">
+    <div class="card card-pad" style="text-align:center;">
+      <h2 style="margin-bottom:8px;">Test Load Nahi Ho Paya</h2>
+      <p id="error-msg" style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;"></p>
+      <a href="index.html" class="btn btn-primary">← Back to All Tests</a>
     </div>
   </section>
 
@@ -171,7 +164,7 @@
     </div>
   </div>
 
-  <!-- Modular JavaScript Engine (each file has 1 clear role) -->
+  <!-- Modular JavaScript Engine -->
   <script src="js/config.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/state.js"></script>
