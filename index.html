@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC Prelims Test Series — Operation Prelims 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">UP</div>
+        <div class="brand-text">
+          <span class="brand-title" id="platform-title">UPSC Prelims Test Series</span>
+          <span class="brand-subtitle" id="platform-subtitle">Operation Prelims 2027 • Bilingual Practice</span>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle theme" title="Toggle Dark/Light Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-container">
+    <section class="hero-banner">
+      <span class="hero-badge">🎯 Operation Prelims 2027</span>
+      <h1>UPSC Prelims Bilingual Mock Tests</h1>
+      <p>Practice in <strong>Hathohath Mode</strong> (instant answer &amp; explanation) or <strong>Exam Mode</strong> (result after finish) with official UPSC negative marking, countdown timer, and detailed bilingual review.</p>
+      <div class="hero-meta-grid">
+        <div class="hero-meta-pill">✔ English + हिंदी Bilingual</div>
+        <div class="hero-meta-pill">⚖ Marking: +2 / −0.67</div>
+        <div class="hero-meta-pill">⏱ Countdown Timer (Ulta Ginti)</div>
+        <div class="hero-meta-pill">⚡ Hathohath &amp; Exam Modes</div>
+      </div>
+    </section>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
+      <h2 style="font-size:19px;font-weight:800;">Available Tests</h2>
+      <span class="badge badge-primary" id="tests-count-badge">Loading...</span>
+    </div>
+
+    <section class="tests-grid" id="tests-grid"></section>
+
+    <section class="card card-pad hidden" id="home-fallback" style="margin-top:20px;">
+      <h3 style="margin-bottom:8px;">Open a Local Test JSON</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px;">
+        Browser security blocks auto-loading <code>data/tests.json</code> when opened directly via <code>file://</code>. Upload it to GitHub Pages (or run a local server), or select any test JSON file below to start immediately.
+      </p>
+      <div class="upload-zone">
+        <input type="file" id="home-file-input" accept=".json" style="display:none;" />
+        <button class="btn btn-primary" onclick="document.getElementById('home-file-input').click()">Choose day15.json</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Built with clean modular architecture for easy future upgrades • GitHub Pages Ready
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/loader.js"></script>
+  <script>
+    (async function () {
+      window.AppUtils.initTheme();
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        window.AppUtils.toggleTheme();
+      });
+
+      const grid = document.getElementById("tests-grid");
+      const badge = document.getElementById("tests-count-badge");
+
+      try {
+        const registry = await window.AppLoader.loadRegistry();
+        if (registry.platformTitle) document.getElementById("platform-title").textContent = registry.platformTitle;
+        if (registry.platformSubtitle) document.getElementById("platform-subtitle").textContent = registry.platformSubtitle;
+
+        const tests = registry.tests || [];
+        badge.textContent = `${tests.length} Test${tests.length === 1 ? "" : "s"}`;
+
+        grid.innerHTML = tests.map((t) => `
+          <article class="card test-card">
+            <div>
+              <div class="test-card-top">
+                <span class="badge badge-primary">${window.AppUtils.escapeHtml(t.day || "Test")}</span>
+                <span class="badge badge-accent">${window.AppUtils.escapeHtml(t.subject || "GS")}</span>
+              </div>
+              <h3 class="test-card-title">${window.AppUtils.escapeHtml(t.title)}</h3>
+              <div class="test-card-meta">
+                <span>📋 ${t.questionsCount || "?"} Qs</span>
+                <span>⏱ ${t.durationMinutes || "?"} Min</span>
+                <span>🎯 ${(t.questionsCount || 0) * window.APP_CONFIG.scoring.correctMarks} Marks</span>
+              </div>
+            </div>
+            <div class="test-card-actions">
+              <a class="btn btn-primary" href="test.html?test=${encodeURIComponent(t.id)}&mode=exam">📝 Exam Mode</a>
+              <a class="btn btn-outline" href="test.html?test=${encodeURIComponent(t.id)}&mode=instant">⚡ Hathohath</a>
+            </div>
+          </article>
+        `).join("");
+      } catch (err) {
+        badge.textContent = "Local Mode";
+        document.getElementById("home-fallback").classList.remove("hidden");
+        grid.innerHTML = `
+          <article class="card test-card">
+            <div>
+              <div class="test-card-top">
+                <span class="badge badge-primary">Day 15</span>
+                <span class="badge badge-accent">Geography &amp; Polity</span>
+              </div>
+              <h3 class="test-card-title">Open Test Runner (day15.json)</h3>
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Click below to open the runner and select <code>data/day15.json</code> when testing offline.</p>
+            </div>
+            <div class="test-card-actions">
+              <a class="btn btn-primary" href="test.html?mode=exam">📝 Exam Mode</a>
+              <a class="btn btn-outline" href="test.html?mode=instant">⚡ Hathohath</a>
+            </div>
+          </article>
+        `;
+        document.getElementById("home-file-input").addEventListener("change", (e) => {
+          if (e.target.files?.[0]) {
+            window.location.href = "test.html?mode=exam";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

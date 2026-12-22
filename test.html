@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC Prelims Test Runner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/result.css" />
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand" title="Back to all tests">
+        <div class="brand-icon">UP</div>
+        <div class="brand-text">
+          <span class="brand-title" id="nav-test-title">UPSC Prelims Test</span>
+          <span class="brand-subtitle">← All Tests</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <!-- Bilingual Switcher -->
+        <div class="segmented" id="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="both" class="active">Both</button>
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="hi">हिंदी</button>
+        </div>
+
+        <!-- Countdown Timer (Ulta Ginti) -->
+        <div class="timer-pill hidden" id="timer-pill">
+          <span>⏱</span>
+          <span id="timer-display">48:00</span>
+          <button type="button" id="timer-pause-btn" title="Pause Timer" style="font-size:13px;color:inherit;">⏸</button>
+        </div>
+
+        <button type="button" class="btn btn-outline btn-sm palette-toggle-btn hidden" id="palette-toggle-btn">☰ Qs</button>
+        <button type="button" class="btn btn-danger btn-sm hidden" id="finish-btn">Finish</button>
+        <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Setup / Mode Selection View -->
+  <section id="setup-view" class="setup-container hidden">
+    <div class="card card-pad">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <span class="badge badge-primary" id="setup-subject">Geography &amp; Polity</span>
+        <span class="badge badge-accent">UPSC Prelims Pattern</span>
+      </div>
+      <h1 id="setup-title" style="font-size:clamp(20px,3vw,26px);line-height:1.4;margin-bottom:8px;">Loading Test...</h1>
+
+      <div class="rules-box">
+        <div class="rule-item">Questions<strong id="setup-qcount">—</strong></div>
+        <div class="rule-item">Time Limit<strong id="setup-duration">—</strong></div>
+        <div class="rule-item">Total Marks<strong id="setup-maxmarks">—</strong></div>
+        <div class="rule-item">Marking Scheme<strong id="setup-marking">+2 / −0.67</strong></div>
+      </div>
+
+      <h3 style="font-size:15px;font-weight:800;margin-bottom:6px;">Choose Test Mode / मोड चुनें</h3>
+      <div class="mode-grid">
+        <button type="button" class="mode-option selected" data-mode="exam">
+          <h3>📝 Exam Mode (Result After Finish)</h3>
+          <p>Real UPSC exam feel. Answers are saved silently without showing results. Full scorecard &amp; explanations appear after clicking <strong>Finish</strong>.</p>
+        </button>
+        <button type="button" class="mode-option" data-mode="instant">
+          <h3>⚡ Hathohath Mode (Instant Feedback)</h3>
+          <p>Practice mode. See immediately if your selected option is <strong>Right or Wrong</strong> along with the full English + Hindi explanation right below.</p>
+        </button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
+        <button type="button" class="btn btn-primary btn-lg" id="start-test-btn">Start Test →</button>
+        <button type="button" class="btn btn-outline btn-lg hidden" id="resume-test-btn">↺ Resume Saved Attempt</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-subtle);margin-top:14px;">
+        Shortcuts: Press <code>A</code> <code>B</code> <code>C</code> <code>D</code> to select an option, and <code>←</code> / <code>→</code> arrow keys to navigate.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. Active Test Runner View -->
+  <main id="runner-view" class="runner-container hidden">
+    <section class="question-column">
+      <div class="card card-pad">
+        <div class="q-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="q-number" id="q-number-label">Question 1 of 40</span>
+            <span class="badge badge-primary" id="runner-mode-badge">📝 Exam Mode</span>
+          </div>
+          <div class="q-marks" id="q-marks-label">
+            <span class="mark-pos">+2</span>
+            <span class="mark-neg">-0.67</span>
+          </div>
+        </div>
+
+        <div id="q-body"></div>
+        <div class="options-list" id="options-list"></div>
+        <div id="instant-explanation" class="hidden"></div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+
+        <div class="q-footer">
+          <div class="q-footer-group">
+            <button type="button" class="btn btn-outline" id="prev-btn">← Prev</button>
+            <button type="button" class="btn btn-review" id="review-btn">☆ Mark Review</button>
+            <button type="button" class="btn btn-ghost" id="clear-btn">Clear</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="next-btn">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Question Palette Sidebar -->
+    <div class="palette-backdrop" id="palette-backdrop"></div>
+    <aside class="sidebar-column" id="sidebar-column">
+      <div class="card palette-card">
+        <div class="palette-header">
+          <h3>Question Palette</h3>
+          <button type="button" class="icon-btn palette-toggle-btn" id="palette-close-btn" style="width:30px;height:30px;font-size:14px;">✕</button>
+        </div>
+        <div id="palette-summary" style="font-size:12.5px;font-weight:700;color:var(--text-muted);"></div>
+        <div class="palette-grid" id="palette-grid"></div>
+        <div class="legend-grid" id="palette-legend"></div>
+        <button type="button" class="btn btn-success" id="sidebar-finish-btn" style="width:100%;margin-top:16px;">✔ Finish &amp; Show Result</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 3. Result & Review View -->
+  <section id="result-view" class="hidden"></section>
+
+  <!-- 4. Fallback Upload View (for direct file:// offline double-click) -->
+  <section id="fallback-view" class="setup-container hidden">
+    <div class="card card-pad">
+      <h2 style="margin-bottom:8px;">Load Test JSON Manually</h2>
+      <p id="fallback-error-msg" style="font-size:13.5px;color:var(--text-muted);"></p>
+      <div class="upload-zone">
+        <p style="font-size:14px;font-weight:700;margin-bottom:10px;">Select your test JSON file (e.g. <code>data/day15.json</code> or <code>day16.json</code>)</p>
+        <input type="file" id="fallback-file-input" accept=".json" style="display:none;" />
+        <button type="button" class="btn btn-primary" onclick="document.getElementById('fallback-file-input').click()">Choose JSON File</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-subtle);margin-top:14px;">
+        On GitHub Pages (<code>https://upsc-study.github.io/Test/</code>), JSON files load automatically without choosing a file.
+      </p>
+    </div>
+  </section>
+
+  <!-- Submit Confirmation Modal -->
+  <div class="modal-overlay hidden" id="submit-modal">
+    <div class="modal-box">
+      <h3>Submit Test?</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);">Review your progress before finishing the test.</p>
+      <div class="modal-stats">
+        <div class="modal-stat"><strong id="modal-total">0</strong><span>Total Qs</span></div>
+        <div class="modal-stat"><strong id="modal-answered" style="color:var(--success)">0</strong><span>Answered</span></div>
+        <div class="modal-stat"><strong id="modal-unattempted" style="color:var(--danger)">0</strong><span>Unattempted</span></div>
+        <div class="modal-stat"><strong id="modal-review" style="color:var(--review)">0</strong><span>Marked Review</span></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="modal-cancel-btn">Continue Test</button>
+        <button type="button" class="btn btn-success" id="modal-confirm-btn">Finish &amp; Show Result</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular JavaScript Engine (each file has 1 clear role) -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/palette.js"></script>
+  <script src="js/result.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
