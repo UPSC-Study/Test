@@ -2,17 +2,17 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>UPSC Prelims Test Runner</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/setup.css" />
-  <link rel="stylesheet" href="css/runner.css" />
-  <link rel="stylesheet" href="css/result.css" />
+  <link rel="stylesheet" href="css/variables.css?v=2" />
+  <link rel="stylesheet" href="css/layout.css?v=2" />
+  <link rel="stylesheet" href="css/components.css?v=2" />
+  <link rel="stylesheet" href="css/setup.css?v=2" />
+  <link rel="stylesheet" href="css/runner.css?v=2" />
+  <link rel="stylesheet" href="css/result.css?v=2" />
 </head>
 <body>
   <!-- Sticky Top Bar -->
@@ -27,14 +27,12 @@
       </a>
 
       <div class="topbar-actions">
-        <!-- Bilingual Switcher -->
         <div class="segmented" id="lang-switcher" role="group" aria-label="Language switcher">
           <button type="button" data-lang="both" class="active">Both</button>
           <button type="button" data-lang="en">EN</button>
           <button type="button" data-lang="hi">हिंदी</button>
         </div>
 
-        <!-- Countdown Timer (Ulta Ginti) -->
         <div class="timer-pill hidden" id="timer-pill">
           <span>⏱</span>
           <span id="timer-display">48:00</span>
@@ -48,7 +46,7 @@
     </div>
   </header>
 
-  <!-- 1. Attractive Setup / Mode Selection View -->
+  <!-- 1. Setup / Mode Selection View -->
   <section id="setup-view" class="setup-stage hidden">
     <div class="setup-sheet">
       <div class="setup-banner">
@@ -187,7 +185,6 @@
       </div>
     </section>
 
-    <!-- Question Palette Sidebar -->
     <div class="palette-backdrop" id="palette-backdrop"></div>
     <aside class="sidebar-column" id="sidebar-column">
       <div class="card palette-card">
@@ -203,10 +200,8 @@
     </aside>
   </main>
 
-  <!-- 3. Result & Review View -->
   <section id="result-view" class="hidden"></section>
 
-  <!-- 4. Clean Error View -->
   <section id="error-view" class="setup-stage hidden">
     <div class="setup-sheet" style="text-align:center;padding:42px 24px;">
       <h2 style="margin-bottom:8px;">Test Load Nahi Ho Paya</h2>
@@ -215,7 +210,6 @@
     </div>
   </section>
 
-  <!-- Submit Confirmation Modal -->
   <div class="modal-overlay hidden" id="submit-modal">
     <div class="modal-box">
       <h3>Submit Test?</h3>
@@ -233,15 +227,14 @@
     </div>
   </div>
 
-  <!-- Modular JavaScript Engine -->
-  <script src="js/config.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/loader.js"></script>
-  <script src="js/timer.js"></script>
-  <script src="js/renderer.js"></script>
-  <script src="js/palette.js"></script>
-  <script src="js/result.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/utils.js?v=2"></script>
+  <script src="js/state.js?v=2"></script>
+  <script src="js/loader.js?v=2"></script>
+  <script src="js/timer.js?v=2"></script>
+  <script src="js/renderer.js?v=2"></script>
+  <script src="js/palette.js?v=2"></script>
+  <script src="js/result.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>
