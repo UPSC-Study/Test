@@ -10,46 +10,140 @@
   <link rel="stylesheet" href="css/variables.css" />
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/home.css" />
 </head>
 <body>
+  <!-- Sticky Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
       <a href="index.html" class="brand">
         <div class="brand-icon">UP</div>
         <div class="brand-text">
-          <span class="brand-title" id="platform-title">UPSC Prelims Test Series</span>
-          <span class="brand-subtitle" id="platform-subtitle">Operation Prelims 2027 • Bilingual Practice</span>
+          <span class="brand-title">UPSC Prelims Test Series</span>
+          <span class="brand-subtitle">Operation Prelims 2027 • Bilingual Practice</span>
         </div>
       </a>
+
+      <nav class="home-nav" aria-label="Primary navigation">
+        <a href="index.html" class="active">🏠 Home</a>
+        <a href="#available-tests">📋 Tests</a>
+        <a href="#features">📚 Syllabus</a>
+        <a href="#features">📊 Analysis</a>
+        <a href="#about-footer">ℹ️ About</a>
+      </nav>
+
       <div class="topbar-actions">
         <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle theme" title="Toggle Dark/Light Mode">🌙</button>
       </div>
     </div>
   </header>
 
-  <main class="home-container">
-    <section class="hero-banner">
-      <span class="hero-badge">🎯 Operation Prelims 2027</span>
-      <h1>UPSC Prelims Bilingual Mock Tests</h1>
-      <p>Practice in <strong>Hathohath Mode</strong> (instant answer &amp; explanation) or <strong>Exam Mode</strong> (result after finish) with official UPSC negative marking, countdown timer, and detailed bilingual review.</p>
-      <div class="hero-meta-grid">
-        <div class="hero-meta-pill">✔ English + हिंदी Bilingual</div>
-        <div class="hero-meta-pill">⚖ Marking: +2 / −0.67</div>
-        <div class="hero-meta-pill">⏱ Countdown Timer (Ulta Ginti)</div>
-        <div class="hero-meta-pill">⚡ Hathohath &amp; Exam Modes</div>
+  <main class="home-shell">
+    <!-- Hero Banner -->
+    <section class="upsc-hero">
+      <img src="images/hero-upsc.png" alt="Ashoka Lion Capital and Parliament" class="upsc-hero-bg" />
+      <div class="upsc-hero-scrim"></div>
+
+      <div class="hero-seal">
+        <span>UPSC</span>
+        <small>CSE</small>
+        <span>2027</span>
+      </div>
+
+      <div class="upsc-hero-content">
+        <span class="upsc-hero-badge">🎯 Operation Prelims 2027</span>
+        <h1>UPSC Prelims Bilingual<span>Mock Tests</span></h1>
+        <p>Practice in <strong>Hathohath Mode</strong> (instant answer &amp; explanation) or <strong>Exam Mode</strong> (result after finish) with official UPSC negative marking, countdown timer, and detailed bilingual review.</p>
+      </div>
+
+      <div class="hero-pills-row">
+        <div class="glass-pill">
+          <span class="pill-icon pill-green">✔</span>
+          <span>English + हिंदी<br />Bilingual</span>
+        </div>
+        <div class="glass-pill">
+          <span class="pill-icon pill-purple">⚖</span>
+          <span>Marking:<br />+2 / −0.67</span>
+        </div>
+        <div class="glass-pill">
+          <span class="pill-icon pill-blue">⏱</span>
+          <span>Countdown Timer<br />(Ulta Ginti)</span>
+        </div>
+        <div class="glass-pill">
+          <span class="pill-icon pill-amber">⚡</span>
+          <span>Hathohath &amp;<br />Exam Modes</span>
+        </div>
       </div>
     </section>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
-      <h2 style="font-size:19px;font-weight:800;">Available Tests</h2>
-      <span class="badge badge-primary" id="tests-count-badge">Loading...</span>
-    </div>
+    <!-- Available Tests Section -->
+    <section id="available-tests">
+      <div class="section-head">
+        <h2>📖 Available Tests</h2>
+        <span class="count-chip" id="tests-count-badge">Loading...</span>
+      </div>
 
-    <section class="tests-grid" id="tests-grid"></section>
+      <div class="showcase-grid" id="showcase-grid">
+        <!-- Dynamic Test Card(s) inserted here -->
+        <div class="showcase-test-card" id="tests-loading-card">
+          <p style="color:var(--text-subtle);font-weight:600;">Tests load ho rahe hain...</p>
+        </div>
+
+        <!-- Static Highlights Card with 3D Books Illustration -->
+        <aside class="highlights-card" id="highlights-card">
+          <img src="images/upsc-books.png" alt="UPSC Preparation Books and Checklist" class="highlights-img" />
+          <ul class="highlights-list">
+            <li><span class="chk-dot">✔</span><span>Bilingual (English + हिंदी) प्रश्न</span></li>
+            <li><span class="chk-dot">✔</span><span>UPSC Prelims Pattern</span></li>
+            <li><span class="chk-dot">✔</span><span>Negative Marking (+2 / −0.67)</span></li>
+            <li><span class="chk-dot">✔</span><span>Detailed Explanation</span></li>
+            <li><span class="chk-dot">✔</span><span>Performance Analysis</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="extra-tests-grid hidden" id="extra-tests-grid"></div>
+    </section>
+
+    <!-- 4 Pastel Feature Tiles -->
+    <section class="features-strip" id="features">
+      <div class="feature-tile tile-blue">
+        <span class="tile-icon">🎯</span>
+        <h3>Daily Tests</h3>
+        <p>नियत अध्ययन योजना के अनुसार दैनिक टेस्ट</p>
+      </div>
+      <div class="feature-tile tile-green">
+        <span class="tile-icon">📊</span>
+        <h3>Performance</h3>
+        <p>स्कोर, रैंक और विस्तृत विश्लेषण</p>
+      </div>
+      <div class="feature-tile tile-amber">
+        <span class="tile-icon">📚</span>
+        <h3>Bilingual Practice</h3>
+        <p>English + हिंदी में UPSC स्तर के प्रश्न</p>
+      </div>
+      <div class="feature-tile tile-pink">
+        <span class="tile-icon">🚀</span>
+        <h3>Prelims 2027</h3>
+        <p>लक्ष्य : UPSC CSE Prelims 2027</p>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    Operation Prelims 2027 • Bilingual UPSC Practice Platform
+  <!-- Deep Navy Quote Footer -->
+  <footer class="upsc-footer" id="about-footer">
+    <div class="upsc-footer-inner">
+      <div class="brand">
+        <div class="brand-icon" style="background:linear-gradient(135deg,#2563eb,#4f46e5);">UP</div>
+        <div class="brand-text">
+          <span class="brand-title" style="color:#fff;">UPSC Prelims Test Series</span>
+          <span class="brand-subtitle" style="color:rgba(255,255,255,0.72);">Operation Prelims 2027 • Bilingual Practice</span>
+        </div>
+      </div>
+      <div class="footer-quote">
+        “नियमित अभ्यास, सटीक विश्लेषण और सही रणनीति ही सफलता की कुंजी है।”
+      </div>
+    </div>
   </footer>
 
   <script src="js/config.js"></script>
@@ -62,46 +156,62 @@
         window.AppUtils.toggleTheme();
       });
 
-      const grid = document.getElementById("tests-grid");
+      const showcaseGrid = document.getElementById("showcase-grid");
+      const extraGrid = document.getElementById("extra-tests-grid");
+      const loadingCard = document.getElementById("tests-loading-card");
+      const highlightsCard = document.getElementById("highlights-card");
       const badge = document.getElementById("tests-count-badge");
+
+      const buildCardHtml = (t) => `
+        <article class="showcase-test-card">
+          <div>
+            <div class="test-card-top">
+              <span class="card-day-pill">📅 ${window.AppUtils.escapeHtml(t.day || "Test")}</span>
+              <span class="card-subj-pill">${window.AppUtils.escapeHtml(t.subject || "GS")}</span>
+            </div>
+            <h3 class="test-card-title">${window.AppUtils.escapeHtml(t.title)}</h3>
+            <div class="showcase-meta-row">
+              <span>📋 ${t.questionsCount || "?"} Qs</span>
+              <span>⏱ ${t.durationMinutes || "?"} Min</span>
+              <span>🎯 ${(t.questionsCount || 0) * window.APP_CONFIG.scoring.correctMarks} Marks</span>
+            </div>
+          </div>
+          <div class="test-card-actions">
+            <a class="btn btn-exam-solid" href="test.html?file=${encodeURIComponent(t.file)}&mode=exam">📝 Exam Mode</a>
+            <a class="btn btn-instant-soft" href="test.html?file=${encodeURIComponent(t.file)}&mode=instant">⚡ Hathohath</a>
+          </div>
+        </article>
+      `;
 
       try {
         const tests = await window.AppLoader.discoverTests();
         badge.textContent = `${tests.length} Test${tests.length === 1 ? "" : "s"}`;
+        if (loadingCard) loadingCard.remove();
 
         if (tests.length === 0) {
-          grid.innerHTML = `<div class="card card-pad" style="grid-column:1/-1;text-align:center;color:var(--text-subtle);">Abhi koi test uplabdh nahi hai.</div>`;
+          showcaseGrid.insertAdjacentHTML(
+            "afterbegin",
+            `<div class="showcase-test-card"><p style="color:var(--text-subtle);">Abhi data/ folder mein koi test JSON nahi mila.</p></div>`
+          );
           return;
         }
 
-        grid.innerHTML = tests.map((t) => `
-          <article class="card test-card">
-            <div>
-              <div class="test-card-top">
-                <span class="badge badge-primary">${window.AppUtils.escapeHtml(t.day || "Test")}</span>
-                <span class="badge badge-accent">${window.AppUtils.escapeHtml(t.subject || "GS")}</span>
-              </div>
-              <h3 class="test-card-title">${window.AppUtils.escapeHtml(t.title)}</h3>
-              <div class="test-card-meta">
-                <span>📋 ${t.questionsCount || "?"} Qs</span>
-                <span>⏱ ${t.durationMinutes || "?"} Min</span>
-                <span>🎯 ${(t.questionsCount || 0) * window.APP_CONFIG.scoring.correctMarks} Marks</span>
-              </div>
-            </div>
-            <div class="test-card-actions">
-              <a class="btn btn-primary" href="test.html?file=${encodeURIComponent(t.file)}&mode=exam">📝 Exam Mode</a>
-              <a class="btn btn-outline" href="test.html?file=${encodeURIComponent(t.file)}&mode=instant">⚡ Hathohath</a>
-            </div>
-          </article>
-        `).join("");
+        // First test pairs beautifully beside the Highlights card
+        highlightsCard.insertAdjacentHTML("beforebegin", buildCardHtml(tests[0]));
+
+        // Any additional tests (day16, day17, etc.) flow cleanly below
+        if (tests.length > 1) {
+          extraGrid.innerHTML = tests.slice(1).map(buildCardHtml).join("");
+          extraGrid.classList.remove("hidden");
+        }
       } catch (err) {
         badge.textContent = "0 Tests";
-        grid.innerHTML = `
-          <div class="card card-pad" style="grid-column:1/-1;text-align:center;">
+        if (loadingCard) {
+          loadingCard.innerHTML = `
             <h3 style="margin-bottom:6px;">Tests load nahi ho paye</h3>
             <p style="font-size:13.5px;color:var(--text-muted);">Kripya kuch der baad page refresh karein.</p>
-          </div>
-        `;
+          `;
+        }
       }
     })();
   </script>
