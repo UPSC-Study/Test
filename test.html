@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/layout.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/setup.css" />
+  <link rel="stylesheet" href="css/runner.css" />
   <link rel="stylesheet" href="css/result.css" />
 </head>
 <body>
@@ -50,7 +51,6 @@
   <!-- 1. Attractive Setup / Mode Selection View -->
   <section id="setup-view" class="setup-stage hidden">
     <div class="setup-sheet">
-      <!-- Gradient Banner -->
       <div class="setup-banner">
         <img src="images/hero-upsc.png" alt="Ashoka Lion Capital" class="setup-banner-bg" />
         <div class="setup-banner-scrim"></div>
@@ -64,7 +64,6 @@
         </div>
       </div>
 
-      <!-- 4 Pastel Stat Cards -->
       <div class="setup-stats-row">
         <div class="setup-stat-card sc-blue">
           <div class="stat-ico">📋</div>
@@ -96,12 +95,10 @@
         </div>
       </div>
 
-      <!-- Centered Choose Mode Divider -->
       <div class="mode-divider">
         <span class="mode-divider-pill">⚙️ Choose Test Mode / मोड चुनें</span>
       </div>
 
-      <!-- 2 Attractive Mode Cards -->
       <div class="setup-modes-grid">
         <button type="button" class="mode-option fancy-mode exam-card selected" data-mode="exam">
           <span class="mode-radio">✓</span>
@@ -143,7 +140,6 @@
         </button>
       </div>
 
-      <!-- Start Test Button -->
       <div class="setup-cta-wrap">
         <span class="sparkle-burst">彡</span>
         <button type="button" class="btn-start-hero" id="start-test-btn">▶ Start Test →</button>
@@ -151,7 +147,6 @@
         <button type="button" class="btn btn-outline btn-lg hidden" id="resume-test-btn">↺ Resume Saved Attempt</button>
       </div>
 
-      <!-- Keyboard Shortcuts Bar -->
       <div class="shortcuts-bar">
         ⌨️ <strong>Shortcuts:</strong> Press <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> to select an option, and <kbd>←</kbd> / <kbd>→</kbd> arrow keys to navigate.
       </div>
@@ -164,12 +159,12 @@
       <div class="card card-pad">
         <div class="q-header">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="q-number" id="q-number-label">Question 1</span>
-            <span class="badge badge-primary" id="runner-mode-badge">📝 Exam Mode</span>
+            <span class="q-number-pill" id="q-number-label">Question 1</span>
+            <span class="mode-pill-runner" id="runner-mode-badge">📝 Exam Mode</span>
           </div>
           <div class="q-marks" id="q-marks-label">
             <span class="mark-pos">+2</span>
-            <span class="mark-neg">-0.67</span>
+            <span class="mark-neg">−0.67</span>
           </div>
         </div>
 
@@ -197,7 +192,7 @@
     <aside class="sidebar-column" id="sidebar-column">
       <div class="card palette-card">
         <div class="palette-header">
-          <h3>Question Palette</h3>
+          <h3>📚 Question Palette</h3>
           <button type="button" class="icon-btn palette-toggle-btn" id="palette-close-btn" style="width:30px;height:30px;font-size:14px;">✕</button>
         </div>
         <div id="palette-summary" style="font-size:12.5px;font-weight:700;color:var(--text-muted);"></div>
