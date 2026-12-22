@@ -1,7 +1,8 @@
 /**
  * ============================================
- * QUESTION & EXPLANATION RENDERER
- * Supports normal + table ({en, hi}) questions
+ * ATTRACTIVE QUESTION & EXPLANATION RENDERER
+ * Supports Q. badges, circled statements, lavender
+ * prompt strip, smart 4-col/2-col options & table
  * ============================================
  */
 window.AppRenderer = {
@@ -16,11 +17,9 @@ window.AppRenderer = {
     let thead = "<tr>";
     for (let i = 0; i < colCount; i++) {
       let cell = "";
-      if (lang === "en") {
-        cell = esc(enHeaders[i] || hiHeaders[i] || "");
-      } else if (lang === "hi") {
-        cell = esc(hiHeaders[i] || enHeaders[i] || "");
-      } else {
+      if (lang === "en") cell = esc(enHeaders[i] || hiHeaders[i] || "");
+      else if (lang === "hi") cell = esc(hiHeaders[i] || enHeaders[i] || "");
+      else {
         cell = `${esc(enHeaders[i] || "")}`;
         if (hiHeaders[i]) cell += `<span class="sub-hi">${esc(hiHeaders[i])}</span>`;
       }
@@ -36,11 +35,9 @@ window.AppRenderer = {
       tbody += "<tr>";
       for (let i = 0; i < len; i++) {
         let cell = "";
-        if (lang === "en") {
-          cell = esc(enCols[i] || hiCols[i] || "");
-        } else if (lang === "hi") {
-          cell = esc(hiCols[i] || enCols[i] || "");
-        } else {
+        if (lang === "en") cell = esc(enCols[i] || hiCols[i] || "");
+        else if (lang === "hi") cell = esc(hiCols[i] || enCols[i] || "");
+        else {
           cell = esc(enCols[i] || "");
           if (hiCols[i]) cell += `<span class="sub-hi">${esc(hiCols[i])}</span>`;
         }
@@ -52,61 +49,157 @@ window.AppRenderer = {
     return `<div class="q-table-wrap"><table class="q-table"><thead>${thead}</thead><tbody>${tbody}</tbody></table></div>`;
   },
 
-  renderQuestionText(q, lang) {
+  /**
+   * Formats a raw question text into intro, numbered statements / Statement-I rows,
+   * and a highlighted lavender prompt pill at the bottom.
+   */
+  _formatStructuredText(rawText) {
     const esc = window.AppUtils.escapeHtml;
-    const enText = q.question || "";
-    const hiText = q.questionHindi || "";
+    const lines = String(rawText || "")
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
 
-    // If table question, split intro and closing prompt nicely if blank line exists
-    if (q.type === "table" && Array.isArray(q.tableRows)) {
-      const enParts = enText.split(/\n\s*\n/);
-      const hiParts = hiText.split(/\n\s*\n/);
+    if (lines.length === 0) return "";
 
-      const introHtml = this._renderTextBlock(
-        enParts[0] || "",
-        hiParts[0] || "",
-        lang
-      );
-      const tableHtml = this.renderTable(q, lang);
-      const outroEn = enParts.slice(1).join("\n\n");
-      const outroHi = hiParts.slice(1).join("\n\n");
-      const outroHtml =
-        outroEn || outroHi ? this._renderTextBlock(outroEn, outroHi, lang) : "";
+    let intro = [];
+    let stmts = [];
+    let promptLine = "";
 
-      return `${introHtml}${tableHtml}${outroHtml}`;
+    lines.forEach((line, idx) => {
+      const isLast = idx === lines.length - 1;
+      const isPrompt =
+        isLast &&
+        lines.length > 1 &&
+        (line.endsWith("?") ||
+          /^(how many|which one|which of the)/i.test(line) ||
+          /उपर्युक्त|निम्नलिखित में से/.test(line));
+
+      if (isPrompt) {
+        promptLine = line;
+        return;
+      }
+
+      const numMatch = line.match(/^(\d+)\.\s*(.+)$/);
+      const stmtMatch = line.match(/^((?:Statement|कथन)-[IVX]+:)\s*(.+)$/i);
+
+      if (numMatch) {
+        stmts.push({ type: "num", label: numMatch[1], text: numMatch[2] });
+      } else if (stmtMatch) {
+        stmts.push({ type: "label", label: stmtMatch[1], text: stmtMatch[2] });
+      } else if (stmts.length === 0) {
+        intro.push(line);
+      } else {
+        // Continuation line
+        stmts.push({ type: "plain", text: line });
+      }
+    });
+
+    let html = "";
+    if (intro.length > 0) {
+      html += `<div class="q-intro-line">${intro.map(esc).join("<br>")}</div>`;
     }
-
-    return this._renderTextBlock(enText, hiText, lang);
+    if (stmts.length > 0) {
+      html += `<div class="q-stmt-list">`;
+      stmts.forEach((s) => {
+        if (s.type === "num") {
+          html += `<div class="q-stmt-row"><span class="q-stmt-num">${esc(s.label)}</span><span>${esc(s.text)}</span></div>`;
+        } else if (s.type === "label") {
+          html += `<div class="q-stmt-row"><span><strong class="q-stmt-label">${esc(s.label)}</strong> ${esc(s.text)}</span></div>`;
+        } else {
+          html += `<div class="q-stmt-row"><span>${esc(s.text)}</span></div>`;
+        }
+      });
+      html += `</div>`;
+    }
+    if (promptLine) {
+      html += `<div class="q-prompt-pill"><span class="q-prompt-ico">?</span><span>${esc(promptLine)}</span></div>`;
+    }
+    return html;
   },
 
-  _renderTextBlock(en, hi, lang) {
-    const esc = window.AppUtils.escapeHtml;
-    if (lang === "en") {
-      return en ? `<div class="q-text-block">${esc(en)}</div>` : "";
+  renderQuestionText(q, lang) {
+    // Table questions: intro + table + closing prompt pill
+    if (q.type === "table" && Array.isArray(q.tableRows)) {
+      const enParts = (q.question || "").split(/\n\s*\n/);
+      const hiParts = (q.questionHindi || "").split(/\n\s*\n/);
+
+      let html = "";
+      if (lang === "en" || lang === "both") {
+        html += `<div class="q-lang-section"><span class="q-badge-dot">Q.</span><div>${this._formatStructuredText(enParts[0] || "")}</div></div>`;
+      }
+      if (lang === "hi") {
+        html += `<div class="q-lang-section"><span class="q-badge-dot hi">Q.</span><div>${this._formatStructuredText(hiParts[0] || enParts[0] || "")}</div></div>`;
+      } else if (lang === "both" && hiParts[0]) {
+        html += `<div class="q-lang-section hindi-sec"><span class="q-badge-dot hi">Q.</span><div>${this._formatStructuredText(hiParts[0])}</div></div>`;
+      }
+
+      html += this.renderTable(q, lang);
+
+      const outroEn = enParts.slice(1).join("\n\n").trim();
+      const outroHi = hiParts.slice(1).join("\n\n").trim();
+      if (lang === "en" && outroEn) {
+        html += `<div class="q-prompt-pill"><span class="q-prompt-ico">?</span><span>${window.AppUtils.escapeHtml(outroEn)}</span></div>`;
+      } else if (lang === "hi" && (outroHi || outroEn)) {
+        html += `<div class="q-prompt-pill"><span class="q-prompt-ico">?</span><span>${window.AppUtils.escapeHtml(outroHi || outroEn)}</span></div>`;
+      } else if (lang === "both" && (outroEn || outroHi)) {
+        const combined = outroEn && outroHi ? `${outroEn} / ${outroHi}` : outroEn || outroHi;
+        html += `<div class="q-prompt-pill"><span class="q-prompt-ico">?</span><span>${window.AppUtils.escapeHtml(combined)}</span></div>`;
+      }
+      return html;
     }
-    if (lang === "hi") {
-      return hi ? `<div class="q-text-block">${esc(hi)}</div>` : `<div class="q-text-block">${esc(en)}</div>`;
-    }
-    // Both
+
+    // Normal & Statement-I/II questions
     let html = "";
-    if (en) html += `<div class="q-text-block">${esc(en)}</div>`;
-    if (hi) html += `<div class="q-text-block hindi">${esc(hi)}</div>`;
+    if (lang === "en") {
+      html += `<div class="q-lang-section"><span class="q-badge-dot">Q.</span><div>${this._formatStructuredText(q.question || q.questionHindi)}</div></div>`;
+    } else if (lang === "hi") {
+      html += `<div class="q-lang-section"><span class="q-badge-dot hi">Q.</span><div>${this._formatStructuredText(q.questionHindi || q.question)}</div></div>`;
+    } else {
+      if (q.question) {
+        html += `<div class="q-lang-section"><span class="q-badge-dot">Q.</span><div>${this._formatStructuredText(q.question)}</div></div>`;
+      }
+      if (q.questionHindi) {
+        html += `<div class="q-lang-section hindi-sec"><span class="q-badge-dot hi">Q.</span><div>${this._formatStructuredText(q.questionHindi)}</div></div>`;
+      }
+    }
+    return html;
+  },
+
+  _formatExplanationBlock(text) {
+    const esc = window.AppUtils.escapeHtml;
+    const lines = String(text || "").split(/\r?\n/);
+    let mainLines = [];
+    let conclusion = "";
+
+    lines.forEach((line) => {
+      const t = line.trim();
+      if (/^(hence,|अतः\s)/i.test(t)) {
+        conclusion = t;
+      } else {
+        mainLines.push(line);
+      }
+    });
+
+    let html = `<div class="explanation-body">${esc(mainLines.join("\n").trim())}</div>`;
+    if (conclusion) {
+      html += `<div class="exp-conclusion"><span>✔</span><span>${esc(conclusion)}</span></div>`;
+    }
     return html;
   },
 
   renderExplanation(q, lang, statusClass = "", titleText = "Explanation / व्याख्या") {
-    const esc = window.AppUtils.escapeHtml;
     const enExp = q.explanation || "";
     const hiExp = q.explanationHindi || "";
 
     let body = "";
     if (lang === "en") {
-      body = `<div class="explanation-body">${esc(enExp || hiExp)}</div>`;
+      body = this._formatExplanationBlock(enExp || hiExp);
     } else if (lang === "hi") {
-      body = `<div class="explanation-body">${esc(hiExp || enExp)}</div>`;
+      body = this._formatExplanationBlock(hiExp || enExp);
     } else {
-      if (enExp) body += `<div class="explanation-body">${esc(enExp)}</div>`;
-      if (hiExp) body += `<div class="explanation-body hindi">${esc(hiExp)}</div>`;
+      if (enExp) body += this._formatExplanationBlock(enExp);
+      if (hiExp) body += `<div class="explanation-body hindi">${window.AppUtils.escapeHtml(hiExp)}</div>`;
     }
 
     return `
@@ -122,6 +215,9 @@ window.AppRenderer = {
     const cfg = window.APP_CONFIG;
     const esc = window.AppUtils.escapeHtml;
 
+    // Apply soft lavender gradient canvas while in active quiz
+    document.body.classList.add("runner-active");
+
     const q = state.testData.questions[state.currentIndex];
     const total = state.testData.questions.length;
     const lang = state.language;
@@ -130,37 +226,54 @@ window.AppRenderer = {
     const isInstantRevealed = state.mode === "instant" && isAnswered;
     const isReviewed = state.reviewSet.has(state.currentIndex);
 
-    // Update header/progress
-    document.getElementById("q-number-label").textContent = `Question ${state.currentIndex + 1} of ${total}`;
+    // Header pills
+    const numEl = document.getElementById("q-number-label");
+    numEl.textContent = `Question ${state.currentIndex + 1} of ${total}`;
+    numEl.className = "q-number-pill";
+
+    const modeBadge = document.getElementById("runner-mode-badge");
+    if (modeBadge) {
+      modeBadge.className = state.mode === "instant" ? "mode-pill-runner" : "mode-pill-runner exam";
+      modeBadge.textContent = state.mode === "instant" ? "⚡ हाथोहाथ Mode" : "📝 Exam Mode";
+    }
+
     const progressPct = ((state.currentIndex + 1) / total) * 100;
     document.getElementById("progress-fill").style.width = `${progressPct}%`;
 
     const negLabel = cfg.scoring.negativeMarks.toFixed(2);
     document.getElementById("q-marks-label").innerHTML = `
       <span class="mark-pos">+${cfg.scoring.correctMarks}</span>
-      <span class="mark-neg">-${negLabel}</span>
+      <span class="mark-neg">−${negLabel}</span>
     `;
 
     // Question Body
-    const bodyEl = document.getElementById("q-body");
-    bodyEl.innerHTML = this.renderQuestionText(q, lang);
+    document.getElementById("q-body").innerHTML = this.renderQuestionText(q, lang);
 
-    // Options
+    // Smart Option Grid: 4 columns if all options are short (e.g. "Only one"), else 2 columns
     const optList = document.getElementById("options-list");
     const enOpts = q.options || [];
     const hiOpts = q.optionsHindi || [];
     const count = Math.max(enOpts.length, hiOpts.length);
-    const lockOptions = isInstantRevealed && !cfg.features.allowChangeAnswerInInstantMode;
+    const maxLen = Math.max(...enOpts.map((o) => String(o).length), 0);
+    optList.className = maxLen <= 22 && count === 4 ? "options-list grid-4" : "options-list grid-2";
 
+    const lockOptions = isInstantRevealed && !cfg.features.allowChangeAnswerInInstantMode;
     optList.innerHTML = "";
+
     for (let i = 0; i < count; i++) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "option-btn";
 
+      let statusIcon = "";
       if (isInstantRevealed) {
-        if (i === q.answer) btn.classList.add("correct");
-        else if (i === chosen && chosen !== q.answer) btn.classList.add("wrong");
+        if (i === q.answer) {
+          btn.classList.add("correct");
+          statusIcon = `<span class="opt-status-icon ok">✓</span>`;
+        } else if (i === chosen && chosen !== q.answer) {
+          btn.classList.add("wrong");
+          statusIcon = `<span class="opt-status-icon err">✕</span>`;
+        }
       } else if (chosen === i) {
         btn.classList.add("selected");
       }
@@ -168,17 +281,15 @@ window.AppRenderer = {
       if (lockOptions) btn.disabled = true;
 
       let contentHtml = "";
-      if (lang === "en") {
-        contentHtml = esc(enOpts[i] || hiOpts[i] || "");
-      } else if (lang === "hi") {
-        contentHtml = esc(hiOpts[i] || enOpts[i] || "");
-      } else {
+      if (lang === "en") contentHtml = esc(enOpts[i] || hiOpts[i] || "");
+      else if (lang === "hi") contentHtml = esc(hiOpts[i] || enOpts[i] || "");
+      else {
         contentHtml = esc(enOpts[i] || "");
         if (hiOpts[i]) contentHtml += `<span class="sub-hi">${esc(hiOpts[i])}</span>`;
       }
 
       const letter = cfg.optionLetters[i] || String.fromCharCode(65 + i);
-      btn.innerHTML = `<span class="opt-key">${letter}</span><span class="opt-content">${contentHtml}</span>`;
+      btn.innerHTML = `<span class="opt-key">${letter}</span><span class="opt-content">${contentHtml}</span>${statusIcon}`;
       btn.addEventListener("click", () => onSelectOption(i));
       optList.appendChild(btn);
     }
@@ -190,7 +301,7 @@ window.AppRenderer = {
       const correctLetter = cfg.optionLetters[q.answer] || "";
       const title = isRight
         ? `✅ Correct! Option (${correctLetter}) • +${cfg.scoring.correctMarks} marks`
-        : `❌ Incorrect! Correct Answer: Option (${correctLetter}) • -${negLabel} marks`;
+        : `❌ Incorrect! Correct Answer: Option (${correctLetter}) • −${negLabel} marks`;
       expContainer.innerHTML = this.renderExplanation(
         q,
         lang,
@@ -204,14 +315,9 @@ window.AppRenderer = {
     }
 
     // Footer buttons state
-    const prevBtn = document.getElementById("prev-btn");
-    const nextBtn = document.getElementById("next-btn");
-    const clearBtn = document.getElementById("clear-btn");
-    const reviewBtn = document.getElementById("review-btn");
-
-    prevBtn.disabled = state.currentIndex === 0;
-    nextBtn.textContent = state.currentIndex === total - 1 ? "Review & Finish" : "Next →";
-    clearBtn.disabled = !isAnswered || (state.mode === "instant" && !cfg.features.allowChangeAnswerInInstantMode);
-    reviewBtn.textContent = isReviewed ? "★ Marked" : "☆ Mark Review";
+    document.getElementById("prev-btn").disabled = state.currentIndex === 0;
+    document.getElementById("next-btn").textContent = state.currentIndex === total - 1 ? "Review & Finish" : "Next →";
+    document.getElementById("clear-btn").disabled = !isAnswered || (state.mode === "instant" && !cfg.features.allowChangeAnswerInInstantMode);
+    document.getElementById("review-btn").textContent = isReviewed ? "★ Marked" : "☆ Mark Review";
   },
 };
