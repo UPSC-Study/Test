@@ -24,7 +24,7 @@ window.AppController = {
       this.loadedTest = await window.AppLoader.loadTest(file);
       this.showSetupScreen();
     } catch (err) {
-      this.showUploadFallback(err.message);
+      this.showErrorView(err.message);
     }
   },
 
@@ -130,7 +130,7 @@ window.AppController = {
   },
 
   setView(viewId) {
-    ["setup-view", "runner-view", "result-view", "fallback-view"].forEach((id) => {
+    ["setup-view", "runner-view", "result-view", "error-view"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.classList.toggle("hidden", id !== viewId);
     });
@@ -155,7 +155,6 @@ window.AppController = {
     document.getElementById("setup-maxmarks").textContent = `${maxMarks} Marks`;
     document.getElementById("setup-marking").textContent = `+${cfg.scoring.correctMarks} / -${cfg.scoring.negativeMarks.toFixed(2)}`;
 
-    // Mode card bindings
     const syncModeCards = () => {
       document.querySelectorAll(".mode-option").forEach((card) => {
         card.classList.toggle("selected", card.getAttribute("data-mode") === this.selectedMode);
@@ -272,24 +271,10 @@ window.AppController = {
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
-  showUploadFallback(errMsg) {
-    const msgEl = document.getElementById("fallback-error-msg");
-    if (msgEl) msgEl.textContent = errMsg || "Could not auto-fetch JSON over file:// protocol.";
-    const input = document.getElementById("fallback-file-input");
-    if (input) {
-      input.onchange = async (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        try {
-          this.loadedTest = await window.AppLoader.parseUploadedFile(file);
-          this.loadedMeta = null;
-          this.showSetupScreen();
-        } catch (parseErr) {
-          window.AppUtils.showToast(parseErr.message, 3000);
-        }
-      };
-    }
-    this.setView("fallback-view");
+  showErrorView(errMsg) {
+    const msgEl = document.getElementById("error-msg");
+    if (msgEl) msgEl.textContent = errMsg || "Selected test could not be loaded.";
+    this.setView("error-view");
   },
 };
 
