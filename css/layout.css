@@ -1,28 +1,36 @@
 /* ============================================
-   LAYOUT: HEADER, MAIN GRIDS & RESPONSIVENESS
+   LAYOUT: ALL-SCREEN RESPONSIVE HEADER & GRIDS
+   Mobile (320px+), Tablet (768px+), Desktop
    ============================================ */
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
 
 .topbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  height: var(--header-height);
+  min-height: var(--header-height);
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .topbar-inner {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 8px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 14px;
+  min-width: 0;
 }
 
 .brand {
@@ -30,6 +38,7 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
+  flex-shrink: 1;
 }
 
 .brand-icon {
@@ -74,10 +83,14 @@
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
 }
 
 /* Home Container */
 .home-container {
+  width: 100%;
   max-width: 1080px;
   margin: 0 auto;
   padding: 36px 20px 60px;
@@ -150,12 +163,13 @@
 
 .tests-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 20px;
 }
 
 /* Test Runner Layout */
 .runner-container {
+  width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 20px;
@@ -169,6 +183,8 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
+  width: 100%;
 }
 
 .sidebar-column {
@@ -177,10 +193,12 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 
 /* Pre-Test Start Screen */
 .setup-container {
+  width: 100%;
   max-width: 780px;
   margin: 28px auto 60px;
   padding: 0 20px;
@@ -207,10 +225,11 @@
   display: none;
 }
 
+/* Tablet & Below: Slide-in Question Palette Drawer */
 @media (max-width: 960px) {
   .runner-container {
-    grid-template-columns: 1fr;
-    padding: 14px 14px 90px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 12px 48px;
   }
 
   .palette-toggle-btn {
@@ -221,9 +240,9 @@
     position: fixed;
     top: 0;
     right: -340px;
-    width: 310px;
-    max-width: 88vw;
+    width: min(310px, 88vw);
     height: 100vh;
+    height: 100dvh;
     z-index: 100;
     background: var(--bg);
     padding: 16px;
@@ -241,16 +260,124 @@
   }
 }
 
-@media (max-width: 600px) {
+/* Mobile Topbar: Clean 2-Row Wrap (Zero Overflow or Overlap!) */
+@media (max-width: 768px) {
   .topbar-inner {
-    padding: 0 12px;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    gap: 8px;
   }
 
+  .brand {
+    flex: 1 1 auto;
+    max-width: calc(100% - 48px);
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .brand-title {
+    font-size: 14px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 2px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* When only theme button exists (Home/Setup without timer), keep single sleek row */
+  .topbar-actions:not(:has(#timer-pill:not(.hidden))) {
+    width: auto;
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .segmented button {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+
+  .timer-pill {
+    padding: 5px 9px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+
+  #finish-btn,
+  #palette-toggle-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 480px) {
   .brand-subtitle {
     display: none;
   }
 
+  .topbar-inner {
+    padding: 7px 10px;
+  }
+
+  .runner-container {
+    padding: 10px 8px 36px;
+  }
+
   .hero-banner {
-    padding: 26px 20px;
+    padding: 24px 18px;
+  }
+
+  /* Super Clean Mobile Question Footer Buttons */
+  .q-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .q-footer-group {
+    display: contents;
+  }
+
+  #prev-btn {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  #next-btn {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  #review-btn {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    font-size: 12.5px;
+    padding: 9px 10px;
+  }
+
+  #clear-btn {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 12.5px;
+    padding: 9px 10px;
   }
 }

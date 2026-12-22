@@ -1,9 +1,8 @@
 /* ============================================
-   ATTRACTIVE QUIZ RUNNER STYLES (test.html)
-   Dedicated module keeping components.css clean
+   ALL-SCREEN QUIZ RUNNER STYLES (test.html)
+   Fits smoothly on 320px phones, tablets & desktop
    ============================================ */
 
-/* Soft Lavender-Blue Gradient Canvas behind Runner */
 body.runner-active {
   background: linear-gradient(135deg, #c7d2fe 0%, #e0e7ff 38%, #f3e8ff 72%, #dbeafe 100%);
   background-attachment: fixed;
@@ -13,11 +12,13 @@ body.runner-active {
   background: linear-gradient(135deg, #0b1120 0%, #111b36 55%, #191638 100%);
 }
 
-/* Main Runner Cards */
 .runner-container .card {
   border-radius: 20px;
   border: 1.5px solid #e0e7ff;
   box-shadow: 0 14px 36px rgba(55, 48, 163, 0.1);
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 [data-theme="dark"] .runner-container .card {
@@ -31,9 +32,9 @@ body.runner-active {
   align-items: center;
   background: linear-gradient(135deg, #4338ca, #7c3aed);
   color: #ffffff;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
-  padding: 6px 16px;
+  padding: 5px 14px;
   border-radius: var(--radius-full);
   box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);
 }
@@ -45,9 +46,9 @@ body.runner-active {
   background: #fef3c7;
   color: #b45309;
   border: 1px solid #fde68a;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
-  padding: 5px 13px;
+  padding: 4px 12px;
   border-radius: var(--radius-full);
 }
 
@@ -73,19 +74,18 @@ body.runner-active {
   background: #dcfce7;
   color: #15803d;
   border: 1px solid #86efac;
-  padding: 4px 12px;
-  font-size: 13px;
+  padding: 4px 10px;
+  font-size: 12.5px;
 }
 
 .q-marks .mark-neg {
   background: #fee2e2;
   color: #b91c1c;
   border: 1px solid #fca5a5;
-  padding: 4px 12px;
-  font-size: 13px;
+  padding: 4px 10px;
+  font-size: 12.5px;
 }
 
-/* Topbar Timer & Finish Pill Polish */
 .timer-pill {
   background: #ede9fe;
   border-color: #c4b5fd;
@@ -98,13 +98,14 @@ body.runner-active {
   color: #e0e7ff;
 }
 
-/* Q. Section Blocks (English / Hindi) */
+/* Q. Section Blocks */
 .q-lang-section {
   display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: 12px;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 10px;
   align-items: start;
   margin-bottom: 14px;
+  min-width: 0;
 }
 
 .q-lang-section.hindi-sec {
@@ -117,12 +118,12 @@ body.runner-active {
 }
 
 .q-badge-dot {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   color: #ffffff;
   background: linear-gradient(135deg, #4f46e5, #7c3aed);
@@ -137,11 +138,12 @@ body.runner-active {
 }
 
 .q-intro-line {
-  font-size: 15.5px;
+  font-size: clamp(14.5px, 2vw, 15.5px);
   font-weight: 700;
   line-height: 1.55;
   color: var(--text);
   margin-bottom: 8px;
+  overflow-wrap: break-word;
 }
 
 .q-stmt-list {
@@ -154,10 +156,12 @@ body.runner-active {
 .q-stmt-row {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-  font-size: 14.5px;
-  line-height: 1.55;
+  gap: 8px;
+  font-size: clamp(13.8px, 1.8vw, 14.5px);
+  line-height: 1.58;
   color: var(--text);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .q-stmt-num {
@@ -167,7 +171,7 @@ body.runner-active {
   border: 1.5px solid #93c5fd;
   background: #eff6ff;
   color: #1d4ed8;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   display: grid;
   place-items: center;
@@ -190,6 +194,14 @@ body.runner-active {
   color: #93c5fd;
 }
 
+/* Table responsive scroll guard */
+.q-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 /* Soft Lavender Prompt Strip */
 .q-prompt-pill {
   display: flex;
@@ -198,11 +210,12 @@ body.runner-active {
   background: linear-gradient(90deg, #ede9fe 0%, #f3e8ff 100%);
   border: 1px solid #ddd6fe;
   border-radius: 12px;
-  padding: 9px 14px;
-  font-size: 14.5px;
+  padding: 9px 12px;
+  font-size: clamp(13.5px, 1.9vw, 14.5px);
   font-weight: 800;
   color: #1e1b4b;
   margin-top: 6px;
+  overflow-wrap: break-word;
 }
 
 [data-theme="dark"] .q-prompt-pill {
@@ -224,7 +237,7 @@ body.runner-active {
   flex-shrink: 0;
 }
 
-/* Smart Options Grid (4-col for short, 2-col for long) */
+/* Smart Options Grid */
 .options-list.grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -239,10 +252,12 @@ body.runner-active {
 
 .option-btn {
   border-radius: 14px;
-  padding: 13px 14px;
+  padding: 12px 14px;
   align-items: center;
   position: relative;
   border-width: 1.8px;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .option-btn.correct {
@@ -257,21 +272,16 @@ body.runner-active {
   box-shadow: 0 6px 14px rgba(220, 38, 38, 0.14);
 }
 
-[data-theme="dark"] .option-btn.correct {
-  background: rgba(22, 163, 74, 0.2);
-}
-
-[data-theme="dark"] .option-btn.wrong {
-  background: rgba(220, 38, 38, 0.2);
-}
+[data-theme="dark"] .option-btn.correct { background: rgba(22, 163, 74, 0.2); }
+[data-theme="dark"] .option-btn.wrong { background: rgba(220, 38, 38, 0.2); }
 
 .opt-status-icon {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   color: #ffffff;
   flex-shrink: 0;
@@ -280,12 +290,13 @@ body.runner-active {
 .opt-status-icon.ok { background: #16a34a; }
 .opt-status-icon.err { background: #dc2626; }
 
-/* Explanation Box with Green Conclusion Strip */
+/* Explanation Box */
 .explanation-box {
   border-radius: 16px;
   border: 1.5px solid #cbd5e1;
   border-left-width: 5px;
-  padding: 16px 18px;
+  padding: 14px 16px;
+  overflow-wrap: break-word;
 }
 
 .explanation-box.is-correct {
@@ -313,13 +324,13 @@ body.runner-active {
 .exp-conclusion {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   background: #dcfce7;
   border: 1px solid #86efac;
   color: #14532d;
   border-radius: 10px;
-  padding: 9px 14px;
-  font-size: 14px;
+  padding: 9px 12px;
+  font-size: 13.5px;
   font-weight: 800;
   margin-top: 12px;
 }
@@ -330,7 +341,6 @@ body.runner-active {
   color: #bbf7d0;
 }
 
-/* Question Palette Finish Button */
 #sidebar-finish-btn {
   background: linear-gradient(135deg, #4338ca, #7c3aed);
   border-radius: 12px;
@@ -345,7 +355,6 @@ body.runner-active {
   transform: translateY(-1px);
 }
 
-/* Palette Button Polish */
 .pal-btn {
   border-radius: 9px;
   font-weight: 800;
@@ -367,25 +376,35 @@ body.runner-active {
   outline-offset: 1px;
 }
 
-/* Responsive Option Grids */
+/* Tablet */
 @media (max-width: 1100px) {
   .options-list.grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* Mobile */
 @media (max-width: 640px) {
+  .runner-container .card-pad {
+    padding: 14px 12px;
+  }
   .options-list.grid-4,
   .options-list.grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
   }
   .q-lang-section {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
   }
   .q-badge-dot {
     width: 26px;
     height: 26px;
     font-size: 12px;
+  }
+  .q-header {
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
   }
 }
