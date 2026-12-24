@@ -1,15 +1,17 @@
 /**
  * ============================================
- * DATA LOADER (AUTO-DISCOVERS GITHUB data/ JSONs)
- * Upload any .json inside data/ on GitHub and it
- * appears automatically on index.html!
+ * DATA LOADER (v5 — PRIVATE CLOUDFLARE Private Repo API)
+ * No JSON files on GitHub! Reads public metadata
+ * from `/api/catalog`, and fetches protected test
+ * questions from `/api/tests/:id?mode=...` after
+ * student login.
  * ============================================
  */
 window.AppLoader = {
-  // Your GitHub repository details (change only if repo moves)
-  githubRepo: "UPSC-Study/Test",
-  githubBranch: "main",
-  dataFolder: "data",
+  getApiBase() {
+    const raw = (window.LEADERBOARD_CONFIG && window.LEADERBOARD_CONFIG.apiBaseUrl) || "";
+    return raw.replace(/\/+$/, "");
+  },
 
   getParams() {
     const params = new URLSearchParams(window.location.search);
@@ -21,102 +23,95 @@ window.AppLoader = {
   },
 
   /**
-   * Lists all .json test files in GitHub's `data/` folder
-   * (ignores `tests.json` registry file if present).
+   * Lists public metadata for all tests stored in Private Private GitHub Repo.
+   * Contains NO questions, NO answers, and NO explanations.
    */
-  async fetchGitHubTestFiles() {
-    const apiUrl = `https://api.github.com/repos/${this.githubRepo}/contents/${this.dataFolder}?ref=${this.githubBranch}`;
-    const res = await fetch(apiUrl, { cache: "no-store" });
-    if (!res.ok) throw new Error("GitHub API error: " + res.status);
-    const items = await res.json();
-    if (!Array.isArray(items)) return [];
-
-    return items
-      .filter(
-        (item) =>
-          item.type === "file" &&
-          item.name.toLowerCase().endsWith(".json") &&
-          item.name.toLowerCase() !== "tests.json"
-      )
-      .map((item) => ({
-        name: item.name,
-        path: `${this.dataFolder}/${item.name}`,
-      }))
-      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  async discoverTests() {
+    const base = this.getApiBase();
+    if (!base.startsWith("https://")) {
+      throw new Error("Worker URL js/leaderboard-config.js mein set nahi hai.");
+    }
+    const res = await fetch(`${base}/api/catalog`, { cache: "no-store" });
+    if (!res.ok) {
+      throw new Error("Server se test list load nahi ho payi (HTTP " + res.status + ").");
+    }
+    const data = await res.json();
+    if (!data.ok || !Array.isArray(data.tests)) {
+      throw new Error("Test catalog format galat hai.");
+    }
+    return data.tests;
   },
 
   /**
-   * Discovers all tests automatically from GitHub `data/` folder,
-   * falling back to `data/tests.json` only if GitHub API fails.
+   * Finds the selected test metadata from `/api/catalog` (no login needed yet).
    */
-  async discoverTests() {
-    try {
-      const files = await this.fetchGitHubTestFiles();
-      if (files.length > 0) {
-        const tests = await Promise.all(
-          files.map(async (f) => {
-            try {
-              const data = await this.loadTest(f.path);
-              const qCount = data.questions.length;
-              const dayLabel = f.name
-                .replace(/\.json$/i, "")
-                .replace(/[_-]+/g, " ")
-                .replace(/\b\w/g, (c) => c.toUpperCase());
-
-              return {
-                id: data.id || f.name.replace(/\.json$/i, ""),
-                file: f.path,
-                day: dayLabel,
-                title: data.title || dayLabel,
-                subject: data.subject || "General Studies",
-                source: data.source || "UPSC Prelims",
-                questionsCount: qCount,
-                durationMinutes: Math.ceil(qCount * window.APP_CONFIG.timer.minutesPerQuestion),
-                plan: data.plan || "free",
-                schedule: data.schedule || "",
-              };
-            } catch (e) {
-              return null;
-            }
-          })
-        );
-        const validTests = tests.filter(Boolean);
-        if (validTests.length > 0) return validTests;
-      }
-    } catch (err) {
-      // Fall back to data/tests.json below if GitHub API is unreachable/rate-limited
-    }
-
-    const res = await fetch("data/tests.json", { cache: "no-store" });
-    if (!res.ok) throw new Error("No tests found in GitHub data/ folder.");
-    const registry = await res.json();
-    return registry.tests || [];
-  },
-
-  async resolveTestFile() {
+  async resolveTestMeta() {
     const { testId, file } = this.getParams();
-    if (file) {
-      return { file, meta: null };
+    const tests = await this.discoverTests();
+    if (tests.length === 0) {
+      throw new Error("Private GitHub Repo bucket mein abhi koi test JSON upload nahi hai.");
     }
 
-    const tests = await this.discoverTests();
     if (testId) {
-      const match = tests.find((t) => t.id === testId);
-      if (match) return { file: match.file, meta: match };
+      const clean = String(testId).toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+      const match = tests.find(
+        (t) =>
+          t.id === clean ||
+          t.r2_key.replace(/\.json$/i, "").toLowerCase() === clean
+      );
+      if (match) return match;
     }
-    if (tests.length > 0) {
-      return { file: tests[0].file, meta: tests[0] };
+
+    if (file) {
+      const fname = String(file).split("/").pop().replace(/\.json$/i, "").toLowerCase();
+      const match = tests.find(
+        (t) =>
+          t.r2_key.replace(/\.json$/i, "").toLowerCase() === fname ||
+          t.id === fname
+      );
+      if (match) return match;
     }
-    throw new Error("No test JSON files found inside the data/ folder.");
+
+    return tests[0];
   },
 
-  async loadTest(filePath) {
-    const res = await fetch(filePath, { cache: "no-store" });
-    if (!res.ok) throw new Error(`Failed to load test file: ${filePath}`);
-    const data = await res.json();
-    if (!data || !Array.isArray(data.questions)) {
-      throw new Error("Invalid test JSON format (missing questions array).");
+  /**
+   * Fetches protected test questions from Private Private Repo via Worker API.
+   * Requires valid student Bearer token.
+   * - mode='exam'    -> server strips answer & explanation!
+   * - mode='instant' -> server returns full Qs + answer + explanation.
+   */
+  async loadProtectedTest(testId, mode) {
+    const base = this.getApiBase();
+    const token = window.AppLeaderboard?.getToken?.() || "";
+    if (!token) {
+      const err = new Error("Login required");
+      err.needLogin = true;
+      throw err;
     }
-    return data;
+
+    const res = await fetch(
+      `${base}/api/tests/${encodeURIComponent(testId)}?mode=${encodeURIComponent(mode)}`,
+      {
+        cache: "no-store",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    if (res.status === 401) {
+      window.AppLeaderboard?.clearSession?.();
+      const err = new Error("Session expired. Please login again.");
+      err.needLogin = true;
+      throw err;
+    }
+
+    const data = await res.json();
+    if (!res.ok || !data.ok || !data.test || !Array.isArray(data.test.questions)) {
+      throw new Error(data.error || "Test load nahi ho paya.");
+    }
+
+    return { test: data.test, meta: data.meta, answersStripped: Boolean(data.answersStripped) };
   },
 };

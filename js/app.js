@@ -1,8 +1,12 @@
 /**
  * ============================================
- * MAIN APPLICATION CONTROLLER (v3)
- * Coordinates loader, setup, runner, timer,
- * server-tracked attempt start & result.
+ * MAIN APPLICATION CONTROLLER (v5 — PRIVATE R2 + LOGIN FIRST)
+ * - Shows test Setup Screen from public `/api/catalog` metadata.
+ * - Requires Student Login/Register BEFORE starting BOTH
+ *   Exam Mode AND Hathohath (Practice) Mode!
+ * - Loads protected questions from Private Cloudflare R2:
+ *     * Exam Mode    -> answers & explanations stripped by server.
+ *     * Practice Mode -> full answers & explanations for logged-in student.
  * ============================================
  */
 window.AppController = {
@@ -20,9 +24,17 @@ window.AppController = {
     }
 
     try {
-      const { file, meta } = await window.AppLoader.resolveTestFile();
+      const meta = await window.AppLoader.resolveTestMeta();
       this.loadedMeta = meta;
-      this.loadedTest = await window.AppLoader.loadTest(file);
+      this.loadedTest = {
+        id: meta.id,
+        title: meta.title,
+        subject: meta.subject,
+        source: meta.source,
+        questionsCount: meta.questionsCount,
+        durationMinutes: meta.durationMinutes,
+        questions: [],
+      };
       this.showSetupScreen();
     } catch (err) {
       this.showError(err.message);
@@ -51,11 +63,8 @@ window.AppController = {
     document.getElementById("prev-btn")?.addEventListener("click", () => this.goTo(window.AppState.currentIndex - 1));
     document.getElementById("next-btn")?.addEventListener("click", () => {
       const total = window.AppState.testData.questions.length;
-      if (window.AppState.currentIndex < total - 1) {
-        this.goTo(window.AppState.currentIndex + 1);
-      } else {
-        this.openSubmitModal();
-      }
+      if (window.AppState.currentIndex < total - 1) this.goTo(window.AppState.currentIndex + 1);
+      else this.openSubmitModal();
     });
 
     document.getElementById("clear-btn")?.addEventListener("click", () => {
@@ -84,19 +93,10 @@ window.AppController = {
       this.openSubmitModal();
     });
 
-    document.getElementById("timer-pause-btn")?.addEventListener("click", () => {
-      window.AppTimer.togglePause();
-    });
-
-    document.getElementById("palette-toggle-btn")?.addEventListener("click", () => {
-      window.AppPalette.openDrawer();
-    });
-    document.getElementById("palette-backdrop")?.addEventListener("click", () => {
-      window.AppPalette.closeDrawer();
-    });
-    document.getElementById("palette-close-btn")?.addEventListener("click", () => {
-      window.AppPalette.closeDrawer();
-    });
+    document.getElementById("timer-pause-btn")?.addEventListener("click", () => window.AppTimer.togglePause());
+    document.getElementById("palette-toggle-btn")?.addEventListener("click", () => window.AppPalette.openDrawer());
+    document.getElementById("palette-backdrop")?.addEventListener("click", () => window.AppPalette.closeDrawer());
+    document.getElementById("palette-close-btn")?.addEventListener("click", () => window.AppPalette.closeDrawer());
 
     document.getElementById("modal-cancel-btn")?.addEventListener("click", () => {
       document.getElementById("submit-modal").classList.add("hidden");
@@ -110,16 +110,13 @@ window.AppController = {
       if (!window.APP_CONFIG.features.keyboardShortcuts) return;
       if (!window.AppState.started || window.AppState.finished) return;
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-
       const key = e.key.toLowerCase();
       if (key === "arrowright") this.goTo(window.AppState.currentIndex + 1);
       else if (key === "arrowleft") this.goTo(window.AppState.currentIndex - 1);
       else if (["a", "b", "c", "d"].includes(key)) {
         const optIdx = key.charCodeAt(0) - 97;
         const q = window.AppState.testData.questions[window.AppState.currentIndex];
-        if (q && q.options && optIdx < q.options.length) {
-          this.handleSelectOption(optIdx);
-        }
+        if (q && q.options && optIdx < q.options.length) this.handleSelectOption(optIdx);
       }
     });
   },
@@ -129,7 +126,6 @@ window.AppController = {
       const el = document.getElementById(id);
       if (el) el.classList.toggle("hidden", id !== viewId);
     });
-
     const inRunner = viewId === "runner-view";
     document.getElementById("timer-pill")?.classList.toggle("hidden", !inRunner);
     document.getElementById("finish-btn")?.classList.toggle("hidden", !inRunner);
@@ -137,15 +133,16 @@ window.AppController = {
   },
 
   showSetupScreen() {
-    const test = this.loadedTest;
+    const meta = this.loadedMeta;
     const cfg = window.APP_CONFIG;
-    const mins = this.loadedMeta?.durationMinutes || Math.ceil(test.questions.length * cfg.timer.minutesPerQuestion);
-    const maxMarks = test.questions.length * cfg.scoring.correctMarks;
+    const qCount = meta.questionsCount || 0;
+    const mins = meta.durationMinutes || Math.ceil(qCount * cfg.timer.minutesPerQuestion);
+    const maxMarks = qCount * (meta.marksPerCorrect || cfg.scoring.correctMarks);
 
-    document.getElementById("nav-test-title").textContent = test.source || "UPSC Prelims Test";
-    document.getElementById("setup-title").textContent = test.title;
-    document.getElementById("setup-subject").textContent = test.subject || "General Studies";
-    document.getElementById("setup-qcount").textContent = `${test.questions.length} Questions`;
+    document.getElementById("nav-test-title").textContent = meta.source || "UPSC Prelims Test";
+    document.getElementById("setup-title").textContent = meta.title;
+    document.getElementById("setup-subject").textContent = meta.subject || "General Studies";
+    document.getElementById("setup-qcount").textContent = `${qCount} Questions`;
     document.getElementById("setup-duration").textContent = `${mins} Minutes`;
     document.getElementById("setup-maxmarks").textContent = `${maxMarks} Marks`;
     document.getElementById("setup-marking").textContent = `+${cfg.scoring.correctMarks} / -${cfg.scoring.negativeMarks.toFixed(2)}`;
@@ -154,7 +151,7 @@ window.AppController = {
       document.querySelectorAll(".mode-option").forEach((card) => {
         card.classList.toggle("selected", card.getAttribute("data-mode") === this.selectedMode);
       });
-      this.checkSavedAttempt(mins);
+      this.checkSavedAttempt();
     };
 
     document.querySelectorAll(".mode-option").forEach((card) => {
@@ -164,38 +161,100 @@ window.AppController = {
       };
     });
 
-    document.getElementById("start-test-btn").onclick = () => {
-      window.AppState.clearSaved(test.id, this.selectedMode);
-      this.startFresh(mins);
+    // LOGIN-FIRST GATE FOR BOTH EXAM MODE AND PRACTICE (HATHOHATH) MODE!
+    document.getElementById("start-test-btn").onclick = async () => {
+      await this.requireLoginAndBegin(this.selectedMode, mins, false);
     };
 
     syncModeCards();
     this.setView("setup-view");
   },
 
+  async requireLoginAndBegin(mode, mins, isResume) {
+    const lb = window.AppLeaderboard;
+    if (!lb || !lb.isLoggedIn()) {
+      lb.openAuthModal(async () => {
+        await this.beginProtectedTest(mode, mins, isResume);
+      }, mode);
+      return;
+    }
+    await this.beginProtectedTest(mode, mins, isResume);
+  },
+
+  async beginProtectedTest(mode, mins, isResume) {
+    const lb = window.AppLeaderboard;
+    const testId = this.loadedMeta.id;
+    const startBtn = document.getElementById("start-test-btn");
+    const resumeBtn = document.getElementById("resume-test-btn");
+    const activeBtn = isResume ? resumeBtn : startBtn;
+    const oldTxt = activeBtn ? activeBtn.textContent : "";
+    if (activeBtn) { activeBtn.disabled = true; activeBtn.textContent = "Loading securely..."; }
+
+    try {
+      // 1. Start / verify attempt on server (for BOTH Exam & Practice modes)
+      const attempt = await lb.startServerAttempt(testId, mode);
+      if (attempt && attempt.needLogin) {
+        if (activeBtn) { activeBtn.disabled = false; activeBtn.textContent = oldTxt; }
+        lb.openAuthModal(async () => {
+          await this.beginProtectedTest(mode, mins, isResume);
+        }, mode);
+        return;
+      }
+
+      if (mode === "exam" && attempt && attempt.alreadySubmitted) {
+        if (activeBtn) { activeBtn.disabled = false; activeBtn.textContent = oldTxt; }
+        window.AppUtils.showToast("Aapka 1st Official Attempt lock ho chuka hai! Hathohath Mode try karein.", 3800);
+        window.location.href = `leaderboard.html?test=${encodeURIComponent(lb.getTestId(testId))}`;
+        return;
+      }
+
+      // 2. Load protected test questions from Private Cloudflare R2
+      const loaded = await window.AppLoader.loadProtectedTest(testId, mode);
+      this.loadedTest = loaded.test;
+      this.loadedMeta = loaded.meta || this.loadedMeta;
+
+      if (activeBtn) { activeBtn.disabled = false; activeBtn.textContent = oldTxt; }
+
+      if (isResume) {
+        const saved = window.AppState.loadSaved(testId, mode);
+        if (saved && saved.started && !saved.finished) {
+          window.AppState.restore(saved, this.loadedTest, mode);
+          this.enterRunner();
+          return;
+        }
+      }
+
+      window.AppState.clearSaved(testId, mode);
+      this.startFresh(mins, mode);
+    } catch (err) {
+      if (activeBtn) { activeBtn.disabled = false; activeBtn.textContent = oldTxt; }
+      if (err && err.needLogin) {
+        lb.openAuthModal(async () => {
+          await this.beginProtectedTest(mode, mins, isResume);
+        }, mode);
+        return;
+      }
+      window.AppUtils.showToast(err?.message || "Test load nahi ho paya. Dobara try karein.", 3600);
+    }
+  },
+
   checkSavedAttempt() {
-    const saved = window.AppState.loadSaved(this.loadedTest.id, this.selectedMode);
+    const saved = window.AppState.loadSaved(this.loadedMeta.id, this.selectedMode);
     const resumeBtn = document.getElementById("resume-test-btn");
     if (saved && saved.started && !saved.finished && Object.keys(saved.answers || {}).length > 0) {
       resumeBtn.classList.remove("hidden");
-      resumeBtn.onclick = () => {
-        window.AppState.restore(saved, this.loadedTest, this.selectedMode);
-        this.enterRunner();
+      resumeBtn.onclick = async () => {
+        const mins = this.loadedMeta.durationMinutes || Math.ceil((this.loadedMeta.questionsCount || 40) * window.APP_CONFIG.timer.minutesPerQuestion);
+        await this.requireLoginAndBegin(this.selectedMode, mins, true);
       };
     } else {
       resumeBtn.classList.add("hidden");
     }
   },
 
-  startFresh(mins) {
-    window.AppState.init(this.loadedTest, this.selectedMode, mins);
+  startFresh(mins, mode) {
+    window.AppState.init(this.loadedTest, mode || this.selectedMode, mins);
     window.AppState.save();
-
-    // Register server-tracked start time & attempt_uid (non-blocking if guest/offline)
-    if (window.AppLeaderboard && typeof window.AppLeaderboard.startServerAttempt === "function") {
-      window.AppLeaderboard.startServerAttempt(this.loadedTest.id, this.selectedMode);
-    }
-
     this.enterRunner();
   },
 
@@ -217,9 +276,7 @@ window.AppController = {
   handleSelectOption(optIdx) {
     const state = window.AppState;
     const isAnswered = state.answers[state.currentIndex] !== undefined;
-    if (state.mode === "instant" && isAnswered && !window.APP_CONFIG.features.allowChangeAnswerInInstantMode) {
-      return;
-    }
+    if (state.mode === "instant" && isAnswered && !window.APP_CONFIG.features.allowChangeAnswerInInstantMode) return;
     state.answers[state.currentIndex] = optIdx;
     state.save();
     this.renderCurrent();
@@ -239,11 +296,9 @@ window.AppController = {
     const total = window.AppState.testData.questions.length;
     const answered = Object.keys(window.AppState.answers).length;
     const review = window.AppState.reviewSet.size;
-    const left = total - answered;
-
     document.getElementById("modal-total").textContent = total;
     document.getElementById("modal-answered").textContent = answered;
-    document.getElementById("modal-unattempted").textContent = left;
+    document.getElementById("modal-unattempted").textContent = total - answered;
     document.getElementById("modal-review").textContent = review;
     document.getElementById("submit-modal").classList.remove("hidden");
   },
@@ -253,20 +308,15 @@ window.AppController = {
     window.AppState.finished = true;
     window.AppState.finishedAt = Date.now();
     window.AppState.save();
-
-    if (autoExpired) {
-      window.AppUtils.showToast("⏰ Time is up! Test auto-submitted.", 3200);
-    }
+    if (autoExpired) window.AppUtils.showToast("⏰ Time is up! Test auto-submitted.", 3200);
 
     this.setView("result-view");
     window.AppResult.render(
       () => {
-        window.AppState.clearSaved(this.loadedTest.id, this.selectedMode);
+        window.AppState.clearSaved(this.loadedMeta.id, this.selectedMode);
         this.showSetupScreen();
       },
-      () => {
-        window.location.href = "index.html";
-      }
+      () => { window.location.href = "index.html"; }
     );
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
