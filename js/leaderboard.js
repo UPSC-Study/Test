@@ -1,15 +1,17 @@
 /**
  * ==========================================================
- * SECURE LIVE LEADERBOARD & AUTH MODULE (v2 — FRONTEND)
- * - Uses server-verified Student Login/Register session token.
- * - Sends ONLY raw selected answers map to /api/submit.
- * - Server calculates official score, time, & rank.
- * - Never trusts or stores passwords or admin keys.
+ * SECURE LIVE LEADERBOARD & AUTH MODULE (v3 — FRONTEND)
+ * - Calls POST /api/attempts/start to obtain server attempt_uid.
+ * - Sends MANDATORY attempt_uid + raw answers on /api/submit.
+ * - NEVER sends client time_taken_sec for official Exam Mode.
+ * - Handles 409 Conflict (already submitted / replay) cleanly.
+ * - Practice Mode ('instant') remains unlimited.
  * ==========================================================
  */
 window.AppLeaderboard = {
   TOKEN_KEY: "upsc_auth_token_v2",
   STUDENT_KEY: "upsc_auth_student_v2",
+  ATTEMPT_PREFIX: "upsc_attempt_uid_v3_",
 
   getApiBase() {
     const raw = (window.LEADERBOARD_CONFIG && window.LEADERBOARD_CONFIG.apiBaseUrl) || "";
@@ -32,9 +34,7 @@ window.AppLeaderboard = {
     try {
       const raw = localStorage.getItem(this.STUDENT_KEY);
       return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
+    } catch { return null; }
   },
 
   saveSession(token, student) {
@@ -47,16 +47,26 @@ window.AppLeaderboard = {
     localStorage.removeItem(this.STUDENT_KEY);
   },
 
-  getTestId() {
+  getTestId(explicitId) {
+    if (explicitId) {
+      return String(explicitId).replace(/^data\//i, "").replace(/\.json$/i, "").toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 64);
+    }
     const state = window.AppState;
     const params = new URLSearchParams(window.location.search);
     const rawFile = params.get("test") || state?.testData?.id || "day15";
-    return String(rawFile)
-      .replace(/^data\//i, "")
-      .replace(/\.json$/i, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9_-]/g, "_")
-      .slice(0, 64);
+    return String(rawFile).replace(/^data\//i, "").replace(/\.json$/i, "").toLowerCase().replace(/[^a-z0-9_-]/g, "_").slice(0, 64);
+  },
+
+  saveAttemptUid(testId, mode, uid) {
+    if (uid) localStorage.setItem(`${this.ATTEMPT_PREFIX}${testId}_${mode}`, uid);
+  },
+
+  getAttemptUid(testId, mode) {
+    return localStorage.getItem(`${this.ATTEMPT_PREFIX}${testId}_${mode}`) || "";
+  },
+
+  clearAttemptUid(testId, mode) {
+    localStorage.removeItem(`${this.ATTEMPT_PREFIX}${testId}_${mode}`);
   },
 
   formatShortTime(sec) {
@@ -72,19 +82,46 @@ window.AppLeaderboard = {
     if (state && state.answers) {
       Object.keys(state.answers).forEach((k) => {
         const val = state.answers[k];
-        if (val !== null && val !== undefined) {
-          map[String(k)] = Number(val);
-        }
+        if (val !== null && val !== undefined) map[String(k)] = Number(val);
       });
     }
     return map;
+  },
+
+  // Called automatically when user clicks Start Test (non-blocking)
+  async startServerAttempt(rawTestId, mode) {
+    if (!this.isConfigured()) return null;
+    const token = this.getToken();
+    if (!token) return null;
+    const testId = this.getTestId(rawTestId);
+
+    try {
+      const res = await fetch(`${this.getApiBase()}/api/attempts/start`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ test_id: testId, mode }),
+      });
+      const data = await res.json();
+      if (res.ok && data.ok && data.attempt_uid) {
+        this.saveAttemptUid(testId, mode, data.attempt_uid);
+        return data;
+      }
+      if (res.status === 409 && data.alreadySubmitted) {
+        window.AppUtils?.showToast("Aapka 1st Official Attempt lock ho chuka hai. Practice Mode unlimited hai!", 3600);
+        return data;
+      }
+    } catch {}
+    return null;
   },
 
   renderMountHtml() {
     return `<div id="result-leaderboard-mount" class="lb-result-mount"></div>`;
   },
 
-  async initOnResultPage(stats, timeUsed) {
+  async initOnResultPage() {
     const mount = document.getElementById("result-leaderboard-mount");
     if (!mount) return;
 
@@ -93,7 +130,7 @@ window.AppLeaderboard = {
         <div class="lb-card lb-setup-hint">
           <div class="lb-hint-ico">🔐</div>
           <div>
-            <strong>Secure Live Leaderboard (Ready to Connect)</strong>
+            <strong>Secure Live Leaderboard (v3 Ready)</strong>
             <p><code>operation-prelims</code> Worker URL ko <code>js/leaderboard-config.js</code> me daalte hi server-verified Rank active ho jayega.</p>
           </div>
           <a href="leaderboard.html" class="lb-btn-link">Open Leaderboard →</a>
@@ -109,8 +146,8 @@ window.AppLeaderboard = {
       mount.innerHTML = `
         <div class="lb-card lb-practice-note">
           <div>
-            <strong>🏆 Live Rank Leaderboard</strong>
-            <p>Official rank sirf <b>Exam Mode</b> (1st attempt, server-graded) me count hota hai.</p>
+            <strong>🏆 Practice Mode (Unlimited Attempts)</strong>
+            <p>Official rank sirf <b>Exam Mode</b> (1st attempt, server-timed &amp; server-graded) me count hota hai.</p>
           </div>
           <a href="leaderboard.html?test=${encodeURIComponent(testId)}" class="lb-btn-link">View Rank Board →</a>
         </div>
@@ -122,24 +159,23 @@ window.AppLeaderboard = {
 
     const token = this.getToken();
     const student = this.getStudent();
-
     if (!token || !student) {
-      this.renderAuthCard(mount, testId, stats, timeUsed);
+      this.renderAuthCard(mount, testId);
       this.loadPreview(testId, null);
       return;
     }
 
-    mount.innerHTML = `<div class="lb-card lb-loading-card"><span>🔐 Verifying session &amp; grading on server...</span></div>`;
-    await this.submitRawAnswers(mount, testId, timeUsed);
+    mount.innerHTML = `<div class="lb-card lb-loading-card"><span>🔐 Verifying server attempt &amp; grading...</span></div>`;
+    await this.submitRawAnswers(mount, testId);
   },
 
-  renderAuthCard(mount, testId, stats, timeUsed) {
+  renderAuthCard(mount, testId) {
     mount.innerHTML = `
       <div class="lb-card lb-auth-card">
         <div class="lb-name-head">
-          <span class="lb-pill-gold">🔐 Verified Student Rank</span>
+          <span class="lb-pill-gold">🔐 Verified Student Rank (v3)</span>
           <h3>Official Rank ke Liye Login / Register Karein</h3>
-          <p>Server aapke raw answers ko D1 answer key se verify karke asli score aur rank banata hai.</p>
+          <p>Server aapke attempt start time aur raw answers ko D1 se verify karke rank banata hai.</p>
         </div>
 
         <div class="lb-auth-tabs">
@@ -206,7 +242,7 @@ window.AppLeaderboard = {
           return;
         }
         this.saveSession(data.token, data.student);
-        await this.submitRawAnswers(mount, testId, timeUsed);
+        await this.submitRawAnswers(mount, testId);
       } catch {
         errEl.textContent = "Server se connect nahi ho paya.";
         submitBtn.disabled = false;
@@ -214,12 +250,47 @@ window.AppLeaderboard = {
     });
   },
 
-  async submitRawAnswers(mount, testId, timeUsed) {
+  async submitRawAnswers(mount, testId) {
     const esc = window.AppUtils.escapeHtml;
     const token = this.getToken();
     const student = this.getStudent();
 
+    // Ensure a valid server-issued attempt_uid exists before submitting
+    let attemptUid = this.getAttemptUid(testId, "exam");
+    if (!attemptUid) {
+      const started = await this.startServerAttempt(testId, "exam");
+      if (started && started.alreadySubmitted) {
+        mount.innerHTML = `
+          <div class="lb-card lb-practice-note">
+            <div>
+              <strong>🔒 1st Official Attempt Already Locked</strong>
+              <p>Aapka pehla Exam Mode score pehle hi leaderboard par lock hai. Unlimited practice ke liye Hathohath Mode use karein.</p>
+            </div>
+            <a href="leaderboard.html?test=${encodeURIComponent(testId)}" class="lb-btn-link">View Rank Board →</a>
+          </div>
+          <div id="lb-top-preview"></div>
+        `;
+        this.loadPreview(testId, null);
+        return;
+      }
+      attemptUid = (started && started.attempt_uid) || "";
+    }
+
+    if (!attemptUid) {
+      mount.innerHTML = `
+        <div class="lb-card lb-practice-note">
+          <div>
+            <strong>⚠️ Official Attempt Start Nahi Ho Paya</strong>
+            <p>Confirm karein ki is test ki official answer key server D1 par uploaded hai.</p>
+          </div>
+          <a href="leaderboard.html?test=${encodeURIComponent(testId)}" class="lb-btn-link">View Board →</a>
+        </div>
+      `;
+      return;
+    }
+
     try {
+      // Notice: time_taken_sec is NOT sent! Server computes elapsed time from started_at.
       const res = await fetch(`${this.getApiBase()}/api/submit`, {
         method: "POST",
         headers: {
@@ -228,18 +299,35 @@ window.AppLeaderboard = {
         },
         body: JSON.stringify({
           test_id: testId,
+          attempt_uid: attemptUid,
+          mode: "exam",
           answers: this.buildRawAnswersMap(),
-          time_taken_sec: timeUsed,
         }),
       });
 
       if (res.status === 401) {
         this.clearSession();
-        this.renderAuthCard(mount, testId, null, timeUsed);
+        this.renderAuthCard(mount, testId);
         return;
       }
 
       const data = await res.json();
+      if (res.status === 409) {
+        this.clearAttemptUid(testId, "exam");
+        mount.innerHTML = `
+          <div class="lb-card lb-practice-note">
+            <div>
+              <strong>🔒 1st Official Attempt Already Locked</strong>
+              <p>${esc(data.error || "Duplicate submission blocked.")}</p>
+            </div>
+            <a href="leaderboard.html?test=${encodeURIComponent(testId)}" class="lb-btn-link">View Rank Board →</a>
+          </div>
+          <div id="lb-top-preview"></div>
+        `;
+        this.loadPreview(testId, null);
+        return;
+      }
+
       if (!res.ok || !data.ok) {
         mount.innerHTML = `
           <div class="lb-card lb-practice-note">
@@ -249,18 +337,17 @@ window.AppLeaderboard = {
             </div>
             <a href="leaderboard.html?test=${encodeURIComponent(testId)}" class="lb-btn-link">View Board →</a>
           </div>
-          <div id="lb-top-preview"></div>
         `;
-        this.loadPreview(testId, null);
         return;
       }
 
+      this.clearAttemptUid(testId, "exam");
       mount.innerHTML = `
         <div class="lb-rank-hero">
           <div class="lb-rank-left">
-            <span class="lb-pill-gold">${data.isFirstAttempt ? "✅ Server-Verified 1st Attempt" : "🔒 1st Attempt Locked"}</span>
+            <span class="lb-pill-gold">✅ Server-Verified Official Rank</span>
             <h3>${esc(student?.name || "Student")}${student?.city ? ` <small>(${esc(student.city)})</small>` : ""}</h3>
-            <p>Server-graded official score: <strong>${Number(data.officialScore).toFixed(2)}</strong></p>
+            <p>Score: <strong>${Number(data.officialScore).toFixed(2)}</strong> • Server Time: <strong>${this.formatShortTime(data.result?.timeTakenSec)}</strong></p>
           </div>
           <div class="lb-rank-badge">
             <span class="rb-lbl">YOUR RANK</span>
@@ -286,7 +373,7 @@ window.AppLeaderboard = {
           } catch {}
           this.clearSession();
           window.AppUtils?.showToast("Logged out successfully.");
-          this.renderAuthCard(mount, testId, null, timeUsed);
+          this.renderAuthCard(mount, testId);
         });
       }
 

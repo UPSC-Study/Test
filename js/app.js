@@ -1,7 +1,8 @@
 /**
  * ============================================
- * MAIN APPLICATION CONTROLLER
- * Coordinates loader, setup, runner, timer & result
+ * MAIN APPLICATION CONTROLLER (v3)
+ * Coordinates loader, setup, runner, timer,
+ * server-tracked attempt start & result.
  * ============================================
  */
 window.AppController = {
@@ -24,7 +25,7 @@ window.AppController = {
       this.loadedTest = await window.AppLoader.loadTest(file);
       this.showSetupScreen();
     } catch (err) {
-      this.showErrorView(err.message);
+      this.showError(err.message);
     }
   },
 
@@ -33,7 +34,6 @@ window.AppController = {
       window.AppUtils.toggleTheme();
     });
 
-    // Language Switcher
     document.querySelectorAll("#lang-switcher button").forEach((btn) => {
       btn.addEventListener("click", () => {
         const lang = btn.getAttribute("data-lang");
@@ -48,7 +48,6 @@ window.AppController = {
       });
     });
 
-    // Navigation & Runner buttons
     document.getElementById("prev-btn")?.addEventListener("click", () => this.goTo(window.AppState.currentIndex - 1));
     document.getElementById("next-btn")?.addEventListener("click", () => {
       const total = window.AppState.testData.questions.length;
@@ -85,12 +84,10 @@ window.AppController = {
       this.openSubmitModal();
     });
 
-    // Timer pause
     document.getElementById("timer-pause-btn")?.addEventListener("click", () => {
       window.AppTimer.togglePause();
     });
 
-    // Mobile palette drawer
     document.getElementById("palette-toggle-btn")?.addEventListener("click", () => {
       window.AppPalette.openDrawer();
     });
@@ -101,7 +98,6 @@ window.AppController = {
       window.AppPalette.closeDrawer();
     });
 
-    // Submit modal
     document.getElementById("modal-cancel-btn")?.addEventListener("click", () => {
       document.getElementById("submit-modal").classList.add("hidden");
     });
@@ -110,7 +106,6 @@ window.AppController = {
       this.finishTest(false);
     });
 
-    // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       if (!window.APP_CONFIG.features.keyboardShortcuts) return;
       if (!window.AppState.started || window.AppState.finished) return;
@@ -178,7 +173,7 @@ window.AppController = {
     this.setView("setup-view");
   },
 
-  checkSavedAttempt(mins) {
+  checkSavedAttempt() {
     const saved = window.AppState.loadSaved(this.loadedTest.id, this.selectedMode);
     const resumeBtn = document.getElementById("resume-test-btn");
     if (saved && saved.started && !saved.finished && Object.keys(saved.answers || {}).length > 0) {
@@ -195,6 +190,12 @@ window.AppController = {
   startFresh(mins) {
     window.AppState.init(this.loadedTest, this.selectedMode, mins);
     window.AppState.save();
+
+    // Register server-tracked start time & attempt_uid (non-blocking if guest/offline)
+    if (window.AppLeaderboard && typeof window.AppLeaderboard.startServerAttempt === "function") {
+      window.AppLeaderboard.startServerAttempt(this.loadedTest.id, this.selectedMode);
+    }
+
     this.enterRunner();
   },
 
@@ -202,8 +203,7 @@ window.AppController = {
     this.setView("runner-view");
     const modeTag = document.getElementById("runner-mode-badge");
     if (modeTag) {
-      modeTag.textContent =
-        window.AppState.mode === "instant" ? "⚡ Hathohath Mode" : "📝 Exam Mode";
+      modeTag.textContent = window.AppState.mode === "instant" ? "⚡ Hathohath Mode" : "📝 Exam Mode";
     }
     this.renderCurrent();
     window.AppTimer.start(() => this.finishTest(true));
@@ -271,9 +271,9 @@ window.AppController = {
     window.scrollTo({ top: 0, behavior: "smooth" });
   },
 
-  showErrorView(errMsg) {
+  showError(errMsg) {
     const msgEl = document.getElementById("error-msg");
-    if (msgEl) msgEl.textContent = errMsg || "Selected test could not be loaded.";
+    if (msgEl) msgEl.textContent = errMsg || "Test load nahi ho paya.";
     this.setView("error-view");
   },
 };
