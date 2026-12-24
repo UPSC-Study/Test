@@ -104,7 +104,7 @@
         <select id="lb-test-select" class="lb-select" aria-label="Select Test"></select>
         <div class="lb-search-wrap">
           <span class="lb-search-ico" aria-hidden="true">🔍</span>
-          <input type="search" id="lb-search-input" class="lb-search" placeholder="Search name or @username..." />
+          <input type="search" id="lb-search-input" class="lb-search" placeholder="Search student name..." />
         </div>
       </div>
     </div>
@@ -132,7 +132,7 @@
   <script src="js/config.js?v=9"></script>
   <script src="js/utils.js?v=9"></script>
   <script src="js/leaderboard-config.js?v=9"></script>
-  <script src="js/leaderboard.js?v=9"></script>
+  <script src="js/leaderboard.js?v=10"></script>
   <script>
     (function () {
       window.AppUtils.initTheme();
@@ -261,7 +261,7 @@
                   <span class="pod-avatar" aria-hidden="true">👤</span>
                   <div>
                     <div class="pod-name">${esc(r.name)}</div>
-                    ${r.username ? `<span class="pod-user-pill">@${esc(r.username)}</span>` : ""}
+                    ${r.is_me && r.username ? `<span class="pod-user-pill">👑 YOU • @${esc(r.username)}</span>` : ""}
                   </div>
                 </div>
                 <div class="pod-score">${Number(isOverall ? r.total_score : r.score).toFixed(2)}</div>
@@ -289,8 +289,7 @@
         const filtered = q
           ? currentRows.filter(
               (r) =>
-                String(r.name).toLowerCase().includes(q) ||
-                String(r.username || "").toLowerCase().includes(q)
+                String(r.name).toLowerCase().includes(q)
             )
           : currentRows;
 
@@ -313,7 +312,7 @@
             <tbody>
               ${filtered
                 .map((r) => {
-                  const isMe = myUser && String(r.username || "").toLowerCase() === myUser;
+                  const isMe = Boolean(r.is_me);
                   const accVal = Number(isOverall ? r.avg_accuracy : r.accuracy) || 0;
                   const accCls = accVal >= 70 ? "high" : accVal >= 40 ? "mid" : "low";
                   const rankHtml =
@@ -328,7 +327,7 @@
                       <span class="tbl-avatar ${isMe ? "me" : ""}" aria-hidden="true">👤</span>
                       <strong>${esc(r.name)}</strong>
                       ${isMe ? `<span class="tbl-you-pill">👑 YOU</span>` : ""}
-                      ${r.username ? `<span class="tbl-user-pill ${isMe ? "me" : ""}">@${esc(r.username)}</span>` : ""}
+                      ${isMe && r.username ? `<span class="tbl-user-pill me">@${esc(r.username)}</span>` : ""}
                     </div>
                   </td>
                   <td><span class="tbl-score-pill ${isMe ? "me" : ""}">${Number(isOverall ? r.total_score : r.score).toFixed(2)}</span></td>
@@ -360,7 +359,8 @@
             activeTab === "overall"
               ? `${lb.getApiBase()}/api/leaderboard/overall`
               : `${lb.getApiBase()}/api/leaderboard?test_id=${encodeURIComponent(currentTestId)}`;
-          const res = await fetch(endpoint);
+          const tok = lb.getToken ? lb.getToken() : "";
+          const res = await fetch(endpoint, tok ? { headers: { Authorization: `Bearer ${tok}` } } : {});
           const data = await res.json();
           currentRows = data.leaderboard || [];
           renderPodium(currentRows, activeTab === "overall");
