@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/variables.css?v=6" />
+  <link rel="stylesheet" href="css/layout.css?v=6" />
+  <link rel="stylesheet" href="css/components.css?v=6" />
+  <link rel="stylesheet" href="css/home.css?v=6" />
 </head>
 <body>
   <!-- Sticky Topbar -->
@@ -27,8 +27,8 @@
       <nav class="home-nav" aria-label="Primary navigation">
         <a href="index.html" class="active">🏠 Home</a>
         <a href="#available-tests">📋 Tests</a>
+        <a href="leaderboard.html">🏆 Leaderboard</a>
         <a href="#features">📚 Syllabus</a>
-        <a href="#features">📊 Analysis</a>
         <a href="#about-footer">ℹ️ About</a>
       </nav>
 
@@ -53,7 +53,7 @@
       <div class="upsc-hero-content">
         <span class="upsc-hero-badge">🎯 Operation Prelims 2027</span>
         <h1>UPSC Prelims Bilingual<span>Mock Tests</span></h1>
-        <p>Practice in <strong>Hathohath Mode</strong> (instant answer &amp; explanation) or <strong>Exam Mode</strong> (result after finish) with official UPSC negative marking, countdown timer, and detailed bilingual review.</p>
+        <p>Practice in <strong>Hathohath Mode</strong> (instant answer &amp; explanation) or <strong>Exam Mode</strong> (result after finish) with official UPSC negative marking, countdown timer, live leaderboard, and detailed bilingual review.</p>
       </div>
 
       <div class="hero-pills-row">
@@ -84,20 +84,18 @@
       </div>
 
       <div class="showcase-grid" id="showcase-grid">
-        <!-- Dynamic Test Card(s) inserted here -->
         <div class="showcase-test-card" id="tests-loading-card">
           <p style="color:var(--text-subtle);font-weight:600;">Tests load ho rahe hain...</p>
         </div>
 
-        <!-- Static Highlights Card with 3D Books Illustration -->
         <aside class="highlights-card" id="highlights-card">
           <img src="images/upsc-books.png" alt="UPSC Preparation Books and Checklist" class="highlights-img" />
           <ul class="highlights-list">
             <li><span class="chk-dot">✔</span><span>Bilingual (English + हिंदी) प्रश्न</span></li>
             <li><span class="chk-dot">✔</span><span>UPSC Prelims Pattern</span></li>
             <li><span class="chk-dot">✔</span><span>Negative Marking (+2 / −0.67)</span></li>
-            <li><span class="chk-dot">✔</span><span>Detailed Explanation</span></li>
-            <li><span class="chk-dot">✔</span><span>Performance Analysis</span></li>
+            <li><span class="chk-dot">✔</span><span>Live All-India Leaderboard</span></li>
+            <li><span class="chk-dot">✔</span><span>Detailed Explanation &amp; PDF</span></li>
           </ul>
         </aside>
       </div>
@@ -146,9 +144,10 @@
     </div>
   </footer>
 
-  <script src="js/config.js"></script>
-  <script src="js/utils.js"></script>
-  <script src="js/loader.js"></script>
+  <script src="js/config.js?v=6"></script>
+  <script src="js/utils.js?v=6"></script>
+  <script src="js/leaderboard-config.js?v=6"></script>
+  <script src="js/loader.js?v=6"></script>
   <script>
     (async function () {
       window.AppUtils.initTheme();
@@ -177,8 +176,8 @@
             </div>
           </div>
           <div class="test-card-actions">
-            <a class="btn btn-exam-solid" href="test.html?file=${encodeURIComponent(t.file)}&mode=exam">📝 Exam Mode</a>
-            <a class="btn btn-instant-soft" href="test.html?file=${encodeURIComponent(t.file)}&mode=instant">⚡ Hathohath</a>
+            <a class="btn btn-exam-solid" href="test.html?test=${encodeURIComponent(t.id)}&mode=exam">📝 Exam Mode</a>
+            <a class="btn btn-instant-soft" href="test.html?test=${encodeURIComponent(t.id)}&mode=instant">⚡ Hathohath</a>
           </div>
         </article>
       `;
@@ -191,15 +190,13 @@
         if (tests.length === 0) {
           showcaseGrid.insertAdjacentHTML(
             "afterbegin",
-            `<div class="showcase-test-card"><p style="color:var(--text-subtle);">Abhi data/ folder mein koi test JSON nahi mila.</p></div>`
+            `<div class="showcase-test-card"><p style="color:var(--text-subtle);">Abhi Private GitHub Repo bucket mein koi test JSON nahi mila.</p></div>`
           );
           return;
         }
 
-        // First test pairs beautifully beside the Highlights card
         highlightsCard.insertAdjacentHTML("beforebegin", buildCardHtml(tests[0]));
 
-        // Any additional tests (day16, day17, etc.) flow cleanly below
         if (tests.length > 1) {
           extraGrid.innerHTML = tests.slice(1).map(buildCardHtml).join("");
           extraGrid.classList.remove("hidden");
@@ -209,7 +206,7 @@
         if (loadingCard) {
           loadingCard.innerHTML = `
             <h3 style="margin-bottom:6px;">Tests load nahi ho paye</h3>
-            <p style="font-size:13.5px;color:var(--text-muted);">Kripya kuch der baad page refresh karein.</p>
+            <p style="font-size:13.5px;color:var(--text-muted);">${window.AppUtils.escapeHtml(err.message || "Kripya kuch der baad page refresh karein.")}</p>
           `;
         }
       }
