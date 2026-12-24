@@ -228,6 +228,11 @@ window.AppLeaderboard = {
         userStatus.style.color = "#d97706";
         return;
       }
+      if (!/[a-z]/.test(raw)) {
+        userStatus.textContent = "✘ Kam se kam 1 letter (a-z) zaroori hai (mobile no. allowed nahi).";
+        userStatus.style.color = "#dc2626";
+        return;
+      }
       userStatus.textContent = "Checking availability...";
       userStatus.style.color = "var(--text-muted)";
       userCheckTimer = setTimeout(async () => {
@@ -256,7 +261,7 @@ window.AppLeaderboard = {
         regFields.style.display = isReg ? "flex" : "none";
         nameInput.required = isReg;
         usernameInput.required = isReg;
-        mobileInput.placeholder = isReg ? "10-digit Mobile Number *" : "Mobile Number / @username / Email *";
+        mobileInput.placeholder = isReg ? "10-digit Mobile Number *" : "Mobile Number or Email *";
         const confirmEl = modal.querySelector("#lb-g-pass-confirm");
         const passRow = modal.querySelector("#lb-g-pass-row");
         if (passRow) passRow.classList.toggle("is-login", !isReg);
@@ -670,7 +675,8 @@ window.AppLeaderboard = {
     if (!el || !this.isConfigured()) return;
     const esc = window.AppUtils.escapeHtml;
     try {
-      const res = await fetch(`${this.getApiBase()}/api/leaderboard?test_id=${encodeURIComponent(testId)}&limit=5`);
+      const tok = this.getToken ? this.getToken() : "";
+      const res = await fetch(`${this.getApiBase()}/api/leaderboard?test_id=${encodeURIComponent(testId)}&limit=5`, tok ? { headers: { Authorization: `Bearer ${tok}` } } : {});
       const data = await res.json();
       if (!data.ok || !data.leaderboard || data.leaderboard.length === 0) return;
 
