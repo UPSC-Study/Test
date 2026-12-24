@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Live Leaderboard — UPSC Prelims Test Series</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css?v=4" />
+  <link rel="stylesheet" href="css/layout.css?v=4" />
+  <link rel="stylesheet" href="css/components.css?v=4" />
+  <link rel="stylesheet" href="css/leaderboard.css?v=4" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">UP</div>
+        <div class="brand-text">
+          <span class="brand-title">UPSC Prelims Leaderboard</span>
+          <span class="brand-subtitle">← Back to All Tests</span>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">🏠 Tests</a>
+        <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lb-page-wrap">
+    <section class="lb-page-hero">
+      <div>
+        <span class="lb-pill-gold">🏆 Official Live Rankings</span>
+        <h1>All-India Mock Test Leaderboard</h1>
+        <p>Exam Mode (1st Attempt Only) • Tie-breaker: Score → Time Taken → Accuracy</p>
+      </div>
+      <a href="https://t.me/+65gnlpAsWaYxNTM1" target="_blank" rel="noopener" class="lb-btn-white">✈️ Join Telegram</a>
+    </section>
+
+    <div class="lb-controls">
+      <div class="lb-tab-group">
+        <button type="button" class="lb-tab active" data-tab="test">📊 Test-wise Rank</button>
+        <button type="button" class="lb-tab" data-tab="overall">🌟 Overall Series Rank</button>
+      </div>
+      <div class="lb-filter-right">
+        <select id="lb-test-select" class="lb-select" aria-label="Select Test"></select>
+        <input type="search" id="lb-search-input" class="lb-search" placeholder="Search student name..." />
+      </div>
+    </div>
+
+    <div id="lb-podium-mount"></div>
+
+    <div class="lb-table-card">
+      <div class="lb-table-scroll" id="lb-table-mount">
+        <div style="padding:28px;text-align:center;color:var(--text-muted);">Loading leaderboard...</div>
+      </div>
+    </div>
+
+    <div class="lb-tg-banner">
+      <div>
+        <strong>📢 Daily Tests, Explanations &amp; Toppers PDFs</strong>
+        <div style="font-size:12.5px;opacity:0.92;">Regular practice updates ke liye Telegram channel join karein!</div>
+      </div>
+      <a href="https://t.me/+65gnlpAsWaYxNTM1" target="_blank" rel="noopener">Click here to join Telegram Channel</a>
+    </div>
+  </main>
+
+  <script src="js/config.js?v=4"></script>
+  <script src="js/utils.js?v=4"></script>
+  <script src="js/leaderboard-config.js?v=4"></script>
+  <script src="js/leaderboard.js?v=4"></script>
+  <script>
+    (function () {
+      window.AppUtils.initTheme();
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => window.AppUtils.toggleTheme());
+
+      const esc = window.AppUtils.escapeHtml;
+      const lb = window.AppLeaderboard;
+      const params = new URLSearchParams(window.location.search);
+
+      let activeTab = "test";
+      let currentRows = [];
+      let currentTestId = params.get("test") || "";
+
+      const podiumEl = document.getElementById("lb-podium-mount");
+      const tableEl = document.getElementById("lb-table-mount");
+      const selectEl = document.getElementById("lb-test-select");
+      const searchEl = document.getElementById("lb-search-input");
+
+      function renderPodium(rows, isOverall) {
+        if (!rows || rows.length === 0) {
+          podiumEl.innerHTML = "";
+          return;
+        }
+        const top3 = rows.slice(0, 3);
+        const order = top3.length >= 2 ? [top3[1], top3[0], top3[2]].filter(Boolean) : top3;
+        const medals = { 1: "🥇", 2: "🥈", 3: "🥉" };
+
+        podiumEl.innerHTML = `
+          <div class="lb-podium">
+            ${order
+              .map(
+                (r) => `
+              <div class="podium-card podium-${r.rank}">
+                <div class="pod-medal">${medals[r.rank] || "#" + r.rank}</div>
+                <div class="pod-name">${esc(r.name)}</div>
+                ${r.city ? `<div class="pod-city">${esc(r.city)}</div>` : ""}
+                <div class="pod-score">${Number(isOverall ? r.total_score : r.score).toFixed(2)}</div>
+                <div class="pod-meta">
+                  ${isOverall ? `${r.tests_taken} Tests • ${r.avg_accuracy}% Acc` : `${r.accuracy}% Acc • ${lb.formatShortTime(r.time_taken_sec)}`}
+                </div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderTable() {
+        const q = searchEl.value.trim().toLowerCase();
+        const isOverall = activeTab === "overall";
+        const filtered = q
+          ? currentRows.filter((r) => String(r.name).toLowerCase().includes(q) || String(r.city || "").toLowerCase().includes(q))
+          : currentRows;
+
+        if (!filtered.length) {
+          tableEl.innerHTML = `<div style="padding:30px;text-align:center;color:var(--text-muted);">Koi record nahi mila. Pehla Exam Mode attempt dein aur #1 rank banayein!</div>`;
+          return;
+        }
+
+        const medals = { 1: "🥇 1", 2: "🥈 2", 3: "🥉 3" };
+        tableEl.innerHTML = `
+          <table class="lb-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Student</th>
+                <th>Score</th>
+                ${isOverall ? "<th>Tests</th><th>Avg Accuracy</th>" : "<th>Correct / Wrong</th><th>Accuracy</th>"}
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered
+                .map(
+                  (r) => `
+                <tr>
+                  <td class="rank-num">${medals[r.rank] || "#" + r.rank}</td>
+                  <td><strong>${esc(r.name)}</strong>${r.city ? `<br><small style="color:var(--text-subtle);">${esc(r.city)}</small>` : ""}</td>
+                  <td class="score-cell">${Number(isOverall ? r.total_score : r.score).toFixed(2)}</td>
+                  ${
+                    isOverall
+                      ? `<td>${r.tests_taken}</td><td>${r.avg_accuracy}%</td>`
+                      : `<td><span style="color:#16a34a;font-weight:700;">✔ ${r.correct}</span> / <span style="color:#dc2626;font-weight:700;">✘ ${r.wrong}</span></td><td>${r.accuracy}%</td>`
+                  }
+                  <td>${lb.formatShortTime(isOverall ? r.total_time_sec : r.time_taken_sec)}</td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      async function loadData() {
+        if (!lb.isConfigured()) {
+          podiumEl.innerHTML = "";
+          tableEl.innerHTML = `
+            <div style="padding:32px;text-align:center;">
+              <h3 style="margin-bottom:8px;">⚙️ Cloudflare Worker Connect Karein</h3>
+              <p style="font-size:13.5px;color:var(--text-muted);">Apna live Worker URL <code>js/leaderboard-config.js</code> me paste karte hi ye leaderboard live ho jayega.</p>
+            </div>
+          `;
+          return;
+        }
+
+        tableEl.innerHTML = `<div style="padding:26px;text-align:center;color:var(--text-muted);">Loading rankings...</div>`;
+        try {
+          const endpoint =
+            activeTab === "overall"
+              ? `${lb.getApiBase()}/api/leaderboard/overall`
+              : `${lb.getApiBase()}/api/leaderboard?test_id=${encodeURIComponent(currentTestId)}`;
+          const res = await fetch(endpoint);
+          const data = await res.json();
+          currentRows = data.leaderboard || [];
+          renderPodium(currentRows, activeTab === "overall");
+          renderTable();
+        } catch {
+          podiumEl.innerHTML = "";
+          tableEl.innerHTML = `<div style="padding:28px;text-align:center;color:#dc2626;">Leaderboard load nahi ho paya. Internet ya Worker URL check karein.</div>`;
+        }
+      }
+
+      async function init() {
+        if (!lb.isConfigured()) {
+          loadData();
+          return;
+        }
+        try {
+          const res = await fetch(`${lb.getApiBase()}/api/tests`);
+          const data = await res.json();
+          const tests = data.tests || [];
+          if (tests.length > 0) {
+            selectEl.innerHTML = tests
+              .map((t) => `<option value="${esc(t.test_id)}">${esc(t.test_id.toUpperCase())} — ${t.total_students} Students</option>`)
+              .join("");
+            if (currentTestId && tests.some((t) => t.test_id === currentTestId)) {
+              selectEl.value = currentTestId;
+            } else {
+              currentTestId = tests[0].test_id;
+              selectEl.value = currentTestId;
+            }
+          } else {
+            selectEl.innerHTML = `<option value="${esc(currentTestId || "day15")}">No Ranked Tests Yet</option>`;
+          }
+        } catch {
+          // ignore
+        }
+        loadData();
+      }
+
+      document.querySelectorAll(".lb-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".lb-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          activeTab = tab.getAttribute("data-tab");
+          selectEl.style.display = activeTab === "overall" ? "none" : "";
+          loadData();
+        });
+      });
+
+      selectEl.addEventListener("change", () => {
+        currentTestId = selectEl.value;
+        loadData();
+      });
+
+      searchEl.addEventListener("input", renderTable);
+
+      init();
+    })();
+  </script>
+</body>
+</html>
