@@ -1,18 +1,16 @@
 /**
  * ============================================
- * MAIN APPLICATION CONTROLLER (v5 — PRIVATE R2 + LOGIN FIRST)
- * - Shows test Setup Screen from public `/api/catalog` metadata.
- * - Requires Student Login/Register BEFORE starting BOTH
- *   Exam Mode AND Hathohath (Practice) Mode!
- * - Loads protected questions from Private Cloudflare R2:
- *     * Exam Mode    -> answers & explanations stripped by server.
- *     * Practice Mode -> full answers & explanations for logged-in student.
+ * MAIN APPLICATION CONTROLLER (v7 — GUEST + LOGIN)
+ * Supports BOTH:
+ *  - Logged-in Student Mode (Exam & Practice)
+ *  - Guest Mode (Exam & Practice -> Claim Rank at end!)
  * ============================================
  */
 window.AppController = {
   selectedMode: "exam",
   loadedTest: null,
   loadedMeta: null,
+  isGuestRun: false,
 
   async init() {
     window.AppUtils.initTheme();
@@ -161,43 +159,90 @@ window.AppController = {
       };
     });
 
-    // LOGIN-FIRST GATE FOR BOTH EXAM MODE AND PRACTICE (HATHOHATH) MODE!
     document.getElementById("start-test-btn").onclick = async () => {
-      await this.requireLoginAndBegin(this.selectedMode, mins, false);
+      await this.requireLoginOrGuest(this.selectedMode, mins, false);
     };
 
     syncModeCards();
     this.setView("setup-view");
   },
 
-  async requireLoginAndBegin(mode, mins, isResume) {
+  async requireLoginOrGuest(mode, mins, isResume) {
     const lb = window.AppLeaderboard;
     if (!lb || !lb.isLoggedIn()) {
-      lb.openAuthModal(async () => {
-        await this.beginProtectedTest(mode, mins, isResume);
-      }, mode);
+      lb.openAuthModal(
+        async () => {
+          this.isGuestRun = false;
+          await this.beginProtectedTest(mode, mins, isResume);
+        },
+        mode,
+        {
+          allowGuest: true,
+          onGuest: async () => {
+            this.isGuestRun = true;
+            await this.beginGuestTest(mode, mins, isResume);
+          },
+        }
+      );
       return;
     }
+    this.isGuestRun = false;
     await this.beginProtectedTest(mode, mins, isResume);
+  },
+
+  async beginGuestTest(mode, mins, isResume) {
+    const lb = window.AppLeaderboard;
+    const testId = this.loadedMeta.id;
+    const activeBtn = isResume ? document.getElementById("resume-test-btn") : document.getElementById("start-test-btn");
+    const oldTxt = activeBtn ? activeBtn.textContent : "";
+    if (activeBtn) { activeBtn.disabled = true; activeBtn.textContent = "Starting Guest Mode..."; }
+
+    try {
+      let guestUid = isResume ? lb.getGuestUid(testId, mode) : "";
+      if (!guestUid) {
+        const started = await lb.startGuestAttempt(testId, mode);
+        if (!started.ok || !started.guest_uid) {
+          throw new Error(started.error || "Guest session start nahi ho paya.");
+        }
+        guestUid = started.guest_uid;
+      }
+
+      const loaded = await window.AppLoader.loadGuestTest(testId, guestUid, mode);
+      this.loadedTest = loaded.test;
+      this.loadedMeta = loaded.meta || this.loadedMeta;
+      this.isGuestRun = true;
+
+      if (activeBtn) { activeBtn.disabled = false; activeBtn.textContent = oldTxt; }
+
+      if (isResume) {
+        const saved = window.AppState.loadSaved(testId, mode);
+        if (saved && saved.started && !saved.finished) {
+          window.AppState.restore(saved, this.loadedTest, mode);
+          this.enterRunner();
+          return;
+        }
+      }
+
+      window.AppState.clearSaved(testId, mode);
+      this.startFresh(mins, mode);
+    } catch (err) {
+      if (activeBtn) { activeBtn.disabled = false; activeBtn.textContent = oldTxt; }
+      window.AppUtils.showToast(err?.message || "Guest test load nahi ho paya.", 3600);
+    }
   },
 
   async beginProtectedTest(mode, mins, isResume) {
     const lb = window.AppLeaderboard;
     const testId = this.loadedMeta.id;
-    const startBtn = document.getElementById("start-test-btn");
-    const resumeBtn = document.getElementById("resume-test-btn");
-    const activeBtn = isResume ? resumeBtn : startBtn;
+    const activeBtn = isResume ? document.getElementById("resume-test-btn") : document.getElementById("start-test-btn");
     const oldTxt = activeBtn ? activeBtn.textContent : "";
     if (activeBtn) { activeBtn.disabled = true; activeBtn.textContent = "Loading securely..."; }
 
     try {
-      // 1. Start / verify attempt on server (for BOTH Exam & Practice modes)
       const attempt = await lb.startServerAttempt(testId, mode);
       if (attempt && attempt.needLogin) {
         if (activeBtn) { activeBtn.disabled = false; activeBtn.textContent = oldTxt; }
-        lb.openAuthModal(async () => {
-          await this.beginProtectedTest(mode, mins, isResume);
-        }, mode);
+        await this.requireLoginOrGuest(mode, mins, isResume);
         return;
       }
 
@@ -208,10 +253,10 @@ window.AppController = {
         return;
       }
 
-      // 2. Load protected test questions from Private Cloudflare R2
       const loaded = await window.AppLoader.loadProtectedTest(testId, mode);
       this.loadedTest = loaded.test;
       this.loadedMeta = loaded.meta || this.loadedMeta;
+      this.isGuestRun = false;
 
       if (activeBtn) { activeBtn.disabled = false; activeBtn.textContent = oldTxt; }
 
@@ -229,9 +274,7 @@ window.AppController = {
     } catch (err) {
       if (activeBtn) { activeBtn.disabled = false; activeBtn.textContent = oldTxt; }
       if (err && err.needLogin) {
-        lb.openAuthModal(async () => {
-          await this.beginProtectedTest(mode, mins, isResume);
-        }, mode);
+        await this.requireLoginOrGuest(mode, mins, isResume);
         return;
       }
       window.AppUtils.showToast(err?.message || "Test load nahi ho paya. Dobara try karein.", 3600);
@@ -245,7 +288,11 @@ window.AppController = {
       resumeBtn.classList.remove("hidden");
       resumeBtn.onclick = async () => {
         const mins = this.loadedMeta.durationMinutes || Math.ceil((this.loadedMeta.questionsCount || 40) * window.APP_CONFIG.timer.minutesPerQuestion);
-        await this.requireLoginAndBegin(this.selectedMode, mins, true);
+        if (window.AppLeaderboard?.getGuestUid(this.loadedMeta.id, this.selectedMode) && !window.AppLeaderboard?.isLoggedIn()) {
+          await this.beginGuestTest(this.selectedMode, mins, true);
+        } else {
+          await this.requireLoginOrGuest(this.selectedMode, mins, true);
+        }
       };
     } else {
       resumeBtn.classList.add("hidden");
@@ -262,7 +309,8 @@ window.AppController = {
     this.setView("runner-view");
     const modeTag = document.getElementById("runner-mode-badge");
     if (modeTag) {
-      modeTag.textContent = window.AppState.mode === "instant" ? "⚡ Hathohath Mode" : "📝 Exam Mode";
+      const prefix = this.isGuestRun ? "👤 Guest • " : "";
+      modeTag.textContent = prefix + (window.AppState.mode === "instant" ? "⚡ Hathohath Mode" : "📝 Exam Mode");
     }
     this.renderCurrent();
     window.AppTimer.start(() => this.finishTest(true));

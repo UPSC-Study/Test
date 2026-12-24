@@ -1,10 +1,9 @@
 /**
  * ============================================
- * DATA LOADER (v5 — PRIVATE CLOUDFLARE Private Repo API)
- * No JSON files on GitHub! Reads public metadata
- * from `/api/catalog`, and fetches protected test
- * questions from `/api/tests/:id?mode=...` after
- * student login.
+ * DATA LOADER (v7 — PRIVATE GITHUB + GUEST MODE)
+ * - Public catalog metadata from `/api/catalog`
+ * - Logged-in test load from `/api/tests/:id?mode=...`
+ * - Guest test load from `/api/guest/tests/:id?guest_uid=...&mode=...`
  * ============================================
  */
 window.AppLoader = {
@@ -22,10 +21,6 @@ window.AppLoader = {
     };
   },
 
-  /**
-   * Lists public metadata for all tests stored in Private Private GitHub Repo.
-   * Contains NO questions, NO answers, and NO explanations.
-   */
   async discoverTests() {
     const base = this.getApiBase();
     if (!base.startsWith("https://")) {
@@ -42,14 +37,11 @@ window.AppLoader = {
     return data.tests;
   },
 
-  /**
-   * Finds the selected test metadata from `/api/catalog` (no login needed yet).
-   */
   async resolveTestMeta() {
     const { testId, file } = this.getParams();
     const tests = await this.discoverTests();
     if (tests.length === 0) {
-      throw new Error("Private GitHub Repo bucket mein abhi koi test JSON upload nahi hai.");
+      throw new Error("Private GitHub Repo mein abhi koi test JSON upload nahi hai.");
     }
 
     if (testId) {
@@ -75,12 +67,6 @@ window.AppLoader = {
     return tests[0];
   },
 
-  /**
-   * Fetches protected test questions from Private Private Repo via Worker API.
-   * Requires valid student Bearer token.
-   * - mode='exam'    -> server strips answer & explanation!
-   * - mode='instant' -> server returns full Qs + answer + explanation.
-   */
   async loadProtectedTest(testId, mode) {
     const base = this.getApiBase();
     const token = window.AppLeaderboard?.getToken?.() || "";
@@ -94,9 +80,7 @@ window.AppLoader = {
       `${base}/api/tests/${encodeURIComponent(testId)}?mode=${encodeURIComponent(mode)}`,
       {
         cache: "no-store",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
       }
     );
 
@@ -112,6 +96,19 @@ window.AppLoader = {
       throw new Error(data.error || "Test load nahi ho paya.");
     }
 
+    return { test: data.test, meta: data.meta, answersStripped: Boolean(data.answersStripped) };
+  },
+
+  async loadGuestTest(testId, guestUid, mode) {
+    const base = this.getApiBase();
+    const res = await fetch(
+      `${base}/api/guest/tests/${encodeURIComponent(testId)}?guest_uid=${encodeURIComponent(guestUid)}&mode=${encodeURIComponent(mode)}`,
+      { cache: "no-store" }
+    );
+    const data = await res.json();
+    if (!res.ok || !data.ok || !data.test || !Array.isArray(data.test.questions)) {
+      throw new Error(data.error || "Guest test load nahi ho paya.");
+    }
     return { test: data.test, meta: data.meta, answersStripped: Boolean(data.answersStripped) };
   },
 };
