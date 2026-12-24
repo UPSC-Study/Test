@@ -1,12 +1,15 @@
 /**
- * ============================================
- * LIVE LEADERBOARD & RANK MODULE (FRONTEND)
- * Talks securely to Cloudflare Worker + D1 API.
- * Only sends anonymous student_key, never phone/email.
- * ============================================
+ * ==========================================================
+ * SECURE LIVE LEADERBOARD & AUTH MODULE (v2 — FRONTEND)
+ * - Uses server-verified Student Login/Register session token.
+ * - Sends ONLY raw selected answers map to /api/submit.
+ * - Server calculates official score, time, & rank.
+ * - Never trusts or stores passwords or admin keys.
+ * ==========================================================
  */
 window.AppLeaderboard = {
-  PROFILE_KEY: "upsc_lb_profile_v1",
+  TOKEN_KEY: "upsc_auth_token_v2",
+  STUDENT_KEY: "upsc_auth_student_v2",
 
   getApiBase() {
     const raw = (window.LEADERBOARD_CONFIG && window.LEADERBOARD_CONFIG.apiBaseUrl) || "";
@@ -21,34 +24,27 @@ window.AppLeaderboard = {
     );
   },
 
-  getOrCreateStudentKey() {
-    const profile = this.getProfile();
-    if (profile && profile.key) return profile.key;
-    const rand = "st_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-5);
-    return rand;
+  getToken() {
+    try { return localStorage.getItem(this.TOKEN_KEY) || ""; } catch { return ""; }
   },
 
-  getProfile() {
+  getStudent() {
     try {
-      const raw = localStorage.getItem(this.PROFILE_KEY);
+      const raw = localStorage.getItem(this.STUDENT_KEY);
       return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
     }
   },
 
-  saveProfile(name, city) {
-    const cleanName = String(name || "").trim().slice(0, 50);
-    const cleanCity = String(city || "").trim().slice(0, 40);
-    const existing = this.getProfile();
-    const profile = {
-      name: cleanName,
-      city: cleanCity,
-      key: (existing && existing.key) || this.getOrCreateStudentKey(),
-      updatedAt: Date.now(),
-    };
-    localStorage.setItem(this.PROFILE_KEY, JSON.stringify(profile));
-    return profile;
+  saveSession(token, student) {
+    localStorage.setItem(this.TOKEN_KEY, token);
+    localStorage.setItem(this.STUDENT_KEY, JSON.stringify(student));
+  },
+
+  clearSession() {
+    localStorage.removeItem(this.TOKEN_KEY);
+    localStorage.removeItem(this.STUDENT_KEY);
   },
 
   getTestId() {
@@ -70,6 +66,20 @@ window.AppLeaderboard = {
     return `${m}m ${String(r).padStart(2, "0")}s`;
   },
 
+  buildRawAnswersMap() {
+    const state = window.AppState;
+    const map = {};
+    if (state && state.answers) {
+      Object.keys(state.answers).forEach((k) => {
+        const val = state.answers[k];
+        if (val !== null && val !== undefined) {
+          map[String(k)] = Number(val);
+        }
+      });
+    }
+    return map;
+  },
+
   renderMountHtml() {
     return `<div id="result-leaderboard-mount" class="lb-result-mount"></div>`;
   },
@@ -81,10 +91,10 @@ window.AppLeaderboard = {
     if (!this.isConfigured()) {
       mount.innerHTML = `
         <div class="lb-card lb-setup-hint">
-          <div class="lb-hint-ico">🏆</div>
+          <div class="lb-hint-ico">🔐</div>
           <div>
-            <strong>Live Rank Leaderboard (Ready to Connect)</strong>
-            <p>Cloudflare Worker URL <code>js/leaderboard-config.js</code> me paste karte hi yahan Live Rank aur Top 10 Leaderboard dikhne lagega.</p>
+            <strong>Secure Live Leaderboard (Ready to Connect)</strong>
+            <p><code>operation-prelims</code> Worker URL ko <code>js/leaderboard-config.js</code> me daalte hi server-verified Rank active ho jayega.</p>
           </div>
           <a href="leaderboard.html" class="lb-btn-link">Open Leaderboard →</a>
         </div>
@@ -94,15 +104,13 @@ window.AppLeaderboard = {
 
     const state = window.AppState;
     const testId = this.getTestId();
-    const profile = this.getProfile();
 
-    // Hathohath mode -> show leaderboard preview without submitting official rank
     if (state.mode !== "exam") {
       mount.innerHTML = `
         <div class="lb-card lb-practice-note">
           <div>
             <strong>🏆 Live Rank Leaderboard</strong>
-            <p>Official rank sirf <b>Exam Mode</b> (1st attempt) me count hota hai. Practice complete — ab Exam Mode try karein!</p>
+            <p>Official rank sirf <b>Exam Mode</b> (1st attempt, server-graded) me count hota hai.</p>
           </div>
           <a href="leaderboard.html?test=${encodeURIComponent(testId)}" class="lb-btn-link">View Rank Board →</a>
         </div>
@@ -112,83 +120,131 @@ window.AppLeaderboard = {
       return;
     }
 
-    // Exam Mode: if student hasn't entered Name yet, show inline compact form
-    if (!profile || !profile.name) {
-      mount.innerHTML = `
-        <div class="lb-card lb-name-card">
-          <div class="lb-name-head">
-            <span class="lb-pill-gold">🏆 Official Live Rank</span>
-            <h3>Apni Rank Dekhne ke Liye Naam Daalein</h3>
-            <p>Ye sirf ek baar pucha jayega. Phone/email bilkul private rehta hai.</p>
-          </div>
-          <form class="lb-name-form" id="lb-inline-form">
-            <input type="text" id="lb-input-name" placeholder="Apna Naam (e.g. Dinesh)" maxlength="50" required />
-            <input type="text" id="lb-input-city" placeholder="City / State (optional, e.g. Jodhpur)" maxlength="40" />
-            <button type="submit" class="lb-submit-btn" id="lb-submit-btn">Save &amp; See My Rank 🏆</button>
-          </form>
-        </div>
-        <div id="lb-top-preview"></div>
-      `;
+    const token = this.getToken();
+    const student = this.getStudent();
 
-      const form = document.getElementById("lb-inline-form");
-      form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const nameVal = document.getElementById("lb-input-name").value.trim();
-        const cityVal = document.getElementById("lb-input-city").value.trim();
-        if (nameVal.length < 2) {
-          window.AppUtils?.showToast("Kam se kam 2 letters ka naam daalein.");
-          return;
-        }
-        const savedProfile = this.saveProfile(nameVal, cityVal);
-        const btn = document.getElementById("lb-submit-btn");
-        btn.disabled = true;
-        btn.textContent = "Checking Rank...";
-        await this.submitAndRender(mount, savedProfile, testId, stats, timeUsed);
-      });
-
+    if (!token || !student) {
+      this.renderAuthCard(mount, testId, stats, timeUsed);
       this.loadPreview(testId, null);
       return;
     }
 
-    mount.innerHTML = `
-      <div class="lb-card lb-loading-card">
-        <span>⏳ Calculating your live rank...</span>
-      </div>
-    `;
-    await this.submitAndRender(mount, profile, testId, stats, timeUsed);
+    mount.innerHTML = `<div class="lb-card lb-loading-card"><span>🔐 Verifying session &amp; grading on server...</span></div>`;
+    await this.submitRawAnswers(mount, testId, timeUsed);
   },
 
-  async submitAndRender(mount, profile, testId, stats, timeUsed) {
-    const state = window.AppState;
+  renderAuthCard(mount, testId, stats, timeUsed) {
+    mount.innerHTML = `
+      <div class="lb-card lb-auth-card">
+        <div class="lb-name-head">
+          <span class="lb-pill-gold">🔐 Verified Student Rank</span>
+          <h3>Official Rank ke Liye Login / Register Karein</h3>
+          <p>Server aapke raw answers ko D1 answer key se verify karke asli score aur rank banata hai.</p>
+        </div>
+
+        <div class="lb-auth-tabs">
+          <button type="button" class="lb-auth-tab active" data-auth-mode="login">Login</button>
+          <button type="button" class="lb-auth-tab" data-auth-mode="register">New Register</button>
+        </div>
+
+        <form class="lb-auth-form" id="lb-auth-form">
+          <div id="lb-reg-only" style="display:none;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="lb-auth-name" placeholder="Full Name" maxlength="50" />
+            <input type="text" id="lb-auth-city" placeholder="City / State (optional)" maxlength="40" />
+          </div>
+          <input type="email" id="lb-auth-email" placeholder="Email Address" required />
+          <input type="password" id="lb-auth-pass" placeholder="Password (min 8 chars)" minlength="8" required />
+          <button type="submit" class="lb-submit-btn" id="lb-auth-btn">Login &amp; Verify Rank 🏆</button>
+          <div id="lb-auth-err" class="lb-auth-err"></div>
+        </form>
+      </div>
+      <div id="lb-top-preview"></div>
+    `;
+
+    let authMode = "login";
+    const regOnly = document.getElementById("lb-reg-only");
+    const submitBtn = document.getElementById("lb-auth-btn");
+    const errEl = document.getElementById("lb-auth-err");
+
+    mount.querySelectorAll(".lb-auth-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        mount.querySelectorAll(".lb-auth-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        authMode = tab.getAttribute("data-auth-mode");
+        regOnly.style.display = authMode === "register" ? "grid" : "none";
+        submitBtn.textContent = authMode === "register" ? "Register & Verify Rank 🏆" : "Login & Verify Rank 🏆";
+        errEl.textContent = "";
+      });
+    });
+
+    document.getElementById("lb-auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errEl.textContent = "";
+      submitBtn.disabled = true;
+
+      const email = document.getElementById("lb-auth-email").value.trim();
+      const password = document.getElementById("lb-auth-pass").value;
+      const payload = authMode === "register"
+        ? {
+            full_name: document.getElementById("lb-auth-name").value.trim(),
+            city: document.getElementById("lb-auth-city").value.trim(),
+            email,
+            password,
+          }
+        : { email, password };
+
+      try {
+        const res = await fetch(`${this.getApiBase()}/api/auth/${authMode}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          errEl.textContent = data.error || "Authentication failed.";
+          submitBtn.disabled = false;
+          return;
+        }
+        this.saveSession(data.token, data.student);
+        await this.submitRawAnswers(mount, testId, timeUsed);
+      } catch {
+        errEl.textContent = "Server se connect nahi ho paya.";
+        submitBtn.disabled = false;
+      }
+    });
+  },
+
+  async submitRawAnswers(mount, testId, timeUsed) {
     const esc = window.AppUtils.escapeHtml;
-    const base = this.getApiBase();
+    const token = this.getToken();
+    const student = this.getStudent();
 
     try {
-      const res = await fetch(`${base}/api/submit`, {
+      const res = await fetch(`${this.getApiBase()}/api/submit`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify({
           test_id: testId,
-          test_title: state.testData?.title || testId,
-          student_name: profile.name,
-          city: profile.city || "",
-          student_key: profile.key,
-          correct: stats.correct,
-          wrong: stats.wrong,
-          skipped: stats.skipped,
-          total_questions: stats.totalQuestions,
-          max_marks: stats.maxMarks,
+          answers: this.buildRawAnswersMap(),
           time_taken_sec: timeUsed,
-          mode: "exam",
         }),
       });
-      const data = await res.json();
 
+      if (res.status === 401) {
+        this.clearSession();
+        this.renderAuthCard(mount, testId, null, timeUsed);
+        return;
+      }
+
+      const data = await res.json();
       if (!res.ok || !data.ok) {
         mount.innerHTML = `
           <div class="lb-card lb-practice-note">
             <div>
-              <strong>🏆 Live Leaderboard</strong>
+              <strong>🔐 Server Grading Notice</strong>
               <p>${esc(data.error || "Score submit nahi ho paya.")}</p>
             </div>
             <a href="leaderboard.html?test=${encodeURIComponent(testId)}" class="lb-btn-link">View Board →</a>
@@ -199,39 +255,38 @@ window.AppLeaderboard = {
         return;
       }
 
-      const rankText = data.rank ? `#${data.rank}` : "—";
-      const subText = data.isFirstAttempt
-        ? "1st attempt saved officially on Live Leaderboard!"
-        : `Your 1st attempt score (${data.officialScore}) is locked for fair ranking.`;
-
       mount.innerHTML = `
         <div class="lb-rank-hero">
           <div class="lb-rank-left">
-            <span class="lb-pill-gold">${data.isFirstAttempt ? "🎉 Official Rank Saved" : "🔒 1st Attempt Locked"}</span>
-            <h3>${esc(profile.name)}${profile.city ? ` <small>(${esc(profile.city)})</small>` : ""}</h3>
-            <p>${esc(subText)}</p>
+            <span class="lb-pill-gold">${data.isFirstAttempt ? "✅ Server-Verified 1st Attempt" : "🔒 1st Attempt Locked"}</span>
+            <h3>${esc(student?.name || "Student")}${student?.city ? ` <small>(${esc(student.city)})</small>` : ""}</h3>
+            <p>Server-graded official score: <strong>${Number(data.officialScore).toFixed(2)}</strong></p>
           </div>
           <div class="lb-rank-badge">
             <span class="rb-lbl">YOUR RANK</span>
-            <strong>${rankText}</strong>
+            <strong>#${data.rank}</strong>
             <small>out of ${data.totalStudents} students</small>
           </div>
           <div class="lb-rank-actions">
             <a href="leaderboard.html?test=${encodeURIComponent(testId)}" class="lb-btn-white">Full Leaderboard →</a>
-            <button type="button" class="lb-btn-ghost" id="lb-edit-name-btn">Change Name</button>
+            <button type="button" class="lb-btn-ghost" id="lb-logout-btn">Logout</button>
           </div>
         </div>
         <div id="lb-top-preview"></div>
       `;
 
-      const editBtn = document.getElementById("lb-edit-name-btn");
-      if (editBtn) {
-        editBtn.addEventListener("click", () => {
-          const newName = prompt("Apna naya naam daalein:", profile.name);
-          if (!newName || newName.trim().length < 2) return;
-          const newCity = prompt("City / State (optional):", profile.city || "");
-          this.saveProfile(newName.trim(), (newCity || "").trim());
-          window.AppUtils?.showToast("Naam update ho gaya (next test me apply hoga).");
+      const logoutBtn = document.getElementById("lb-logout-btn");
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", async () => {
+          try {
+            await fetch(`${this.getApiBase()}/api/auth/logout`, {
+              method: "POST",
+              headers: { Authorization: `Bearer ${token}` },
+            });
+          } catch {}
+          this.clearSession();
+          window.AppUtils?.showToast("Logged out successfully.");
+          this.renderAuthCard(mount, testId, null, timeUsed);
         });
       }
 
@@ -240,8 +295,8 @@ window.AppLeaderboard = {
       mount.innerHTML = `
         <div class="lb-card lb-practice-note">
           <div>
-            <strong>🏆 Live Leaderboard Offline</strong>
-            <p>Abhi server connect nahi ho paya. Thodi der baad dubara check karein.</p>
+            <strong>🏆 Leaderboard Server Offline</strong>
+            <p>Abhi server connect nahi ho paya. Thodi der baad try karein.</p>
           </div>
           <a href="leaderboard.html?test=${encodeURIComponent(testId)}" class="lb-btn-link">Open Board →</a>
         </div>
@@ -283,8 +338,6 @@ window.AppLeaderboard = {
           </div>
         </div>
       `;
-    } catch {
-      // silent fallback
-    }
+    } catch {}
   },
 };
