@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/variables.css?v=4" />
-  <link rel="stylesheet" href="css/layout.css?v=4" />
-  <link rel="stylesheet" href="css/components.css?v=4" />
-  <link rel="stylesheet" href="css/leaderboard.css?v=4" />
+  <link rel="stylesheet" href="css/variables.css?v=7" />
+  <link rel="stylesheet" href="css/layout.css?v=7" />
+  <link rel="stylesheet" href="css/components.css?v=7" />
+  <link rel="stylesheet" href="css/leaderboard.css?v=7" />
 </head>
 <body>
   <header class="topbar">
@@ -46,7 +46,7 @@
       </div>
       <div class="lb-filter-right">
         <select id="lb-test-select" class="lb-select" aria-label="Select Test"></select>
-        <input type="search" id="lb-search-input" class="lb-search" placeholder="Search student name..." />
+        <input type="search" id="lb-search-input" class="lb-search" placeholder="Search name or @username..." />
       </div>
     </div>
 
@@ -67,10 +67,10 @@
     </div>
   </main>
 
-  <script src="js/config.js?v=4"></script>
-  <script src="js/utils.js?v=4"></script>
- <script src="js/leaderboard-config.js?v=5"></script>
-<script src="js/leaderboard.js?v=5"></script>
+  <script src="js/config.js?v=7"></script>
+  <script src="js/utils.js?v=7"></script>
+  <script src="js/leaderboard-config.js?v=7"></script>
+  <script src="js/leaderboard.js?v=7"></script>
   <script>
     (function () {
       window.AppUtils.initTheme();
@@ -106,7 +106,7 @@
               <div class="podium-card podium-${r.rank}">
                 <div class="pod-medal">${medals[r.rank] || "#" + r.rank}</div>
                 <div class="pod-name">${esc(r.name)}</div>
-                ${r.city ? `<div class="pod-city">${esc(r.city)}</div>` : ""}
+                ${r.username ? `<div class="pod-city">@${esc(r.username)}</div>` : ""}
                 <div class="pod-score">${Number(isOverall ? r.total_score : r.score).toFixed(2)}</div>
                 <div class="pod-meta">
                   ${isOverall ? `${r.tests_taken} Tests • ${r.avg_accuracy}% Acc` : `${r.accuracy}% Acc • ${lb.formatShortTime(r.time_taken_sec)}`}
@@ -120,10 +120,14 @@
       }
 
       function renderTable() {
-        const q = searchEl.value.trim().toLowerCase();
+        const q = searchEl.value.trim().toLowerCase().replace(/^@/, "");
         const isOverall = activeTab === "overall";
         const filtered = q
-          ? currentRows.filter((r) => String(r.name).toLowerCase().includes(q) || String(r.city || "").toLowerCase().includes(q))
+          ? currentRows.filter(
+              (r) =>
+                String(r.name).toLowerCase().includes(q) ||
+                String(r.username || "").toLowerCase().includes(q)
+            )
           : currentRows;
 
         if (!filtered.length) {
@@ -149,7 +153,7 @@
                   (r) => `
                 <tr>
                   <td class="rank-num">${medals[r.rank] || "#" + r.rank}</td>
-                  <td><strong>${esc(r.name)}</strong>${r.city ? `<br><small style="color:var(--text-subtle);">${esc(r.city)}</small>` : ""}</td>
+                  <td><strong>${esc(r.name)}</strong>${r.username ? `<br><small style="color:var(--text-subtle);">@${esc(r.username)}</small>` : ""}</td>
                   <td class="score-cell">${Number(isOverall ? r.total_score : r.score).toFixed(2)}</td>
                   ${
                     isOverall
@@ -169,12 +173,7 @@
       async function loadData() {
         if (!lb.isConfigured()) {
           podiumEl.innerHTML = "";
-          tableEl.innerHTML = `
-            <div style="padding:32px;text-align:center;">
-              <h3 style="margin-bottom:8px;">⚙️ Cloudflare Worker Connect Karein</h3>
-              <p style="font-size:13.5px;color:var(--text-muted);">Apna live Worker URL <code>js/leaderboard-config.js</code> me paste karte hi ye leaderboard live ho jayega.</p>
-            </div>
-          `;
+          tableEl.innerHTML = `<div style="padding:32px;text-align:center;"><h3>⚙️ Cloudflare Worker Connect Karein</h3></div>`;
           return;
         }
 
@@ -191,15 +190,12 @@
           renderTable();
         } catch {
           podiumEl.innerHTML = "";
-          tableEl.innerHTML = `<div style="padding:28px;text-align:center;color:#dc2626;">Leaderboard load nahi ho paya. Internet ya Worker URL check karein.</div>`;
+          tableEl.innerHTML = `<div style="padding:28px;text-align:center;color:#dc2626;">Leaderboard load nahi ho paya.</div>`;
         }
       }
 
       async function init() {
-        if (!lb.isConfigured()) {
-          loadData();
-          return;
-        }
+        if (!lb.isConfigured()) { loadData(); return; }
         try {
           const res = await fetch(`${lb.getApiBase()}/api/tests`);
           const data = await res.json();
@@ -217,9 +213,7 @@
           } else {
             selectEl.innerHTML = `<option value="${esc(currentTestId || "day15")}">No Ranked Tests Yet</option>`;
           }
-        } catch {
-          // ignore
-        }
+        } catch {}
         loadData();
       }
 
