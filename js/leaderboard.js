@@ -228,11 +228,6 @@ window.AppLeaderboard = {
         userStatus.style.color = "#d97706";
         return;
       }
-      if (!/[a-z]/.test(raw)) {
-        userStatus.textContent = "✘ Kam se kam 1 letter (a-z) zaroori hai (mobile no. allowed nahi).";
-        userStatus.style.color = "#dc2626";
-        return;
-      }
       userStatus.textContent = "Checking availability...";
       userStatus.style.color = "var(--text-muted)";
       userCheckTimer = setTimeout(async () => {
@@ -261,7 +256,7 @@ window.AppLeaderboard = {
         regFields.style.display = isReg ? "flex" : "none";
         nameInput.required = isReg;
         usernameInput.required = isReg;
-        mobileInput.placeholder = isReg ? "10-digit Mobile Number *" : "Mobile Number or Email *";
+        mobileInput.placeholder = isReg ? "10-digit Mobile Number *" : "Mobile Number / @username / Email *";
         const confirmEl = modal.querySelector("#lb-g-pass-confirm");
         const passRow = modal.querySelector("#lb-g-pass-row");
         if (passRow) passRow.classList.toggle("is-login", !isReg);
@@ -393,6 +388,7 @@ window.AppLeaderboard = {
 
     // Practice Mode (Guest or Logged-in)
     if (state.mode !== "exam") {
+      let savedNote = "Official rank sirf <b>Exam Mode</b> (1st attempt) me banta hai.";
       if (isGuest) {
         const gUid = this.getGuestUid(testId, "instant");
         if (gUid) {
@@ -403,12 +399,38 @@ window.AppLeaderboard = {
           }).catch(() => {});
           this.clearGuestUid(testId, "instant");
         }
+      } else {
+        // Logged-in Student: save Hathohath / Practice result to practice_results table
+        try {
+          const token = this.getToken();
+          const timeUsed = Math.max(0, (Number(state.totalSeconds) || 0) - (Number(state.remainingSeconds) || 0));
+          const attemptUid = this.getAttemptUid(testId, "instant");
+          const res = await fetch(`${this.getApiBase()}/api/submit`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+              test_id: testId,
+              attempt_uid: attemptUid || undefined,
+              mode: "instant",
+              time_taken_sec: timeUsed,
+              answers: this.buildRawAnswersMap(),
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.saved) {
+            savedNote = "✅ Practice result save ho gaya hai! (Official rank sirf <b>Exam Mode</b> 1st attempt me banta hai.)";
+          }
+          this.clearAttemptUid(testId, "instant");
+        } catch {}
       }
       mount.innerHTML = `
         <div class="lb-card lb-practice-note">
           <div>
-            <strong>🏆 Practice Mode (Unlimited Attempts)</strong>
-            <p>Official rank sirf <b>Exam Mode</b> (1st attempt) me banta hai.</p>
+            <strong>⚡ Practice Mode (Unlimited Attempts)</strong>
+            <p>${savedNote}</p>
           </div>
           <a href="leaderboard.html?test=${encodeURIComponent(testId)}" class="lb-btn-link">View Rank Board →</a>
         </div>
@@ -675,8 +697,7 @@ window.AppLeaderboard = {
     if (!el || !this.isConfigured()) return;
     const esc = window.AppUtils.escapeHtml;
     try {
-      const tok = this.getToken ? this.getToken() : "";
-      const res = await fetch(`${this.getApiBase()}/api/leaderboard?test_id=${encodeURIComponent(testId)}&limit=5`, tok ? { headers: { Authorization: `Bearer ${tok}` } } : {});
+      const res = await fetch(`${this.getApiBase()}/api/leaderboard?test_id=${encodeURIComponent(testId)}&limit=5`);
       const data = await res.json();
       if (!data.ok || !data.leaderboard || data.leaderboard.length === 0) return;
 
