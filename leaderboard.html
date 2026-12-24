@@ -7,23 +7,65 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/variables.css?v=7" />
-  <link rel="stylesheet" href="css/layout.css?v=7" />
-  <link rel="stylesheet" href="css/components.css?v=7" />
-  <link rel="stylesheet" href="css/leaderboard.css?v=7" />
+  <link rel="stylesheet" href="css/variables.css?v=8" />
+  <link rel="stylesheet" href="css/layout.css?v=8" />
+  <link rel="stylesheet" href="css/components.css?v=8" />
+  <link rel="stylesheet" href="css/leaderboard.css?v=8" />
+  <style>
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .lb-topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; padding: 10px 16px;
+      max-width: 1120px; margin: 0 auto;
+    }
+    .lb-nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .lb-nav-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      border: 1.5px solid var(--border-strong, #cbd5e1);
+      background: var(--surface, #fff); color: var(--text, #0f172a);
+    }
+    .lb-nav-btn.primary {
+      background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+      border-color: transparent; color: #fff;
+    }
+    .lb-guest-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      background: linear-gradient(135deg, #eef2ff 0%, #fef3c7 100%);
+      border: 2px solid #818cf8; border-radius: 16px; padding: 14px 18px;
+      color: #1e1b4b;
+    }
+    [data-theme="dark"] .lb-guest-banner {
+      background: linear-gradient(135deg, rgba(49,46,129,0.45), rgba(146,64,14,0.35));
+      border-color: #818cf8; color: #f8fafc;
+    }
+    .lb-guest-banner strong { display: block; font-size: 14.5px; font-weight: 800; margin-bottom: 2px; }
+    .lb-guest-banner p { margin: 0; font-size: 12.5px; opacity: 0.92; }
+    .lb-table tr.is-me td { background: #dbeafe !important; font-weight: 700; }
+    [data-theme="dark"] .lb-table tr.is-me td { background: rgba(37, 99, 235, 0.28) !important; }
+    @media (max-width: 600px) {
+      .lb-topbar-inner { padding: 8px 12px; }
+      .lb-nav-btn { padding: 6px 10px; font-size: 11.5px; }
+      .lb-page-hero { padding: 18px 16px; }
+      .lb-page-hero h1 { font-size: 20px; }
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand">
+    <div class="lb-topbar-inner">
+      <a href="index.html" class="brand" style="text-decoration:none;flex-shrink:0;">
         <div class="brand-icon">UP</div>
         <div class="brand-text">
           <span class="brand-title">UPSC Prelims Leaderboard</span>
-          <span class="brand-subtitle">← Back to All Tests</span>
+          <span class="brand-subtitle">Official Live Rankings</span>
         </div>
       </a>
-      <div class="topbar-actions">
-        <a href="index.html" class="btn btn-outline btn-sm">🏠 Tests</a>
+      <div class="lb-nav-actions">
+        <button type="button" class="lb-nav-btn" id="lb-back-btn">← Back</button>
+        <a href="index.html" class="lb-nav-btn">🏠 All Tests</a>
+        <button type="button" class="lb-nav-btn primary" id="lb-header-auth-btn">🔐 Login / Register</button>
         <button type="button" class="icon-btn" id="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
       </div>
     </div>
@@ -38,6 +80,8 @@
       </div>
       <a href="https://t.me/+65gnlpAsWaYxNTM1" target="_blank" rel="noopener" class="lb-btn-white">✈️ Join Telegram</a>
     </section>
+
+    <div id="lb-guest-claim-banner"></div>
 
     <div class="lb-controls">
       <div class="lb-tab-group">
@@ -67,10 +111,10 @@
     </div>
   </main>
 
-  <script src="js/config.js?v=7"></script>
-  <script src="js/utils.js?v=7"></script>
-  <script src="js/leaderboard-config.js?v=7"></script>
-  <script src="js/leaderboard.js?v=7"></script>
+  <script src="js/config.js?v=8"></script>
+  <script src="js/utils.js?v=8"></script>
+  <script src="js/leaderboard-config.js?v=8"></script>
+  <script src="js/leaderboard.js?v=8"></script>
   <script>
     (function () {
       window.AppUtils.initTheme();
@@ -88,6 +132,92 @@
       const tableEl = document.getElementById("lb-table-mount");
       const selectEl = document.getElementById("lb-test-select");
       const searchEl = document.getElementById("lb-search-input");
+      const authBtn = document.getElementById("lb-header-auth-btn");
+      const guestBannerEl = document.getElementById("lb-guest-claim-banner");
+
+      document.getElementById("lb-back-btn").addEventListener("click", () => {
+        if (window.history.length > 1 && document.referrer && document.referrer.includes(window.location.host)) {
+          window.history.back();
+        } else {
+          window.location.href = "index.html";
+        }
+      });
+
+      function syncAuthUI() {
+        const student = lb.getStudent && lb.getStudent();
+        if (lb.isLoggedIn && lb.isLoggedIn() && student) {
+          authBtn.textContent = student.username ? `👤 @${student.username}` : `👤 ${student.full_name || "Account"}`;
+          authBtn.classList.remove("primary");
+        } else {
+          authBtn.textContent = "🔐 Login / Register";
+          authBtn.classList.add("primary");
+        }
+        renderGuestBanner();
+      }
+
+      async function claimAndReload(testId, guestUid) {
+        const token = lb.getToken();
+        if (!token || !guestUid) return;
+        guestBannerEl.innerHTML = `<div class="lb-guest-banner"><div><strong>🏆 Aapka Guest score Leaderboard par add ho raha hai...</strong></div></div>`;
+        try {
+          const res = await fetch(`${lb.getApiBase()}/api/guest/claim`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ guest_uid: guestUid }),
+          });
+          const data = await res.json();
+          if (res.ok && data.ok) {
+            guestBannerEl.innerHTML = `<div class="lb-guest-banner"><div><strong>✅ Rank Added! Aapka score Leaderboard par jud gaya hai (#${data.rank || "-"}).</strong><p>Neeche table me aapki row highlight ho rahi hai.</p></div></div>`;
+            await loadData();
+          } else {
+            guestBannerEl.innerHTML = `<div class="lb-guest-banner"><div><strong>ℹ️ ${esc(data.error || "Score pehle hi claim ho chuka hai ya is test par already ranked hai.")}</strong></div></div>`;
+          }
+        } catch {
+          guestBannerEl.innerHTML = `<div class="lb-guest-banner"><div><strong>⚠️ Server se connect nahi ho paya. Thodi der baad try karein.</strong></div></div>`;
+        }
+      }
+
+      function renderGuestBanner() {
+        const loggedIn = lb.isLoggedIn && lb.isLoggedIn();
+        const guestUid = currentTestId && lb.getGuestUid ? lb.getGuestUid(currentTestId, "exam") : "";
+        if (!loggedIn && guestUid) {
+          guestBannerEl.innerHTML = `
+            <div class="lb-guest-banner">
+              <div>
+                <strong>🏆 Guest Test Score Ready!</strong>
+                <p>Register ya Login karein — aapka abhi diya hua test score turant is Leaderboard par add ho jayega (dobara test nahi dena padega).</p>
+              </div>
+              <button type="button" class="lb-nav-btn primary" id="lb-banner-claim-btn">Register &amp; Add My Rank ▶</button>
+            </div>
+          `;
+          document.getElementById("lb-banner-claim-btn")?.addEventListener("click", () => {
+            lb.openAuthModal(async () => {
+              syncAuthUI();
+              await claimAndReload(currentTestId, guestUid);
+            }, "exam", { claimMode: true });
+          });
+        } else {
+          guestBannerEl.innerHTML = "";
+        }
+      }
+
+      authBtn.addEventListener("click", () => {
+        const loggedIn = lb.isLoggedIn && lb.isLoggedIn();
+        if (loggedIn) {
+          if (confirm("Kya aap Logout karna chahte hain?")) {
+            if (lb.logout) lb.logout();
+            syncAuthUI();
+            renderTable();
+          }
+          return;
+        }
+        const guestUid = currentTestId && lb.getGuestUid ? lb.getGuestUid(currentTestId, "exam") : "";
+        lb.openAuthModal(async () => {
+          syncAuthUI();
+          if (guestUid) await claimAndReload(currentTestId, guestUid);
+          else loadData();
+        }, "exam", { claimMode: Boolean(guestUid) });
+      });
 
       function renderPodium(rows, isOverall) {
         if (!rows || rows.length === 0) {
@@ -122,6 +252,9 @@
       function renderTable() {
         const q = searchEl.value.trim().toLowerCase().replace(/^@/, "");
         const isOverall = activeTab === "overall";
+        const me = lb.getStudent && lb.getStudent();
+        const myUser = me && me.username ? String(me.username).toLowerCase() : "";
+
         const filtered = q
           ? currentRows.filter(
               (r) =>
@@ -149,11 +282,12 @@
             </thead>
             <tbody>
               ${filtered
-                .map(
-                  (r) => `
-                <tr>
+                .map((r) => {
+                  const isMe = myUser && String(r.username || "").toLowerCase() === myUser;
+                  return `
+                <tr class="${isMe ? "is-me" : ""}">
                   <td class="rank-num">${medals[r.rank] || "#" + r.rank}</td>
-                  <td><strong>${esc(r.name)}</strong>${r.username ? `<br><small style="color:var(--text-subtle);">@${esc(r.username)}</small>` : ""}</td>
+                  <td><strong>${esc(r.name)}</strong>${isMe ? ` <span style="font-size:10px;background:#2563eb;color:#fff;padding:1px 6px;border-radius:999px;">YOU</span>` : ""}${r.username ? `<br><small style="color:var(--text-subtle);">@${esc(r.username)}</small>` : ""}</td>
                   <td class="score-cell">${Number(isOverall ? r.total_score : r.score).toFixed(2)}</td>
                   ${
                     isOverall
@@ -162,8 +296,8 @@
                   }
                   <td>${lb.formatShortTime(isOverall ? r.total_time_sec : r.time_taken_sec)}</td>
                 </tr>
-              `
-                )
+              `;
+                })
                 .join("")}
             </tbody>
           </table>
@@ -195,6 +329,7 @@
       }
 
       async function init() {
+        syncAuthUI();
         if (!lb.isConfigured()) { loadData(); return; }
         try {
           const res = await fetch(`${lb.getApiBase()}/api/tests`);
@@ -214,6 +349,7 @@
             selectEl.innerHTML = `<option value="${esc(currentTestId || "day15")}">No Ranked Tests Yet</option>`;
           }
         } catch {}
+        renderGuestBanner();
         loadData();
       }
 
@@ -229,6 +365,7 @@
 
       selectEl.addEventListener("change", () => {
         currentTestId = selectEl.value;
+        renderGuestBanner();
         loadData();
       });
 
