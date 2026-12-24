@@ -138,6 +138,7 @@ window.AppLeaderboard = {
                 <button type="button" class="lb-gender-btn" data-gender="Other">🙂 Other</button>
               </div>
               <input type="text" id="lb-g-city" placeholder="City / District (optional)" maxlength="40" />
+              <input type="email" id="lb-g-email" placeholder="Email Address (optional)" maxlength="120" />
             </div>
 
             <input type="tel" id="lb-g-mobile" placeholder="10-digit Mobile Number *" maxlength="12" required />
@@ -213,6 +214,7 @@ window.AppLeaderboard = {
             full_name: nameInput.value.trim(),
             gender: selectedGender,
             city: modal.querySelector("#lb-g-city").value.trim(),
+            email: (modal.querySelector("#lb-g-email")?.value || "").trim(),
             mobile,
             password,
           }
