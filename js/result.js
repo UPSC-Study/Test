@@ -1,6 +1,6 @@
 /**
  * ============================================
- * RESULT ANALYTICS & SOLUTION REVIEW MODULE
+ * RESULT ANALYTICS, LIVE RANK & REVIEW MODULE
  * ============================================
  */
 window.AppResult = {
@@ -24,6 +24,7 @@ window.AppResult = {
             <p>${utils.escapeHtml(state.testData.source || "UPSC Prelims")} • ${utils.escapeHtml(state.testData.subject || "General Studies")} • Time Taken: ${utils.formatTime(timeUsed)}</p>
             <div class="result-hero-actions">
               <button class="btn btn-pdf-hero" id="result-pdf-btn">📥 Download PDF</button>
+              <a class="btn btn-outline" href="leaderboard.html" style="background:rgba(253,224,71,0.18);border-color:rgba(253,224,71,0.55);color:#fef08a;">🏆 Leaderboard</a>
               <button class="btn btn-primary" id="result-retry-btn" style="background:#fff;color:#0f172a;">↺ Reattempt Test</button>
               <button class="btn btn-outline" id="result-home-btn" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.28);color:#fff;">⌂ All Tests</button>
             </div>
@@ -63,6 +64,9 @@ window.AppResult = {
             <div class="stat-sub">UPSC +${cfg.scoring.correctMarks} / -${cfg.scoring.negativeMarks.toFixed(2)}</div>
           </div>
         </div>
+
+        <!-- Live Rank & Top 5 Leaderboard Mount -->
+        ${window.AppLeaderboard ? window.AppLeaderboard.renderMountHtml() : ""}
 
         <!-- Colorful Quick PDF Download Panel -->
         <div class="pdf-quick-panel">
@@ -127,6 +131,11 @@ window.AppResult = {
 
     this.currentFilter = "all";
     this.renderReviewList();
+
+    // Initialize Live Leaderboard card (async, non-blocking)
+    if (window.AppLeaderboard) {
+      window.AppLeaderboard.initOnResultPage(stats, timeUsed);
+    }
   },
 
   renderReviewList() {
