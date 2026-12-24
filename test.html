@@ -13,19 +13,26 @@
   <link rel="stylesheet" href="css/setup.css?v=7" />
   <link rel="stylesheet" href="css/runner.css?v=7" />
   <link rel="stylesheet" href="css/result.css?v=7" />
-  <link rel="stylesheet" href="css/leaderboard.css?v=8" />
+  <link rel="stylesheet" href="css/leaderboard.css?v=9" />
 </head>
 <body>
   <!-- Sticky Top Bar -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="index.html" class="brand" title="Back to all tests">
-        <div class="brand-icon">UP</div>
-        <div class="brand-text">
-          <span class="brand-title" id="nav-test-title">Operation Prelims 2027</span>
-          <span class="brand-subtitle">← All Tests</span>
-        </div>
-      </a>
+      <div class="lb-brand-wrap">
+        <a href="index.html" class="lb-back-pill" title="Back to all tests">
+          <span class="lb-back-ico" aria-hidden="true">←</span>
+          <span>Back</span>
+        </a>
+        <span class="lb-brand-sep" aria-hidden="true"></span>
+        <a href="index.html" class="brand" title="All Tests">
+          <div class="brand-icon">UP</div>
+          <div class="brand-text">
+            <span class="brand-title" id="nav-test-title">Operation Prelims 2027</span>
+            <span class="brand-subtitle">All Tests</span>
+          </div>
+        </a>
+      </div>
 
       <div class="topbar-actions">
         <div class="segmented" id="lang-switcher" role="group" aria-label="Language switcher">
@@ -134,7 +141,7 @@
           </div>
           <div>
             <span class="mode-badge-instant">⚡ Hathohath Mode (Instant Feedback)</span>
-            <p>Practice mode (login required). See immediately if your selected option is <strong style="color:#16a34a;">Right</strong> or <strong style="color:#dc2626;">Wrong</strong> with full English + Hindi explanation.</p>
+            <p>Practice mode (Guest &amp; Login allowed). See immediately if your selected option is <strong style="color:#16a34a;">Right</strong> or <strong style="color:#dc2626;">Wrong</strong> with full English + Hindi explanation.</p>
           </div>
         </button>
       </div>
@@ -232,13 +239,13 @@
   <script src="js/utils.js?v=7"></script>
   <script src="js/state.js?v=7"></script>
   <script src="js/leaderboard-config.js?v=7"></script>
-  <script src="js/leaderboard.js?v=8"></script>
+  <script src="js/leaderboard.js?v=9"></script>
   <script src="js/loader.js?v=7"></script>
   <script src="js/timer.js?v=7"></script>
   <script src="js/renderer.js?v=7"></script>
   <script src="js/palette.js?v=7"></script>
   <script src="js/pdf-export.js?v=7"></script>
   <script src="js/result.js?v=7"></script>
-  <script src="js/app.js?v=7"></script>
+  <script src="js/app.js?v=9"></script>
 </body>
 </html>
