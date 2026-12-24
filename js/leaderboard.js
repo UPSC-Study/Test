@@ -142,25 +142,31 @@ window.AppLeaderboard = {
             <button type="button" class="lb-auth-tab" data-gate-mode="login">🔑 Already Registered</button>
           </div>
 
-          <form id="lb-gate-form" class="lb-auth-form">
+          <form id="lb-gate-form" class="lb-auth-form" autocomplete="off">
             <div id="lb-gate-reg-fields" class="lb-reg-grid">
-              <input type="text" id="lb-g-name" placeholder="Full Name / पूरा नाम *" maxlength="50" required />
-              <div>
-                <input type="text" id="lb-g-username" placeholder="Unique Username (e.g. dinesh_upsc) *" maxlength="20" autocapitalize="none" required />
-                <div id="lb-g-user-status" style="font-size:11.5px;font-weight:700;margin-top:4px;min-height:15px;"></div>
+              <div class="lb-two-col">
+                <input type="text" id="lb-g-name" name="full_name" placeholder="Full Name / पूरा नाम *" maxlength="50" autocomplete="name" required />
+                <div>
+                  <input type="text" id="lb-g-username" name="op_reg_username" placeholder="Unique @username *" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false" required />
+                  <div id="lb-g-user-status" class="lb-user-status"></div>
+                </div>
               </div>
               <div class="lb-gender-row" id="lb-g-gender-group">
                 <button type="button" class="lb-gender-btn active" data-gender="Male">👨 Male</button>
                 <button type="button" class="lb-gender-btn" data-gender="Female">👩 Female</button>
                 <button type="button" class="lb-gender-btn" data-gender="Other">🙂 Other</button>
               </div>
-              <input type="text" id="lb-g-city" placeholder="City / District (private, optional)" maxlength="40" />
-              <input type="email" id="lb-g-email" placeholder="Email Address (optional)" maxlength="120" />
+              <div class="lb-two-col">
+                <input type="text" id="lb-g-city" name="city" placeholder="City / District (private)" maxlength="40" autocomplete="address-level2" />
+                <input type="email" id="lb-g-email" name="email" placeholder="Email Address (optional)" maxlength="120" autocomplete="email" />
+              </div>
             </div>
 
-            <input type="text" id="lb-g-mobile" placeholder="10-digit Mobile Number *" maxlength="120" required />
-            <input type="password" id="lb-g-pass" placeholder="Password (min 6 chars) *" minlength="6" required />
-            <input type="password" id="lb-g-pass-confirm" placeholder="Confirm Password *" minlength="6" required />
+            <input type="text" id="lb-g-mobile" name="mobile_or_id" placeholder="10-digit Mobile Number *" maxlength="120" autocomplete="tel" required />
+            <div class="lb-two-col lb-pass-row" id="lb-g-pass-row">
+              <input type="password" id="lb-g-pass" name="password" placeholder="Password (min 6 chars) *" minlength="6" autocomplete="new-password" required />
+              <input type="password" id="lb-g-pass-confirm" name="password_confirm" placeholder="Confirm Password *" minlength="6" autocomplete="new-password" required />
+            </div>
 
             <div id="lb-gate-err" class="lb-auth-err"></div>
 
@@ -252,6 +258,8 @@ window.AppLeaderboard = {
         usernameInput.required = isReg;
         mobileInput.placeholder = isReg ? "10-digit Mobile Number *" : "Mobile Number / @username / Email *";
         const confirmEl = modal.querySelector("#lb-g-pass-confirm");
+        const passRow = modal.querySelector("#lb-g-pass-row");
+        if (passRow) passRow.classList.toggle("is-login", !isReg);
         if (confirmEl) {
           confirmEl.style.display = isReg ? "block" : "none";
           confirmEl.required = isReg;
