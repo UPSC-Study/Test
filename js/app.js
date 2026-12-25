@@ -163,6 +163,20 @@ window.AppController = {
       await this.requireLoginOrGuest(this.selectedMode, mins, false);
     };
 
+    const guestBtn = document.getElementById("start-guest-btn");
+    if (guestBtn) {
+      const lb = window.AppLeaderboard;
+      if (lb && lb.isLoggedIn()) {
+        guestBtn.classList.add("hidden");
+      } else {
+        guestBtn.classList.remove("hidden");
+        guestBtn.onclick = async () => {
+          this.isGuestRun = true;
+          await this.beginGuestTest(this.selectedMode, mins, false);
+        };
+      }
+    }
+
     syncModeCards();
     this.setView("setup-view");
   },
@@ -313,12 +327,16 @@ window.AppController = {
       modeTag.textContent = prefix + (window.AppState.mode === "instant" ? "⚡ Hathohath Mode" : "📝 Exam Mode");
     }
     this.renderCurrent();
+    if (window.AppAntiCheat) {
+      window.AppAntiCheat.start(() => this.finishTest(false, true));
+    }
     window.AppTimer.start(() => this.finishTest(true));
   },
 
   renderCurrent() {
     window.AppRenderer.renderActiveQuestion((optIdx) => this.handleSelectOption(optIdx));
     window.AppPalette.render((idx) => this.goTo(idx));
+    if (window.AppAntiCheat) window.AppAntiCheat.onQuestionStateChanged();
   },
 
   handleSelectOption(optIdx) {
@@ -351,8 +369,14 @@ window.AppController = {
     document.getElementById("submit-modal").classList.remove("hidden");
   },
 
-  finishTest(autoExpired) {
+  finishTest(autoExpired, autoCheatSubmit) {
     window.AppTimer.stop();
+    if (window.AppAntiCheat && !autoCheatSubmit) {
+      window.AppAntiCheat.stop();
+    } else if (window.AppAntiCheat) {
+      window.AppAntiCheat._pillEl && (window.AppAntiCheat._pillEl.style.display = "none");
+      try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch {}
+    }
     window.AppState.finished = true;
     window.AppState.finishedAt = Date.now();
     window.AppState.save();

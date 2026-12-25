@@ -416,6 +416,7 @@ window.AppLeaderboard = {
               attempt_uid: attemptUid || undefined,
               mode: "instant",
               time_taken_sec: timeUsed,
+              anti_cheat: window.AppAntiCheat ? window.AppAntiCheat.getReport() : undefined,
               answers: this.buildRawAnswersMap(),
             }),
           });
@@ -467,6 +468,7 @@ window.AppLeaderboard = {
           test_id: testId,
           guest_uid: guestUid,
           mode: "exam",
+          anti_cheat: window.AppAntiCheat ? window.AppAntiCheat.getReport() : undefined,
           answers: this.buildRawAnswersMap(),
         }),
       });
