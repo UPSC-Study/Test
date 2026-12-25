@@ -1,13 +1,16 @@
 /**
  * ==========================================================
- * SMART ANTI-CHEAT MODULE (v10 — NO CAMERA, 100% FREE)
- * - EXAM MODE (`exam`): Fullscreen + Tab Switch + Copy/Paste/
- *   Right-Click block. 3 warnings -> Auto-Submit test!
- * - PRACTICE / HATHOHATH MODE (`instant`):
+ * SMART ANTI-CHEAT MODULE (v10.1 — CLEAN NO-FAB + 3-STRIKE BOTH MODES)
+ * - No permanent floating pill/FAB covering question text!
+ * - Warning popup appears ONLY when student tries to switch tab/app
+ *   or exits fullscreen, clearly showing `Warning X / 3`.
+ * - BOTH Exam Mode AND Practice (Hathohath) Mode:
+ *     * 3 warnings -> Auto-Submit test!
+ * - PRACTICE / HATHOHATH MODE SMART RULE:
  *     * Question NOT answered yet -> Anti-cheat ACTIVE
  *       (Cannot switch to Google/ChatGPT or copy question)
  *     * Option selected (reading answer/explanation) ->
- *       Anti-cheat AUTO-PAUSES (Google/ChatGPT/copy allowed!)
+ *       Anti-cheat AUTO-PAUSES (Google/ChatGPT/copy allowed freely!)
  * ==========================================================
  */
 window.AppAntiCheat = {
@@ -20,9 +23,7 @@ window.AppAntiCheat = {
   lastViolationTs: 0,
   onAutoSubmit: null,
   _bound: false,
-  _pillEl: null,
   _modalEl: null,
-  _inFullscreenPrompt: false,
 
   resetStats() {
     this.tabSwitches = 0;
@@ -52,20 +53,6 @@ window.AppAntiCheat = {
   },
 
   ensureUi() {
-    if (!this._pillEl) {
-      const pill = document.createElement("div");
-      pill.id = "ac-status-pill";
-      pill.style.cssText = [
-        "position:fixed", "bottom:14px", "left:14px", "z-index:9990",
-        "padding:6px 12px", "border-radius:999px", "font-size:11.5px",
-        "font-weight:700", "letter-spacing:0.2px", "display:none",
-        "box-shadow:0 6px 18px rgba(15,23,42,0.18)", "pointer-events:none",
-        "font-family:inherit", "transition:all .2s ease"
-      ].join(";");
-      document.body.appendChild(pill);
-      this._pillEl = pill;
-    }
-
     if (!this._modalEl) {
       const modal = document.createElement("div");
       modal.id = "ac-warning-modal";
@@ -80,7 +67,7 @@ window.AppAntiCheat = {
           <div style="font-size:38px;margin-bottom:6px;">🚨</div>
           <h3 id="ac-warn-title" style="margin:0 0 8px;font-size:19px;font-weight:800;color:#b91c1c;">Warning!</h3>
           <p id="ac-warn-msg" style="margin:0 0 14px;font-size:13.5px;color:#475569;line-height:1.55;"></p>
-          <div id="ac-warn-counter" style="display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:16px;"></div>
+          <div id="ac-warn-counter" style="display:inline-block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:800;margin-bottom:16px;"></div>
           <div>
             <button type="button" id="ac-warn-ok-btn" style="background:#2563eb;color:#fff;border:none;border-radius:10px;padding:11px 22px;font-size:14px;font-weight:700;cursor:pointer;width:100%;">Wapas Test Me Jaayein</button>
           </div>
@@ -96,27 +83,8 @@ window.AppAntiCheat = {
     }
   },
 
-  updateBadge() {
-    this.ensureUi();
-    if (!this.active || !window.AppState?.started || window.AppState?.finished) {
-      this._pillEl.style.display = "none";
-      return;
-    }
-    this._pillEl.style.display = "inline-flex";
-    if (this.isExamMode()) {
-      this._pillEl.style.background = this.warningsCount > 0 ? "#b91c1c" : "#0f172a";
-      this._pillEl.style.color = "#fff";
-      this._pillEl.textContent = `🛡️ Exam Shield ON • Warn ${this.warningsCount}/${this.MAX_WARNINGS}`;
-    } else if (this.isCurrentQuestionAnswered()) {
-      this._pillEl.style.background = "#16a34a";
-      this._pillEl.style.color = "#fff";
-      this._pillEl.textContent = "✅ Study Mode: Google/ChatGPT Allowed";
-    } else {
-      this._pillEl.style.background = "#d97706";
-      this._pillEl.style.color = "#fff";
-      this._pillEl.textContent = `🔒 Answer dene tak Switch Block • Warn ${this.warningsCount}`;
-    }
-  },
+  // Kept as safe no-op for backward compatibility with app.js
+  updateBadge() {},
 
   tryEnterFullscreen() {
     try {
@@ -131,12 +99,9 @@ window.AppAntiCheat = {
     this.ensureUi();
     document.getElementById("ac-warn-title").textContent = title;
     document.getElementById("ac-warn-msg").textContent = message;
-    const ctr = document.getElementById("ac-warn-counter");
-    if (this.isExamMode()) {
-      ctr.textContent = `Warning ${this.warningsCount} / ${this.MAX_WARNINGS} (3 par auto-submit hoga)`;
-    } else {
-      ctr.textContent = `Practice Warning #${this.warningsCount} (Option select karke explanation padhte waqt allowed hai)`;
-    }
+    const left = Math.max(0, this.MAX_WARNINGS - this.warningsCount);
+    document.getElementById("ac-warn-counter").textContent =
+      `Warning ${this.warningsCount} / ${this.MAX_WARNINGS} • ${left} chance baki hai`;
     this._modalEl.style.display = "flex";
   },
 
@@ -150,14 +115,14 @@ window.AppAntiCheat = {
     if (kind === "tab") this.tabSwitches += 1;
     if (kind === "fullscreen") this.fullscreenExits += 1;
     this.warningsCount += 1;
-    this.updateBadge();
 
-    if (this.isExamMode() && this.warningsCount >= this.MAX_WARNINGS) {
+    // Auto-submit on 3rd warning in BOTH Exam AND Practice (Hathohath) Mode!
+    if (this.warningsCount >= this.MAX_WARNINGS) {
       this.autoSubmitted = true;
       this.active = false;
       if (this._modalEl) this._modalEl.style.display = "none";
       if (window.AppUtils?.showToast) {
-        window.AppUtils.showToast("🚨 3 warnings poori hui — Test auto-submit ho raha hai!", 4000);
+        window.AppUtils.showToast("🚨 Warning 3/3 — Test auto-submit ho raha hai!", 4000);
       }
       if (typeof this.onAutoSubmit === "function") this.onAutoSubmit();
       return;
@@ -177,7 +142,7 @@ window.AppAntiCheat = {
           "tab",
           this.isExamMode()
             ? "Exam ke dauran dusre tab, Google ya ChatGPT par jaana allowed nahi hai."
-            : "Question ka answer select karne se pehle Google/ChatGPT kholna allowed nahi hai. Pehle option choose karein, fir freely explanation padhein!"
+            : "Question ka answer select karne se pehle Google/ChatGPT kholna allowed nahi hai. Pehle option choose karein, fir explanation padhte waqt freely ja sakte hain!"
         );
       }
     });
@@ -221,20 +186,15 @@ window.AppAntiCheat = {
     this.active = true;
     this.bindEvents();
     this.ensureUi();
-    this.updateBadge();
     if (this.isExamMode()) {
       this.tryEnterFullscreen();
     }
   },
 
-  onQuestionStateChanged() {
-    if (!this.active) return;
-    this.updateBadge();
-  },
+  onQuestionStateChanged() {},
 
   stop() {
     this.active = false;
-    if (this._pillEl) this._pillEl.style.display = "none";
     if (this._modalEl) this._modalEl.style.display = "none";
     try {
       if (document.fullscreenElement && document.exitFullscreen) {
