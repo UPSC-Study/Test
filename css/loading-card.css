@@ -177,3 +177,162 @@
   }
   .op-progress-bar { left: 0; width: 62%; }
 }
+
+/* =====================================================================
+ * FULL-PAGE TEST RUNNER LOADING SCREEN (v16.3 — matches mockup)
+ * Soft purple wave background • Clipboard + Books + Hourglass SVG
+ * Striped indeterminate purple bar • Spinning dot ring • 3 dots
+ * ===================================================================== */
+.op-test-loader-stage {
+  position: relative;
+  min-height: calc(100vh - 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 18px 64px;
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(224, 231, 255, 0.72), transparent 46%),
+    radial-gradient(circle at 80% 24%, rgba(237, 233, 254, 0.8), transparent 44%),
+    linear-gradient(180deg, #f8faff 0%, #f3f0ff 58%, #ffffff 100%);
+}
+.op-test-loader-stage::before,
+.op-test-loader-stage::after {
+  content: "";
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: -68px;
+  height: 190px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+}
+.op-test-loader-stage::before {
+  background: linear-gradient(90deg, rgba(196, 181, 253, 0.34), rgba(167, 139, 250, 0.22), rgba(196, 181, 253, 0.32));
+  transform: rotate(-1.6deg);
+}
+.op-test-loader-stage::after {
+  bottom: -96px;
+  background: linear-gradient(90deg, rgba(221, 214, 254, 0.55), rgba(233, 213, 255, 0.45), rgba(219, 234, 254, 0.5));
+  transform: rotate(1.5deg);
+}
+
+.op-tl-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 560px;
+  width: 100%;
+}
+
+.op-tl-art {
+  width: min(320px, 82vw);
+  height: auto;
+  margin-bottom: 6px;
+  animation: opFloat 2.8s ease-in-out infinite;
+}
+
+.op-tl-heading-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 4px 0 8px;
+  flex-wrap: wrap;
+}
+.op-tl-heading-row h2 {
+  margin: 0;
+  font-size: clamp(24px, 4.4vw, 31px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.35px;
+}
+
+/* Purple dot-ring spinner next to heading */
+.op-dot-spinner {
+  width: 34px;
+  height: 34px;
+  animation: opSpin 1.15s linear infinite;
+  flex-shrink: 0;
+}
+
+.op-tl-sub {
+  margin: 0 0 22px;
+  font-size: clamp(14px, 2.4vw, 17px);
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.5;
+}
+
+/* Striped purple indeterminate bar */
+.op-tl-track {
+  position: relative;
+  width: min(490px, 90vw);
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(196, 181, 253, 0.42);
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(79, 70, 229, 0.14);
+}
+.op-tl-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(
+      -52deg,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.22) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    linear-gradient(90deg, #5b21b6 0%, #7c3aed 55%, #9333ea 100%);
+  background-size: 28px 28px, 100% 100%;
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.45);
+  animation: opIndeterminateWide 1.75s cubic-bezier(0.4, 0, 0.2, 1) infinite, opStripeMove 0.7s linear infinite;
+}
+
+.op-tl-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+.op-tl-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #4f46e5;
+  opacity: 0.35;
+  animation: opDotPulse 1.3s ease-in-out infinite;
+}
+.op-tl-dots span:nth-child(2) { background: #3b0764; animation-delay: 0.2s; }
+.op-tl-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes opIndeterminateWide {
+  0% { left: -54%; }
+  100% { left: 102%; }
+}
+@keyframes opStripeMove {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 28px 0, 0 0; }
+}
+
+[data-theme="dark"] .op-test-loader-stage {
+  background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 65%, #0f172a 100%);
+}
+[data-theme="dark"] .op-tl-heading-row h2 { color: #f8fafc; }
+[data-theme="dark"] .op-tl-sub { color: #cbd5e1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .op-tl-art, .op-dot-spinner, .op-tl-bar, .op-tl-dots span {
+    animation: none !important;
+  }
+  .op-tl-bar { left: 0; width: 62%; }
+}
