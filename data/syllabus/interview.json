@@ -1,0 +1,105 @@
+{
+  "stage": "interview",
+  "title": {
+    "en": "UPSC Interview (Personality Test)",
+    "hi": "UPSC साक्षात्कार (व्यक्तित्व परीक्षण)"
+  },
+  "badge": {
+    "en": "Final Merit Stage • 275 Marks",
+    "hi": "अंतिम मेरिट चरण • 275 अंक"
+  },
+  "meta": {
+    "papers": 1,
+    "totalMarks": 275,
+    "duration": {
+      "en": "~25–35 Minutes",
+      "hi": "~25–35 मिनट"
+    },
+    "note": {
+      "en": "No fixed syllabus — assesses mental alertness, balance of judgement, integrity & suitability for public service",
+      "hi": "कोई निश्चित पाठ्यक्रम नहीं — मानसिक सतर्कता, संतुलित निर्णय क्षमता, सत्यनिष्ठा एवं लोक सेवा उपयुक्तता का आकलन"
+    }
+  },
+  "papers": [
+    {
+      "id": "int-board",
+      "code": "Stage – III",
+      "title": {
+        "en": "Personality Test Assessment Areas",
+        "hi": "व्यक्तित्व परीक्षण मूल्यांकन क्षेत्र"
+      },
+      "marks": "275 Marks",
+      "duration": "~30 Mins",
+      "note": {
+        "en": "Combined Mains (1750) + Interview (275) = 2025 Total Merit Marks",
+        "hi": "कुल मेरिट: मुख्य परीक्षा (1750) + साक्षात्कार (275) = 2025 अंक"
+      },
+      "icon": "🎤",
+      "color": "amber",
+      "subjects": [
+        {
+          "id": "int-qual",
+          "icon": "🌟",
+          "tint": "#fff7ed",
+          "title": {
+            "en": "Key Personal Qualities Tested",
+            "hi": "परखे जाने वाले प्रमुख व्यक्तिगत गुण"
+          },
+          "topics": [
+            {
+              "id": "i-q-1",
+              "en": "Mental Alertness & Critical Powers of Assimilation",
+              "hi": "मानसिक सतर्कता एवं आलोचनात्मक ग्रहणशीलता"
+            },
+            {
+              "id": "i-q-2",
+              "en": "Clear & Logical Exposition",
+              "hi": "स्पष्ट एवं तार्किक अभिव्यक्ति"
+            },
+            {
+              "id": "i-q-3",
+              "en": "Balance of Judgement & Intellectual Depth",
+              "hi": "निर्णय का संतुलन एवं बौद्धिक गहराई"
+            },
+            {
+              "id": "i-q-4",
+              "en": "Social Cohesion, Leadership & Moral Integrity",
+              "hi": "सामाजिक सामंजस्य, नेतृत्व क्षमता एवं नैतिक सत्यनिष्ठा"
+            }
+          ]
+        },
+        {
+          "id": "int-daf",
+          "icon": "📋",
+          "tint": "#fefce8",
+          "title": {
+            "en": "DAF & Practical Preparation Checklist",
+            "hi": "DAF एवं व्यावहारिक तैयारी चेकलिस्ट"
+          },
+          "topics": [
+            {
+              "id": "i-d-1",
+              "en": "Home State, District Profile & Local Issues",
+              "hi": "गृह राज्य, जिला प्रोफ़ाइल एवं स्थानीय मुद्दे"
+            },
+            {
+              "id": "i-d-2",
+              "en": "Educational Background, Work Experience & Graduation Subject",
+              "hi": "शैक्षणिक पृष्ठभूमि, कार्य अनुभव एवं स्नातक विषय"
+            },
+            {
+              "id": "i-d-3",
+              "en": "Optional Subject, Hobbies, Awards & Extracurriculars",
+              "hi": "वैकल्पिक विषय, रुचियाँ (Hobbies), पुरस्कार एवं गतिविधियाँ"
+            },
+            {
+              "id": "i-d-4",
+              "en": "Current National & International Issues with Balanced Opinion",
+              "hi": "वर्तमान राष्ट्रीय एवं अंतर्राष्ट्रीय मुद्दों पर संतुलित विचार"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
