@@ -1,493 +1,204 @@
-<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UPSC CSE Syllabus Explorer — Operation Prelims 2027</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'success': '#15803D',
-        'on-success': '#FFFFFF',
-        'success-container': '#DCFCE7',
-        'on-success-container': '#14532D',
-        'navy-footer': '#0F172A',
-        'on-navy-footer': '#F8FAFC',
-        'gold-quote': '#FBBF24',
-        'light-primary': '#420093',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#5B21B6',
-        'light-on-primary-container': '#FFFFFF',
-        'light-primary-tint': '#F3EBFF',
-        'light-on-primary-tint': '#3F008D',
-        'light-secondary': '#0051D5',
-        'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#316BF3',
-        'light-on-secondary-container': '#FEFCFF',
-        'light-secondary-tint': '#EEF0FF',
-        'light-on-secondary-tint': '#002A78',
-        'light-tertiary': '#904D00',
-        'light-on-tertiary': '#FFFFFF',
-        'light-tertiary-container': '#FFF3E0',
-        'light-on-tertiary-container': '#4D2600',
-        'light-error': '#BA1A1A',
-        'light-on-error': '#FFFFFF',
-        'light-error-container': '#FFDAD6',
-        'light-on-error-container': '#93000A',
-        'light-background': '#F5F7FF',
-        'light-on-background': '#1D1A23',
-        'light-surface': '#FFFFFF',
-        'light-surface-dim': '#DFD7E4',
-        'light-surface-bright': '#FEF7FF',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F9F1FD',
-        'light-surface-container': '#F3EBF8',
-        'light-surface-container-high': '#EDE5F2',
-        'light-surface-container-highest': '#E7E0EC',
-        'light-on-surface': '#1D1A23',
-        'light-surface-variant': '#E8DFF2',
-        'light-on-surface-variant': '#4A4453',
-        'light-outline': '#7B7485',
-        'light-outline-variant': '#D8D2E3',
-        'light-inverse-surface': '#322F38',
-        'light-inverse-on-surface': '#F6EEFB',
-        'light-inverse-primary': '#D3BBFF',
-        'dark-primary': '#D3BBFF',
-        'dark-on-primary': '#3F008D',
-        'dark-primary-container': '#5B21B6',
-        'dark-on-primary-container': '#F3EBFF',
-        'dark-primary-tint': '#2D1B4E',
-        'dark-on-primary-tint': '#EBDDFF',
-        'dark-secondary': '#B4C5FF',
-        'dark-on-secondary': '#002A78',
-        'dark-secondary-container': '#0053DB',
-        'dark-on-secondary-container': '#EEF0FF',
-        'dark-secondary-tint': '#162447',
-        'dark-on-secondary-tint': '#DBE1FF',
-        'dark-tertiary': '#FFB77D',
-        'dark-on-tertiary': '#4D2600',
-        'dark-tertiary-container': '#4D2600',
-        'dark-on-tertiary-container': '#FFDCC3',
-        'dark-error': '#FFB4AB',
-        'dark-on-error': '#690005',
-        'dark-error-container': '#93000A',
-        'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#15121A',
-        'dark-on-background': '#E7E0EC',
-        'dark-surface': '#1D1A23',
-        'dark-surface-dim': '#15121A',
-        'dark-surface-bright': '#3B3741',
-        'dark-surface-container-lowest': '#100D15',
-        'dark-surface-container-low': '#1D1A23',
-        'dark-surface-container': '#211E27',
-        'dark-surface-container-high': '#2C2831',
-        'dark-surface-container-highest': '#37333C',
-        'dark-on-surface': '#E7E0EC',
-        'dark-surface-variant': '#4A4453',
-        'dark-on-surface-variant': '#CCC3D6',
-        'dark-outline': '#958E9F',
-        'dark-outline-variant': '#4A4453',
-        'dark-inverse-surface': '#E7E0EC',
-        'dark-inverse-on-surface': '#322F38',
-        'dark-inverse-primary': '#713DCC',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '10px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '24px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '40px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Red Hat Text"', 'sans-serif'],
-        'headline': ['"Red Hat Text"', 'sans-serif'],
-        'title': ['"Red Hat Text"', 'sans-serif'],
-        'body': ['"Radio Canada Big"', 'sans-serif'],
-        'label': ['"Radio Canada Big"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
-        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '250ms',
-        'surface-exit': '150ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    body {
-      font-family: "Radio Canada Big", "Noto Sans Devanagari", sans-serif;
-    }
-    .accordion-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 250ms cubic-bezier(0.2, 0, 0, 1);
-    }
-    .accordion-item[data-open="true"] > .accordion-body {
-      grid-template-rows: 1fr;
-    }
-    .accordion-inner {
-      overflow: hidden;
-    }
-    .accordion-chevron {
-      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
-    }
-    .accordion-item[data-open="true"] > .accordion-trigger .accordion-chevron {
-      transform: rotate(180deg);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .accordion-body, .accordion-chevron {
-        transition: none;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css?v=6" />
+  <link rel="stylesheet" href="css/layout.css?v=6" />
+  <link rel="stylesheet" href="css/components.css?v=6" />
+  <link rel="stylesheet" href="css/home.css?v=17.2" />
+  <link rel="stylesheet" href="css/syllabus.css?v=17.3" />
 </head>
-<body class="min-h-[1024px] bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background transition-colors duration-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
-  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body>
+  <!-- Same Sticky Topbar as Home / Tests / Leaderboard / Profile -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">UP</div>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">UPSC Prelims Test Series</span>
+          <span class="brand-subtitle" data-i18n="brandSubtitle">Operation Prelims 2027 • Bilingual Practice</span>
+        </div>
+      </a>
 
-    <!-- Top Navigation Header -->
-    <header class="sticky top-0 z-40 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant">
-      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
-        <!-- Brand Logo -->
-        <a href="index.html" class="flex items-center gap-2.5 min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-md">
-          <div class="w-10 h-10 rounded-md bg-light-secondary dark:bg-dark-secondary-container flex items-center justify-center shadow-sm shrink-0">
-            <span class="font-headline text-title-md text-light-on-secondary" data-design-text-token="title-md">UP</span>
+      <nav class="home-nav" aria-label="Primary navigation">
+        <a href="index.html">🏠 <span data-i18n="navHome">Home</span></a>
+        <a href="tests.html">📋 <span data-i18n="navTests">Tests</span></a>
+        <a href="leaderboard.html">🏆 <span data-i18n="navLeaderboard">Leaderboard</span></a>
+        <a href="syllabus.html" class="active">📚 <span data-i18n="navSyllabus">Syllabus</span></a>
+        <a href="index.html#about-footer">ℹ️ <span data-i18n="navAbout">About</span></a>
+        <a href="profile.html">👤 <span data-i18n="navProfile">Profile</span></a>
+      </nav>
+
+      <div class="topbar-actions" style="display:flex;align-items:center;gap:8px;">
+        <a href="profile.html" style="display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:12.5px;text-decoration:none;border:1px solid var(--primary-border);">👤 Profile</a>
+        <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle theme" title="Toggle Dark/Light Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sy-shell">
+    <!-- Native Academic Navy-Indigo Hero with Live Progress Card -->
+    <section class="sy-hero">
+      <div class="sy-hero-grid">
+        <div>
+          <span class="sy-badge" data-i18n="heroEyebrow">🎯 Operation Prelims 2027 • Study Tracker</span>
+          <h1 data-i18n="heroTitle">UPSC CSE Syllabus Explorer</h1>
+          <p data-i18n="heroDesc">Navigate Prelims, Mains, and Interview stages with structured subject trees, bilingual English/हिंदी switching, and topic-by-topic completion tracking.</p>
+        </div>
+
+        <div class="sy-prog-card">
+          <div class="sy-prog-top">
+            <span class="sy-prog-title" data-i18n="progressLabel">✅ Syllabus Completion</span>
+            <span class="sy-pct-pill" id="overallPercentBadge">0%</span>
           </div>
-          <div class="flex flex-col min-w-0">
-            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface leading-tight" data-i18n="brandTitle" data-design-text-token="title-md">UPSC Prelims Test Series</span>
-            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="brandSubtitle" data-design-text-token="body-sm">Operation Prelims 2027 • Bilingual Practice</span>
+          <div class="sy-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallProgressBarWrap">
+            <div class="sy-bar-fill" id="overallProgressBar"></div>
           </div>
-        </a>
-
-        <!-- Desktop Pill Navigation -->
-        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
-          <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
-            <span data-i18n="navHome" data-design-text-token="label-lg">Home</span>
-          </a>
-          <a href="tests.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
-            <span data-i18n="navTests" data-design-text-token="label-lg">Tests</span>
-          </a>
-          <a href="leaderboard.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">emoji_events</span>
-            <span data-i18n="navLeaderboard" data-design-text-token="label-lg">Leaderboard</span>
-          </a>
-          <a href="syllabus.html" aria-current="page" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-label-lg bg-light-primary-tint text-light-on-primary-tint dark:bg-dark-primary-tint dark:text-dark-on-primary-tint shadow-sm">
-            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
-            <span data-i18n="navSyllabus" data-design-text-token="label-lg">Syllabus</span>
-          </a>
-          <a href="index.html#about-footer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
-            <span data-i18n="navAbout" data-design-text-token="label-lg">About</span>
-          </a>
-          <a href="profile.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
-            <span data-i18n="navProfile" data-design-text-token="label-lg">Profile</span>
-          </a>
-        </nav>
-
-        <!-- Right Header Actions -->
-        <div class="flex items-center gap-gutter-sm shrink-0">
-          <!-- Profile Pill -->
-          <a href="profile.html" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-secondary-tint text-light-on-secondary-tint dark:bg-dark-secondary-tint dark:text-dark-on-secondary-tint font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
-            <span data-i18n="navProfile" data-design-text-token="label-lg">Profile</span>
-          </a>
-
-          <!-- Light / Dark Mode Toggle -->
-          <button id="themeToggleBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant hover:bg-light-primary-tint dark:hover:bg-dark-primary-tint transition-colors duration-state-change cursor-pointer">
-            <span id="themeIcon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
-          </button>
-
-          <!-- Mobile Nav Toggle -->
-          <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant cursor-pointer">
-            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
-          </button>
+          <div class="sy-prog-foot">
+            <span id="overallCountText">0 of 0 topics completed</span>
+            <button type="button" class="sy-reset-btn" id="resetProgressBtn" data-i18n="resetBtn">Reset Progress</button>
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Mobile Navigation Drawer -->
-      <div id="mobileNavDrawer" hidden class="lg:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface px-gutter-md py-3">
-        <nav aria-label="Mobile navigation" class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
-          <a href="index.html" class="flex items-center gap-2 px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
-            <span data-i18n="navHome" data-design-text-token="label-lg">Home</span>
-          </a>
-          <a href="tests.html" class="flex items-center gap-2 px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment</span>
-            <span data-i18n="navTests" data-design-text-token="label-lg">Tests</span>
-          </a>
-          <a href="leaderboard.html" class="flex items-center gap-2 px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">emoji_events</span>
-            <span data-i18n="navLeaderboard" data-design-text-token="label-lg">Leaderboard</span>
-          </a>
-          <a href="syllabus.html" class="flex items-center gap-2 px-3 py-2 rounded-md font-label text-label-lg bg-light-primary-tint text-light-on-primary-tint dark:bg-dark-primary-tint dark:text-dark-on-primary-tint">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
-            <span data-i18n="navSyllabus" data-design-text-token="label-lg">Syllabus</span>
-          </a>
-          <a href="index.html#about-footer" class="flex items-center gap-2 px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">info</span>
-            <span data-i18n="navAbout" data-design-text-token="label-lg">About</span>
-          </a>
-          <a href="profile.html" class="flex items-center gap-2 px-3 py-2 rounded-md font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
-            <span data-i18n="navProfile" data-design-text-token="label-lg">Profile</span>
-          </a>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Main Content -->
-    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
-
-      <!-- Syllabus Dashboard Hero + Progress Card -->
-      <section aria-labelledby="page-title" class="rounded-xl bg-gradient-to-br from-light-surface via-light-surface to-light-primary-tint/60 dark:from-dark-surface dark:via-dark-surface dark:to-dark-primary-tint/40 border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg sm:p-gutter-xl shadow-sm">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
-          <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
-            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-secondary-tint text-light-on-secondary-tint dark:bg-dark-secondary-tint dark:text-dark-on-secondary-tint">
-              <span class="w-2 h-2 rounded-full bg-light-secondary dark:bg-dark-secondary" aria-hidden="true"></span>
-              <span class="font-label text-label-md" data-i18n="heroEyebrow" data-design-text-token="label-md">Operation Prelims 2027 • Study Tracker</span>
-            </div>
-            <h1 id="page-title" class="font-headline text-headline-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-i18n="heroTitle" data-design-text-token="display-lg">
-              UPSC CSE Syllabus Explorer
-            </h1>
-            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-i18n="heroDesc" data-design-text-token="body-lg">
-              Navigate Prelims, Mains, and Interview stages with structured subject trees, bilingual English/हिंदी switching, and topic-by-topic completion tracking.
-            </p>
-          </div>
-
-          <!-- Progress Tracker Card -->
-          <div class="lg:col-span-5 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-            <div class="flex items-center justify-between gap-gutter-sm">
-              <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-headline-sm" aria-hidden="true">verified</span>
-                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-i18n="progressLabel" data-design-text-token="title-md">Syllabus Completion</span>
-              </div>
-              <span id="overallPercentBadge" class="px-3 py-1 rounded-full bg-light-primary-tint text-light-on-primary-tint dark:bg-dark-primary-tint dark:text-dark-on-primary-tint font-label text-label-md tabular-nums" data-design-text-token="label-md">0%</span>
-            </div>
-
-            <div class="w-full h-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallProgressBarWrap">
-              <div id="overallProgressBar" class="h-full rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary transition-all duration-surface-enter" style="width: 0%;"></div>
-            </div>
-
-            <div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              <span id="overallCountText" class="font-body text-body-sm tabular-nums" data-design-text-token="body-sm">0 of 0 topics completed</span>
-              <button id="resetProgressBtn" type="button" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline cursor-pointer" data-i18n="resetBtn" data-design-text-token="label-sm">
-                Reset Progress
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Three Stage Navigation Cards -->
-        <div class="mt-gutter-lg pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
-          <!-- Stage 1: UPSC Prelims -->
-          <a href="#prelims-section" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-light-primary-tint/70 dark:bg-dark-primary-tint/60 border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change">
-            <div class="flex items-center gap-gutter-md">
-              <div class="w-12 h-12 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">fact_check</span>
-              </div>
-              <div>
-                <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="stagePrelimsTitle" data-design-text-token="title-lg">UPSC Prelims</h2>
-                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="stagePrelimsSub" data-design-text-token="body-sm">2 Objective Papers • GS &amp; CSAT</p>
-              </div>
-            </div>
-            <span class="material-symbols-outlined text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">arrow_downward</span>
-          </a>
-
-          <!-- Stage 2: UPSC Mains -->
-          <a href="#mains-section" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-light-secondary-tint/80 dark:bg-dark-secondary-tint/60 border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change">
-            <div class="flex items-center gap-gutter-md">
-              <div class="w-12 h-12 rounded-md bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">edit_document</span>
-              </div>
-              <div>
-                <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="stageMainsTitle" data-design-text-token="title-lg">UPSC Mains</h2>
-                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="stageMainsSub" data-design-text-token="body-sm">Essay, GS I–IV, Optional &amp; Languages</p>
-              </div>
-            </div>
-            <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary shrink-0" aria-hidden="true">arrow_downward</span>
-          </a>
-
-          <!-- Stage 3: UPSC Interview -->
-          <a href="#interview-section" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-lg bg-light-tertiary-container/80 dark:bg-dark-tertiary-container/50 border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:-translate-y-0.5 transition-transform duration-state-change ease-state-change">
-            <div class="flex items-center gap-gutter-md">
-              <div class="w-12 h-12 rounded-md bg-light-tertiary text-light-on-tertiary dark:bg-dark-tertiary dark:text-dark-on-tertiary flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">record_voice_over</span>
-              </div>
-              <div>
-                <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="stageInterviewTitle" data-design-text-token="title-lg">UPSC Interview</h2>
-                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="stageInterviewSub" data-design-text-token="body-sm">Personality Test • 275 Marks</p>
-              </div>
-            </div>
-            <span class="material-symbols-outlined text-light-tertiary dark:text-dark-tertiary shrink-0" aria-hidden="true">arrow_downward</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- Special UI Toolbar: Search, Bilingual Toggle, Expand/Collapse All -->
-      <section aria-label="Syllabus controls" class="rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md sm:p-gutter-lg shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-gutter-md">
-        <!-- Searchbar -->
-        <form id="syllabusSearchForm" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full lg:max-w-md rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-2 focus-within:border-light-primary dark:focus-within:border-dark-primary">
-          <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant mr-gutter-sm" aria-hidden="true">search</span>
-          <input id="syllabusSearchInput" type="search" aria-label="Search any syllabus topic" placeholder="Search any syllabus topic (e.g. Polity, CSAT, Ethics)..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
-          <button id="clearSearchBtn" type="button" hidden aria-label="Clear search" class="ml-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface cursor-pointer">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-          </button>
-        </form>
-
-        <!-- Right Controls: Language Toggle + Expand/Collapse -->
-        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-gutter-sm">
-          <!-- English / Hindi Toggle -->
-          <div class="inline-flex items-center p-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant" role="group" aria-label="Language toggle">
-            <button id="langEnBtn" type="button" aria-pressed="true" class="px-3.5 py-1.5 rounded-full font-label text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change cursor-pointer">
-              <span data-design-text-token="label-md">English</span>
-            </button>
-            <button id="langHiBtn" type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer">
-              <span data-design-text-token="label-md">हिंदी</span>
-            </button>
-          </div>
-
-          <!-- Expand All / Collapse All -->
-          <button id="expandAllBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change cursor-pointer">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">unfold_more</span>
-            <span data-i18n="expandAll" data-design-text-token="label-lg">Expand All</span>
-          </button>
-
-          <button id="collapseAllBtn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface dark:border-dark-outline-variant font-label text-label-lg hover:bg-light-primary-tint dark:hover:bg-dark-primary-tint transition-colors duration-state-change cursor-pointer">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">unfold_less</span>
-            <span data-i18n="collapseAll" data-design-text-token="label-lg">Collapse All</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Empty Search State -->
-      <div id="emptySearchState" hidden class="rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
-        <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search_off</span>
-        <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="noMatchTitle" data-design-text-token="title-lg">No matching syllabus topics found</h3>
-        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="noMatchDesc" data-design-text-token="body-md">Try another keyword like Polity, Geography, Ethics, or CSAT.</p>
-      </div>
-
-      <!-- SECTION 1: UPSC PRELIMS SYLLABUS -->
-      <section id="prelims-section" aria-labelledby="prelims-heading" class="flex flex-col gap-gutter-lg">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+    <!-- 3 Stage Quick-Jump Tiles -->
+    <section class="sy-stages-row" aria-label="Exam stages">
+      <a href="#prelims-section" class="sy-stage-tile sy-st-blue">
+        <div class="sy-st-left">
+          <div class="sy-st-ico">📋</div>
           <div>
-            <span class="font-label text-label-sm uppercase tracking-wider text-light-primary dark:text-dark-primary" data-i18n="prelimsStageTag" data-design-text-token="label-sm">Stage 1 • Objective Screening</span>
-            <h2 id="prelims-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="prelimsHeading" data-design-text-token="headline-lg">Prelims Syllabus</h2>
-          </div>
-          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="hierarchyLegend" data-design-text-token="body-sm">
-            Paper → Subject → Topic (Checkboxes) → Subtopics
-          </p>
-        </div>
-
-        <!-- Prelims Paper Cards Container (rendered by JS) -->
-        <div id="prelimsContainer" class="flex flex-col gap-gutter-lg"></div>
-      </section>
-
-      <!-- SECTION 2: UPSC MAINS SYLLABUS -->
-      <section id="mains-section" aria-labelledby="mains-heading" class="flex flex-col gap-gutter-lg">
-        <div>
-          <span class="font-label text-label-sm uppercase tracking-wider text-light-secondary dark:text-dark-secondary" data-i18n="mainsStageTag" data-design-text-token="label-sm">Stage 2 • Written Examination</span>
-          <h2 id="mains-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="mainsHeading" data-design-text-token="headline-lg">Mains Syllabus</h2>
-        </div>
-
-        <!-- Mains Paper Cards Container (rendered by JS) -->
-        <div id="mainsContainer" class="flex flex-col gap-gutter-lg"></div>
-      </section>
-
-      <!-- SECTION 3: UPSC INTERVIEW / PERSONALITY TEST -->
-      <section id="interview-section" aria-labelledby="interview-heading" class="flex flex-col gap-gutter-lg">
-        <div>
-          <span class="font-label text-label-sm uppercase tracking-wider text-light-tertiary dark:text-dark-tertiary" data-i18n="interviewStageTag" data-design-text-token="label-sm">Stage 3 • Final Assessment</span>
-          <h2 id="interview-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="interviewHeading" data-design-text-token="headline-lg">UPSC Interview (Personality Test)</h2>
-        </div>
-
-        <div id="interviewContainer" class="flex flex-col gap-gutter-lg"></div>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-navy-footer text-on-navy-footer mt-gutter-xl">
-      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-md bg-light-secondary flex items-center justify-center shrink-0">
-            <span class="font-headline text-title-md text-light-on-secondary" data-design-text-token="title-md">UP</span>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-headline text-title-md text-on-navy-footer" data-i18n="brandTitle" data-design-text-token="title-md">UPSC Prelims Test Series</span>
-            <span class="font-body text-body-sm text-dark-on-surface-variant" data-i18n="brandSubtitle" data-design-text-token="body-sm">Operation Prelims 2027 • Bilingual Practice</span>
+            <h2 data-i18n="stagePrelimsTitle">UPSC Prelims</h2>
+            <p data-i18n="stagePrelimsSub">2 Objective Papers • GS &amp; CSAT</p>
           </div>
         </div>
-        <p class="font-body text-body-md text-gold-quote italic text-pretty" data-i18n="footerQuote" data-design-text-token="body-md">
-          “नियमित अभ्यास, सटीक विश्लेषण और सही रणनीति ही सफलता की कुंजी है।”
-        </p>
+        <span class="sy-st-arrow">↓</span>
+      </a>
+      <a href="#mains-section" class="sy-stage-tile sy-st-green">
+        <div class="sy-st-left">
+          <div class="sy-st-ico">✍️</div>
+          <div>
+            <h2 data-i18n="stageMainsTitle">UPSC Mains</h2>
+            <p data-i18n="stageMainsSub">Essay, GS I–IV, Optional &amp; Languages</p>
+          </div>
+        </div>
+        <span class="sy-st-arrow">↓</span>
+      </a>
+      <a href="#interview-section" class="sy-stage-tile sy-st-amber">
+        <div class="sy-st-left">
+          <div class="sy-st-ico">🎤</div>
+          <div>
+            <h2 data-i18n="stageInterviewTitle">UPSC Interview</h2>
+            <p data-i18n="stageInterviewSub">Personality Test • 275 Marks</p>
+          </div>
+        </div>
+        <span class="sy-st-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- Toolbar: Search + EN/हिंदी Toggle + Expand/Collapse All -->
+    <section class="sy-toolbar" aria-label="Syllabus controls">
+      <form class="sy-search-wrap" id="syllabusSearchForm" role="search">
+        <span class="sy-search-ico" aria-hidden="true">🔍</span>
+        <input type="search" class="sy-search-input" id="syllabusSearchInput" placeholder="Search any syllabus topic (e.g. Polity, CSAT, Ethics)..." aria-label="Search syllabus" />
+        <button type="button" class="sy-clear-btn hidden" id="clearSearchBtn" aria-label="Clear search">✕</button>
+      </form>
+
+      <div class="sy-controls">
+        <div class="sy-lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="sy-lang-btn active" id="langEnBtn" aria-pressed="true">English</button>
+          <button type="button" class="sy-lang-btn" id="langHiBtn" aria-pressed="false">हिंदी</button>
+        </div>
+        <button type="button" class="sy-btn-grad" id="expandAllBtn">↕ <span data-i18n="expandAll">Expand All</span></button>
+        <button type="button" class="sy-btn-outline" id="collapseAllBtn">⊟ <span data-i18n="collapseAll">Collapse All</span></button>
       </div>
-    </footer>
+    </section>
 
-  </div>
+    <!-- Empty Search State -->
+    <div id="emptySearchState" class="sy-empty hidden">
+      <div style="font-size:34px;">🔎</div>
+      <h3 data-i18n="noMatchTitle">No matching syllabus topics found</h3>
+      <p data-i18n="noMatchDesc">Try another keyword like Polity, Geography, Ethics, or CSAT.</p>
+    </div>
 
-  <!-- Structured Syllabus Data & Interactive Logic -->
+    <!-- Stage 1: Prelims -->
+    <section id="prelims-section" class="sy-section">
+      <div class="sy-sec-head">
+        <div>
+          <div class="sy-sec-tag" data-i18n="prelimsStageTag">Stage 1 • Objective Screening</div>
+          <h2 data-i18n="prelimsHeading">Prelims Syllabus</h2>
+        </div>
+        <span class="sy-sec-legend" data-i18n="hierarchyLegend">Paper → Subject → Topic (Checkboxes) → Subtopics</span>
+      </div>
+      <div class="sy-papers-stack" id="prelimsContainer"></div>
+    </section>
+
+    <!-- Stage 2: Mains -->
+    <section id="mains-section" class="sy-section">
+      <div class="sy-sec-head">
+        <div>
+          <div class="sy-sec-tag" data-i18n="mainsStageTag">Stage 2 • Written Examination</div>
+          <h2 data-i18n="mainsHeading">Mains Syllabus</h2>
+        </div>
+      </div>
+      <div class="sy-papers-stack" id="mainsContainer"></div>
+    </section>
+
+    <!-- Stage 3: Interview -->
+    <section id="interview-section" class="sy-section">
+      <div class="sy-sec-head">
+        <div>
+          <div class="sy-sec-tag" data-i18n="interviewStageTag">Stage 3 • Final Assessment</div>
+          <h2 data-i18n="interviewHeading">UPSC Interview (Personality Test)</h2>
+        </div>
+      </div>
+      <div class="sy-papers-stack" id="interviewContainer"></div>
+    </section>
+  </main>
+
+  <!-- Same Footer as Home Page -->
+  <footer class="upsc-footer" id="about-footer">
+    <div class="upsc-footer-inner">
+      <div class="brand">
+        <div class="brand-icon" style="background:linear-gradient(135deg,#2563eb,#4f46e5);">UP</div>
+        <div class="brand-text">
+          <span class="brand-title" style="color:#fff;" data-i18n="brandTitle">UPSC Prelims Test Series</span>
+          <span class="brand-subtitle" style="color:rgba(255,255,255,0.72);" data-i18n="brandSubtitle">Operation Prelims 2027 • Bilingual Practice</span>
+        </div>
+      </div>
+      <div class="footer-quote" data-i18n="footerQuote">
+        “नियमित अभ्यास, सटीक विश्लेषण और सही रणनीति ही सफलता की कुंजी है।”
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/utils.js?v=6"></script>
   <script>
     (function () {
+      window.AppUtils.initTheme();
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        window.AppUtils.toggleTheme();
+      });
+
+      const ICON_EMOJI = {
+        menu_book: "📖", history_edu: "🏛️", flag: "🇮🇳", public: "🌍",
+        account_balance: "⚖️", trending_up: "📈", eco: "🌿", science: "🔬",
+        newspaper: "📰", calculate: "🧮", psychology: "🧠", hub: "🧩",
+        alt_route: "🔀", extension: "🎯", percent: "➗", bar_chart: "📊",
+        edit_note: "📝", auto_awesome: "✨", domain: "🏢", temple_hindu: "🛕",
+        groups: "👥", gavel: "⚖️", admin_panel_settings: "🛡️", language: "🌐",
+        monitoring: "📉", agriculture: "🌾", security: "🔒", balance: "⚖️",
+        psychology_alt: "💡", cases: "📂", library_books: "📚", auto_stories: "📘",
+        insights: "🔍", translate: "🔤", spellcheck: "✅", record_voice_over: "🎤",
+        badge: "🪪", forum: "💬"
+      };
+      const ico = (name) => ICON_EMOJI[name] || "📘";
+
       const UI_STRINGS = {
         en: {
           brandTitle: "UPSC Prelims Test Series",
@@ -564,8 +275,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           topicsCompleted: "टॉपिक पूर्ण"
         }
       };
-
-      // Structured, backend-ready syllabus schema
       const SYLLABUS_DATA = {
         prelims: [
           {
@@ -1213,16 +922,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         ]
       };
 
-      // Pre-seeded realistic completed topic IDs
-      let completedTopics = new Set([
-        "p1-h-1",
-        "p1-pol-1",
-        "p1-geo-1",
-        "p2-comp-1",
-        "me-a-1"
-      ]);
-
-      // Per-student progress key using existing Operation Prelims session key (ZERO D1 change)
+      // Per-student progress key using existing Operation Prelims login session (ZERO D1 change)
       function getSyllabusStorageKey() {
         try {
           const raw = localStorage.getItem("upsc_auth_student_v7");
@@ -1236,11 +936,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       const SYLLABUS_KEY = getSyllabusStorageKey();
 
+      let completedTopics = new Set(["p1-h-1", "p1-pol-1", "p1-geo-1", "p2-comp-1", "me-a-1"]);
       try {
         const saved = localStorage.getItem(SYLLABUS_KEY);
-        if (saved) {
-          completedTopics = new Set(JSON.parse(saved));
-        }
+        if (saved) completedTopics = new Set(JSON.parse(saved));
       } catch (e) {}
 
       let currentLang = "en";
@@ -1254,12 +953,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function getAllTopicIds() {
         const ids = [];
-        ["prelims", "mains", "interview"].forEach((stage) => {
-          SYLLABUS_DATA[stage].forEach((paper) => {
-            paper.subjects.forEach((subj) => {
-              subj.topics.forEach((t) => ids.push(t.id));
-            });
-          });
+        ["prelims", "mains", "interview"].forEach((s) => {
+          SYLLABUS_DATA[s].forEach((p) => p.subjects.forEach((sb) => sb.topics.forEach((t) => ids.push(t.id))));
         });
         return ids;
       }
@@ -1270,338 +965,209 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const done = allIds.filter((id) => completedTopics.has(id)).length;
         const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
-        const bar = document.getElementById("overallProgressBar");
-        const barWrap = document.getElementById("overallProgressBarWrap");
-        const badge = document.getElementById("overallPercentBadge");
-        const countText = document.getElementById("overallCountText");
-
-        if (bar) bar.style.width = pct + "%";
-        if (barWrap) barWrap.setAttribute("aria-valuenow", String(pct));
-        if (badge) badge.textContent = pct + "%";
-        if (countText) {
-          const s = UI_STRINGS[currentLang];
-          countText.textContent = currentLang === "en"
+        document.getElementById("overallProgressBar").style.width = pct + "%";
+        document.getElementById("overallProgressBarWrap").setAttribute("aria-valuenow", String(pct));
+        document.getElementById("overallPercentBadge").textContent = pct + "%";
+        const s = UI_STRINGS[currentLang];
+        document.getElementById("overallCountText").textContent =
+          currentLang === "en"
             ? `${done} ${s.completedOf} ${total} ${s.topicsCompleted}`
             : `${total} ${s.completedOf} ${done} ${s.topicsCompleted}`;
-        }
 
-        // Update paper-level progress pills
         document.querySelectorAll("[data-paper-progress]").forEach((el) => {
-          const paperId = el.getAttribute("data-paper-progress");
-          let pTotal = 0;
-          let pDone = 0;
-          ["prelims", "mains", "interview"].forEach((stage) => {
-            const paper = SYLLABUS_DATA[stage].find((p) => p.id === paperId);
-            if (paper) {
-              paper.subjects.forEach((subj) => {
-                subj.topics.forEach((t) => {
-                  pTotal++;
-                  if (completedTopics.has(t.id)) pDone++;
-                });
-              });
-            }
+          const pid = el.getAttribute("data-paper-progress");
+          let pT = 0, pD = 0;
+          ["prelims", "mains", "interview"].forEach((st) => {
+            const paper = SYLLABUS_DATA[st].find((p) => p.id === pid);
+            if (paper) paper.subjects.forEach((sb) => sb.topics.forEach((t) => { pT++; if (completedTopics.has(t.id)) pD++; }));
           });
-          const pPct = pTotal > 0 ? Math.round((pDone / pTotal) * 100) : 0;
-          el.textContent = `${pDone}/${pTotal} (${pPct}%)`;
+          const pP = pT > 0 ? Math.round((pD / pT) * 100) : 0;
+          el.textContent = `${pD}/${pT} (${pP}%)`;
         });
       }
 
       function topicMatches(topic, subj, paper, q) {
         if (!q) return true;
-        const haystacks = [
+        return [
           paper.title.en, paper.title.hi,
           subj.title.en, subj.title.hi,
           topic.title.en, topic.title.hi,
           ...topic.subtopics.en, ...topic.subtopics.hi
-        ].join(" ").toLowerCase();
-        return haystacks.includes(q);
+        ].join(" ").toLowerCase().includes(q);
       }
 
       function renderStage(stageKey, containerId) {
         const container = document.getElementById(containerId);
-        if (!container) return;
         const q = searchQuery.trim().toLowerCase();
-        let renderedCount = 0;
+        let count = 0;
         let html = "";
 
         SYLLABUS_DATA[stageKey].forEach((paper) => {
           const matchingSubjects = [];
           paper.subjects.forEach((subj) => {
             const matchingTopics = subj.topics.filter((t) => topicMatches(t, subj, paper, q));
-            if (matchingTopics.length > 0) {
-              matchingSubjects.push({ ...subj, topics: matchingTopics });
-            }
+            if (matchingTopics.length) matchingSubjects.push({ ...subj, topics: matchingTopics });
           });
+          if (!matchingSubjects.length) return;
+          count++;
 
-          if (matchingSubjects.length === 0) return;
-          renderedCount++;
-
-          const isPaperOpen = q ? true : paper.defaultOpen;
-          const isPrimary = paper.accent === "primary";
-          const badgeClasses = isPrimary
-            ? "bg-light-primary-tint text-light-on-primary-tint dark:bg-dark-primary-tint dark:text-dark-on-primary-tint"
-            : "bg-light-secondary-tint text-light-on-secondary-tint dark:bg-dark-secondary-tint dark:text-dark-on-secondary-tint";
-          const iconBoxClasses = isPrimary
-            ? "bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary"
-            : "bg-light-secondary text-light-on-secondary dark:bg-dark-secondary dark:text-dark-on-secondary";
-
+          const isOpen = q ? true : paper.defaultOpen;
           html += `
-            <article
-              class="accordion-item rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant shadow-sm overflow-hidden"
-              data-open="${isPaperOpen ? "true" : "false"}"
-              data-accordion-level="paper"
-            >
-              <button
-                type="button"
-                class="accordion-trigger w-full text-left px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change cursor-pointer"
-                aria-expanded="${isPaperOpen ? "true" : "false"}"
-              >
-                <div class="flex items-center gap-gutter-md min-w-0">
-                  <div class="w-11 h-11 rounded-md ${iconBoxClasses} flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">${paper.icon}</span>
-                  </div>
-                  <div class="min-w-0">
-                    <div class="flex flex-wrap items-center gap-2 mb-0.5">
-                      <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${badgeClasses}" data-design-text-token="label-sm">${paper.badge[currentLang]}</span>
-                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">${paper.meta[currentLang]}</span>
+            <article class="sy-paper-card sy-acc" data-open="${isOpen ? "true" : "false"}">
+              <button type="button" class="sy-paper-trigger sy-acc-trig" aria-expanded="${isOpen ? "true" : "false"}">
+                <div class="sy-paper-left">
+                  <div class="sy-paper-ico ${paper.accent === "secondary" ? "is-indigo" : ""}">${ico(paper.icon)}</div>
+                  <div style="min-width:0;">
+                    <div class="sy-paper-meta-row">
+                      <span class="sy-paper-pill">${paper.badge[currentLang]}</span>
+                      <span class="sy-paper-meta">${paper.meta[currentLang]}</span>
                     </div>
-                    <h3 class="font-headline text-title-lg sm:text-headline-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-sm">${paper.title[currentLang]}</h3>
+                    <h3 class="sy-paper-title">${paper.title[currentLang]}</h3>
                   </div>
                 </div>
-                <div class="flex items-center gap-gutter-sm shrink-0">
-                  <span data-paper-progress="${paper.id}" class="hidden sm:inline-flex px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm"></span>
-                  <span class="accordion-chevron material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
+                <div class="sy-paper-right">
+                  <span class="sy-prog-pill" data-paper-progress="${paper.id}"></span>
+                  <span class="sy-chev" aria-hidden="true">▼</span>
                 </div>
               </button>
-
-              <div class="accordion-body">
-                <div class="accordion-inner">
-                  <div class="px-gutter-md sm:px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-1 gap-gutter-md">
+              <div class="sy-acc-body">
+                <div class="sy-acc-inner">
+                  <div class="sy-subjects-wrap">
                     ${matchingSubjects.map((subj, idx) => {
-                      const isSubjOpen = q ? true : (paper.defaultOpen && idx < 2);
+                      const sOpen = q ? true : (paper.defaultOpen && idx < 2);
                       return `
-                        <div
-                          class="accordion-item rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden"
-                          data-open="${isSubjOpen ? "true" : "false"}"
-                          data-accordion-level="subject"
-                        >
-                          <button
-                            type="button"
-                            class="accordion-trigger w-full text-left px-gutter-md py-3 flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer"
-                            aria-expanded="${isSubjOpen ? "true" : "false"}"
-                          >
-                            <div class="flex items-center gap-3 min-w-0">
-                              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg shrink-0" aria-hidden="true">${subj.icon}</span>
-                              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">${subj.title[currentLang]}</span>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">${subj.topics.length} ${UI_STRINGS[currentLang].topicsSuffix}</span>
-                              <span class="accordion-chevron material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">expand_more</span>
-                            </div>
+                        <div class="sy-subj-card sy-acc" data-open="${sOpen ? "true" : "false"}">
+                          <button type="button" class="sy-subj-trigger sy-acc-trig" aria-expanded="${sOpen ? "true" : "false"}">
+                            <span class="sy-subj-left"><span>${ico(subj.icon)}</span><span>${subj.title[currentLang]}</span></span>
+                            <span style="display:flex;align-items:center;gap:8px;">
+                              <span class="sy-subj-count">${subj.topics.length} ${UI_STRINGS[currentLang].topicsSuffix}</span>
+                              <span class="sy-chev" aria-hidden="true">▼</span>
+                            </span>
                           </button>
-
-                          <div class="accordion-body">
-                            <div class="accordion-inner">
-                              <div class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+                          <div class="sy-acc-body">
+                            <div class="sy-acc-inner">
+                              <div class="sy-topics-wrap">
                                 ${subj.topics.map((topic) => {
-                                  const isChecked = completedTopics.has(topic.id);
+                                  const checked = completedTopics.has(topic.id);
                                   return `
-                                    <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant p-3 sm:p-gutter-md flex flex-col gap-2">
-                                      <label class="flex items-start gap-3 cursor-pointer">
-                                        <input
-                                          type="checkbox"
-                                          class="topic-checkbox mt-0.5 w-5 h-5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary dark:border-dark-outline dark:bg-dark-surface-container dark:text-dark-primary cursor-pointer"
-                                          data-topic-id="${topic.id}"
-                                          ${isChecked ? "checked" : ""}
-                                        />
-                                        <span class="font-label text-label-lg ${isChecked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}" data-design-text-token="label-lg">
-                                          ${topic.title[currentLang]}
-                                        </span>
+                                    <div class="sy-topic-box">
+                                      <label class="sy-topic-label ${checked ? "is-done" : ""}">
+                                        <input type="checkbox" class="topic-checkbox" data-topic-id="${topic.id}" ${checked ? "checked" : ""} />
+                                        <span>${topic.title[currentLang]}</span>
                                       </label>
-                                      <ul class="pl-8 flex flex-wrap gap-1.5">
-                                        ${topic.subtopics[currentLang].map((sub) => `
-                                          <li class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-light-secondary dark:bg-dark-secondary shrink-0" aria-hidden="true"></span>
-                                            <span>${sub}</span>
-                                          </li>
-                                        `).join("")}
+                                      <ul class="sy-subtopics">
+                                        ${topic.subtopics[currentLang].map((sub) => `<li>${sub}</li>`).join("")}
                                       </ul>
-                                    </div>
-                                  `;
+                                    </div>`;
                                 }).join("")}
                               </div>
                             </div>
                           </div>
-                        </div>
-                      `;
+                        </div>`;
                     }).join("")}
                   </div>
                 </div>
               </div>
-            </article>
-          `;
+            </article>`;
         });
 
         container.innerHTML = html;
-        return renderedCount;
+        return count;
       }
 
       function renderAll() {
-        const pCount = renderStage("prelims", "prelimsContainer");
-        const mCount = renderStage("mains", "mainsContainer");
-        const iCount = renderStage("interview", "interviewContainer");
-
-        document.getElementById("prelims-section").hidden = pCount === 0;
-        document.getElementById("mains-section").hidden = mCount === 0;
-        document.getElementById("interview-section").hidden = iCount === 0;
-        document.getElementById("emptySearchState").hidden = (pCount + mCount + iCount) > 0;
-
+        const pC = renderStage("prelims", "prelimsContainer");
+        const mC = renderStage("mains", "mainsContainer");
+        const iC = renderStage("interview", "interviewContainer");
+        document.getElementById("prelims-section").classList.toggle("hidden", pC === 0);
+        document.getElementById("mains-section").classList.toggle("hidden", mC === 0);
+        document.getElementById("interview-section").classList.toggle("hidden", iC === 0);
+        document.getElementById("emptySearchState").classList.toggle("hidden", (pC + mC + iC) > 0);
         updateProgressUI();
       }
 
       function applyLanguage(lang) {
         currentLang = lang;
-        document.documentElement.lang = lang === "hi" ? "hi" : "en";
         const dict = UI_STRINGS[lang];
         document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const key = el.getAttribute("data-i18n");
-          if (dict[key]) el.textContent = dict[key];
+          const k = el.getAttribute("data-i18n");
+          if (dict[k]) el.textContent = dict[k];
         });
-        const searchInput = document.getElementById("syllabusSearchInput");
-        if (searchInput) searchInput.placeholder = dict.searchPlaceholder;
-
-        const enBtn = document.getElementById("langEnBtn");
-        const hiBtn = document.getElementById("langHiBtn");
-        if (lang === "en") {
-          enBtn.setAttribute("aria-pressed", "true");
-          hiBtn.setAttribute("aria-pressed", "false");
-          enBtn.className = "px-3.5 py-1.5 rounded-full font-label text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change cursor-pointer";
-          hiBtn.className = "px-3.5 py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer";
-        } else {
-          hiBtn.setAttribute("aria-pressed", "true");
-          enBtn.setAttribute("aria-pressed", "false");
-          hiBtn.className = "px-3.5 py-1.5 rounded-full font-label text-label-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary transition-colors duration-state-change cursor-pointer";
-          enBtn.className = "px-3.5 py-1.5 rounded-full font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer";
-        }
-
+        document.getElementById("syllabusSearchInput").placeholder = dict.searchPlaceholder;
+        document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
+        document.getElementById("langHiBtn").classList.toggle("active", lang === "hi");
+        document.getElementById("langEnBtn").setAttribute("aria-pressed", String(lang === "en"));
+        document.getElementById("langHiBtn").setAttribute("aria-pressed", String(lang === "hi"));
         renderAll();
       }
 
-      // Event Delegation for Accordions & Checkboxes
       document.addEventListener("click", (e) => {
-        const trigger = e.target.closest(".accordion-trigger");
-        if (trigger) {
-          const item = trigger.closest(".accordion-item");
-          if (item) {
-            const isOpen = item.getAttribute("data-open") === "true";
-            item.setAttribute("data-open", isOpen ? "false" : "true");
-            trigger.setAttribute("aria-expanded", isOpen ? "false" : "true");
-          }
+        const trig = e.target.closest(".sy-acc-trig");
+        if (trig) {
+          const box = trig.closest(".sy-acc");
+          const open = box.getAttribute("data-open") === "true";
+          box.setAttribute("data-open", open ? "false" : "true");
+          trig.setAttribute("aria-expanded", open ? "false" : "true");
         }
       });
 
       document.addEventListener("change", (e) => {
         if (e.target.classList.contains("topic-checkbox")) {
-          const topicId = e.target.getAttribute("data-topic-id");
-          const labelSpan = e.target.nextElementSibling;
+          const tid = e.target.getAttribute("data-topic-id");
+          const lbl = e.target.closest(".sy-topic-label");
           if (e.target.checked) {
-            completedTopics.add(topicId);
-            if (labelSpan) {
-              labelSpan.classList.add("line-through", "text-light-on-surface-variant", "dark:text-dark-on-surface-variant");
-              labelSpan.classList.remove("text-light-on-surface", "dark:text-dark-on-surface");
-            }
+            completedTopics.add(tid);
+            if (lbl) lbl.classList.add("is-done");
           } else {
-            completedTopics.delete(topicId);
-            if (labelSpan) {
-              labelSpan.classList.remove("line-through", "text-light-on-surface-variant", "dark:text-dark-on-surface-variant");
-              labelSpan.classList.add("text-light-on-surface", "dark:text-dark-on-surface");
-            }
+            completedTopics.delete(tid);
+            if (lbl) lbl.classList.remove("is-done");
           }
           saveProgress();
           updateProgressUI();
         }
       });
 
-      // Expand / Collapse All
       document.getElementById("expandAllBtn").addEventListener("click", () => {
-        document.querySelectorAll(".accordion-item").forEach((item) => {
-          item.setAttribute("data-open", "true");
-          const trig = item.querySelector(":scope > .accordion-trigger");
-          if (trig) trig.setAttribute("aria-expanded", "true");
+        document.querySelectorAll(".sy-acc").forEach((el) => {
+          el.setAttribute("data-open", "true");
+          const tr = el.querySelector(":scope > .sy-acc-trig");
+          if (tr) tr.setAttribute("aria-expanded", "true");
         });
       });
-
       document.getElementById("collapseAllBtn").addEventListener("click", () => {
-        document.querySelectorAll(".accordion-item").forEach((item) => {
-          item.setAttribute("data-open", "false");
-          const trig = item.querySelector(":scope > .accordion-trigger");
-          if (trig) trig.setAttribute("aria-expanded", "false");
+        document.querySelectorAll(".sy-acc").forEach((el) => {
+          el.setAttribute("data-open", "false");
+          const tr = el.querySelector(":scope > .sy-acc-trig");
+          if (tr) tr.setAttribute("aria-expanded", "false");
         });
       });
 
-      // Search
-      const searchInput = document.getElementById("syllabusSearchInput");
-      const clearBtn = document.getElementById("clearSearchBtn");
+      const sIn = document.getElementById("syllabusSearchInput");
+      const cBtn = document.getElementById("clearSearchBtn");
       document.getElementById("syllabusSearchForm").addEventListener("submit", (e) => e.preventDefault());
-      searchInput.addEventListener("input", (e) => {
-        searchQuery = e.target.value;
-        clearBtn.hidden = searchQuery.length === 0;
+      sIn.addEventListener("input", () => {
+        searchQuery = sIn.value;
+        cBtn.classList.toggle("hidden", !searchQuery);
         renderAll();
       });
-      clearBtn.addEventListener("click", () => {
+      cBtn.addEventListener("click", () => {
         searchQuery = "";
-        searchInput.value = "";
-        clearBtn.hidden = true;
+        sIn.value = "";
+        cBtn.classList.add("hidden");
         renderAll();
       });
 
-      // Reset Progress
       document.getElementById("resetProgressBtn").addEventListener("click", () => {
         completedTopics.clear();
         saveProgress();
         renderAll();
       });
 
-      // Language Buttons
       document.getElementById("langEnBtn").addEventListener("click", () => applyLanguage("en"));
       document.getElementById("langHiBtn").addEventListener("click", () => applyLanguage("hi"));
 
-      // Theme Toggle synced with Operation Prelims theme preference
-      function applyInitialTheme() {
-        try {
-          const saved = localStorage.getItem("upsc_theme") || localStorage.getItem("theme");
-          if (saved === "dark") {
-            document.documentElement.classList.add("dark");
-            document.documentElement.setAttribute("data-theme", "dark");
-            const ic = document.getElementById("themeIcon");
-            if (ic) ic.textContent = "light_mode";
-          }
-        } catch (e) {}
-      }
-      applyInitialTheme();
-      document.getElementById("themeToggleBtn").addEventListener("click", () => {
-        const isDark = document.documentElement.classList.toggle("dark");
-        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
-        try {
-          localStorage.setItem("upsc_theme", isDark ? "dark" : "light");
-        } catch (e) {}
-        const icon = document.getElementById("themeIcon");
-        if (icon) icon.textContent = isDark ? "light_mode" : "dark_mode";
-      });
-
-      // Mobile Menu Toggle
-      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-      const mobileNavDrawer = document.getElementById("mobileNavDrawer");
-      mobileMenuBtn.addEventListener("click", () => {
-        const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
-        mobileMenuBtn.setAttribute("aria-expanded", String(!expanded));
-        mobileNavDrawer.hidden = expanded;
-      });
-
-      // Initial render
       renderAll();
     })();
   </script>
-
-
-</body></html>
+</body>
+</html>
