@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/profile.css?v=14" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
   <header class="pf-nav">
@@ -114,6 +115,10 @@
             <span class="pf-acc-val" id="pf-acc-state">—</span>
           </div>
           <div class="pf-acc-row">
+            <span class="pf-acc-lbl">🔑 Backup Password</span>
+            <span class="pf-acc-val"><button type="button" id="pf-open-pw-btn" style="border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;padding:6px 12px;border-radius:9px;font-weight:800;font-size:12.5px;cursor:pointer;">Set / Reset via Google</button></span>
+          </div>
+          <div class="pf-acc-row">
             <span class="pf-acc-lbl">🔒 Data Control (DPDP)</span>
             <span class="pf-acc-val"><a href="privacy.html" style="color:var(--primary);">View Policy &amp; Delete Request →</a></span>
           </div>
@@ -133,6 +138,21 @@
       <input id="pf-in-mobile" type="tel" maxlength="10" placeholder="10-digit Mobile (optional if already set)" style="padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;" />
       <div id="pf-edit-err" style="color:#dc2626;font-size:12.5px;font-weight:600;min-height:14px;"></div>
       <button type="submit" class="pf-btn-primary">Save Changes</button>
+    </form>
+  </div>
+
+  <!-- Google-Verified Set / Reset Password Modal (Step-Up Auth) -->
+  <div id="pf-pw-modal" style="display:none;position:fixed;inset:0;z-index:210;background:rgba(15,23,42,.72);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+    <form id="pf-pw-form" style="background:#fff;border-radius:18px;padding:22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.32);display:flex;flex-direction:column;gap:11px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:17.5px;font-weight:800;">🔑 Set / Reset Backup Password</h3>
+        <button type="button" id="pf-pw-close" style="border:none;background:#f1f5f9;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
+      </div>
+      <small style="color:#64748b;">Security ke liye naya password save karne se pehle <strong>ek baar fresh Google verify</strong> hoga. Purane dusre devices auto-logout ho jayenge.</small>
+      <input id="pf-pw-new" type="password" minlength="6" placeholder="New Password (min 6 chars) *" required style="padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;" />
+      <input id="pf-pw-confirm" type="password" minlength="6" placeholder="Confirm New Password *" required style="padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;" />
+      <div id="pf-pw-gbox" style="text-align:center;padding:6px 0;min-height:46px;display:flex;justify-content:center;"></div>
+      <div id="pf-pw-msg" style="font-size:12.5px;font-weight:700;min-height:16px;"></div>
     </form>
   </div>
 
@@ -244,6 +264,56 @@
           err.textContent = "Network error.";
         }
       };
+
+
+      // Google-verified Set / Reset Password (Step-Up Auth)
+      const pwModal = document.getElementById("pf-pw-modal");
+      const pwMsg = document.getElementById("pf-pw-msg");
+      const renderPwGoogle = () => {
+        const cid = String(window.LEADERBOARD_CONFIG?.studentGoogleClientId || "").trim();
+        const box = document.getElementById("pf-pw-gbox");
+        if (!cid) { pwMsg.style.color = "#dc2626"; pwMsg.textContent = "Google Client ID missing."; return; }
+        if (!window.google?.accounts?.id) { setTimeout(renderPwGoogle, 300); return; }
+        box.innerHTML = "";
+        window.google.accounts.id.initialize({
+          client_id: cid,
+          callback: async (resp) => {
+            pwMsg.textContent = "";
+            const p1 = document.getElementById("pf-pw-new").value;
+            const p2 = document.getElementById("pf-pw-confirm").value;
+            if (p1.length < 6) { pwMsg.style.color = "#dc2626"; pwMsg.textContent = "Password kam se kam 6 chars ka ho."; return; }
+            if (p1 !== p2) { pwMsg.style.color = "#dc2626"; pwMsg.textContent = "Dono password match nahi ho rahe."; return; }
+            pwMsg.style.color = "#2563eb";
+            pwMsg.textContent = "Verifying Google & updating password...";
+            try {
+              const r = await fetch(`${apiBase}/api/auth/set-password-google`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+                body: JSON.stringify({ id_token: resp.credential, password: p1 }),
+              });
+              const d = await r.json().catch(() => ({}));
+              if (!r.ok || !d.ok) { pwMsg.style.color = "#dc2626"; pwMsg.textContent = d.error || "Update failed."; return; }
+              pwMsg.style.color = "#15803d";
+              pwMsg.textContent = "✅ Password updated! Baaki devices logout kar diye gaye.";
+              document.getElementById("pf-pw-new").value = "";
+              document.getElementById("pf-pw-confirm").value = "";
+              setTimeout(() => { pwModal.style.display = "none"; }, 1400);
+            } catch {
+              pwMsg.style.color = "#dc2626";
+              pwMsg.textContent = "Network error.";
+            }
+          },
+        });
+        window.google.accounts.id.renderButton(box, {
+          theme: "filled_blue", size: "large", text: "continue_with", shape: "pill", width: 260,
+        });
+      };
+      document.getElementById("pf-open-pw-btn").onclick = () => {
+        pwMsg.textContent = "";
+        pwModal.style.display = "flex";
+        renderPwGoogle();
+      };
+      document.getElementById("pf-pw-close").onclick = () => { pwModal.style.display = "none"; };
 
       // Logout inside Profile page
       const doLogout = async () => {
