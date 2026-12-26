@@ -373,39 +373,73 @@
     return Array.from(rootMap.values()).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
   }
 
+  const CACHE_KEY = "op_catalog_tree_cache_v17";
+  const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes shared with index.html
+
+  function applyTreeData(data) {
+    state.tests = Array.isArray(data.tests) ? data.tests : [];
+    state.folders = Array.isArray(data.folders) && data.folders.length
+      ? data.folders
+      : buildFallbackTree(state.tests);
+    if (state.folders.length && !state.selectedFolderPath) {
+      state.selectedFolderPath = state.folders[0].path;
+      state.expanded.add(state.folders[0].path);
+    }
+    populateSubjects();
+    document.getElementById("tf-loading-state").classList.add("hidden");
+    document.getElementById("tf-content").classList.remove("hidden");
+    render();
+  }
+
+  function readCache() {
+    try {
+      const raw = sessionStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.data || !Array.isArray(parsed.data.tests)) return null;
+      return parsed;
+    } catch { return null; }
+  }
+
+  function writeCache(data) {
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+    } catch {}
+  }
+
   async function loadTree(force = false) {
     const loadingEl = document.getElementById("tf-loading-state");
     const contentEl = document.getElementById("tf-content");
-    loadingEl.classList.remove("hidden");
-    contentEl.classList.add("hidden");
+
+    const cached = !force ? readCache() : null;
+    if (cached) {
+      applyTreeData(cached.data);
+      if (Date.now() - cached.ts <= CACHE_TTL_MS) {
+        return; // ZERO extra API call inside 5 mins!
+      }
+    } else {
+      loadingEl.classList.remove("hidden");
+      contentEl.classList.add("hidden");
+    }
 
     const base = apiBase();
     try {
-      let res = await fetch(`${base}/api/catalog/tree${force ? "?refresh=1" : ""}`, { cache: "no-store" });
+      let res = await fetch(`${base}/api/catalog/tree${force ? "?refresh=1" : ""}`);
       let data = null;
       if (res.ok) {
         data = await res.json();
       } else {
-        // Safe fallback if Worker v17 isn't deployed yet
-        res = await fetch(`${base}/api/catalog`, { cache: "no-store" });
+        res = await fetch(`${base}/api/catalog`);
         if (!res.ok) throw new Error(`Server error (HTTP ${res.status})`);
         const flat = await res.json();
         const tests = Array.isArray(flat.tests) ? flat.tests : [];
         data = { ok: true, tests, folders: buildFallbackTree(tests) };
       }
 
-      state.folders = Array.isArray(data.folders) ? data.folders : [];
-      state.tests = Array.isArray(data.tests) ? data.tests : [];
-      if (state.folders.length && !state.selectedFolderPath) {
-        state.selectedFolderPath = state.folders[0].path;
-        state.expanded.add(state.folders[0].path);
-      }
-
-      populateSubjects();
-      loadingEl.classList.add("hidden");
-      contentEl.classList.remove("hidden");
-      render();
+      writeCache(data);
+      applyTreeData(data);
     } catch (err) {
+      if (cached) return; // keep showing cached data silently
       loadingEl.innerHTML = `
         <div class="op-loading-card is-error">
           <div style="font-size:38px;margin-bottom:8px;">⚠️</div>
