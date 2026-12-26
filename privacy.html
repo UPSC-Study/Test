@@ -7,58 +7,133 @@
   <style>
     :root { --bg:#f8fafc; --card:#fff; --ink:#0f172a; --muted:#475569; --accent:#2563eb; --line:#e2e8f0; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-    .wrap { max-width:780px; margin:28px auto; padding:0 16px; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    .wrap { max-width:800px; margin:24px auto 40px; padding:0 16px; }
     .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px; box-shadow:0 10px 30px rgba(15,23,42,.05); }
-    h1 { margin:0 0 6px; font-size:24px; }
-    .sub { color:var(--muted); font-size:13.5px; margin-bottom:20px; }
+    .top-row { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:10px; }
+    .lang-switch { display:inline-flex; background:#f1f5f9; border:1px solid var(--line); border-radius:999px; padding:4px; gap:4px; }
+    .lang-btn { border:none; background:transparent; color:#334155; font-weight:800; font-size:13px; padding:6px 14px; border-radius:999px; cursor:pointer; transition:all .15s ease; }
+    .lang-btn.active { background:var(--accent); color:#fff; box-shadow:0 4px 10px rgba(37,99,235,.3); }
+    h1 { margin:0 0 6px; font-size:23px; }
+    .sub { color:var(--muted); font-size:13.5px; margin-bottom:18px; }
     h2 { font-size:17px; margin:20px 0 8px; color:var(--accent); }
     ul { margin:6px 0 12px 20px; padding:0; }
     li { margin-bottom:6px; font-size:14.5px; }
-    .hi { background:#f1f5f9; border-left:4px solid var(--accent); padding:12px 14px; border-radius:8px; margin-top:14px; font-size:14px; }
-    .back { display:inline-block; margin-top:18px; color:#fff; background:var(--accent); text-decoration:none; padding:10px 16px; border-radius:10px; font-weight:700; font-size:14px; }
     table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; }
-    th, td { text-align:left; padding:9px 10px; border:1px solid var(--line); }
+    th, td { text-align:left; padding:9px 10px; border:1px solid var(--line); vertical-align:top; }
     th { background:#eff6ff; }
+    .note { background:#f1f5f9; border-left:4px solid var(--accent); padding:12px 14px; border-radius:8px; margin-top:16px; font-size:14px; }
+    .back { display:inline-block; margin-top:20px; color:#fff; background:var(--accent); text-decoration:none; padding:10px 18px; border-radius:10px; font-weight:700; font-size:14px; }
+    .hidden { display:none !important; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card">
-      <h1>Privacy Notice &amp; Data Protection Policy</h1>
-      <div class="sub">Operation Prelims 2027 • Effective: December 2026 • Aligned with India's Digital Personal Data Protection (DPDP) Act, 2023 principles</div>
-
-      <h2>1. What Data We Collect &amp; Why</h2>
-      <table>
-        <thead>
-          <tr><th>Data Item</th><th>Purpose (Why we ask)</th><th>Public Visibility</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Full Name &amp; @username</strong></td><td>Display your test profile, score, and leaderboard rank</td><td>Name only (no private details)</td></tr>
-          <tr><td><strong>10-digit Mobile Number</strong></td><td>Contact you for important test updates, schedule changes, or account support</td><td>Private (Admin only)</td></tr>
-          <tr><td><strong>Google Email, ID &amp; Photo</strong></td><td>Secure passwordless Sign in with Google, duplicate account prevention, and recovery if browser data is cleared</td><td>Private (Admin only)</td></tr>
-          <tr><td><strong>Gender &amp; State / UT</strong></td><td>Student analytics and regional participation understanding</td><td>Private (Admin only)</td></tr>
-          <tr><td><strong>Test Attempts &amp; Scores</strong></td><td>Calculate official ranks, accuracy, and practice history</td><td>Score/Rank only</td></tr>
-        </tbody>
-      </table>
-
-      <h2>2. What We Do NOT Do</h2>
-      <ul>
-        <li>We <strong>never sell, rent, or share</strong> your personal data with advertisers or third parties.</li>
-        <li>Your Mobile Number, Email, Gender, State, and Google Profile Photo are <strong>never shown</strong> on the public leaderboard.</li>
-        <li>We do not access your Google Drive, Contacts, Gmail messages, or Google password.</li>
-      </ul>
-
-      <h2>3. Your Data Rights (Correction, Withdrawal &amp; Deletion)</h2>
-      <p>You may request correction of your details, withdrawal of consent, or permanent deletion of your account and test data at any time by emailing:</p>
-      <p><strong>Email:</strong> <a href="mailto:narishaktiacademy@gmail.com">narishaktiacademy@gmail.com</a> (please mention your registered email or @username).</p>
-
-      <div class="hi">
-        <strong>हिंदी सारांश (DPDP सूचना):</strong> Operation Prelims आपका <strong>नाम, @username, 10-अंकों का मोबाइल नंबर</strong> (टेस्ट अपडेट व सहायता के लिए), <strong>Google ईमेल/ID/फोटो</strong> (सुरक्षित लॉगिन व डुप्लीकेट रोकने के लिए), और <strong>लिंग व राज्य</strong> (केवल आंतरिक विश्लेषण के लिए) लेता है। हम आपका डेटा किसी तीसरे पक्ष को नहीं बेचते। पब्लिक लीडरबोर्ड पर केवल आपका नाम और स्कोर दिखता है। अपना डेटा हटाने या बदलने के लिए <a href="mailto:narishaktiacademy@gmail.com">narishaktiacademy@gmail.com</a> पर ईमेल करें।
+      <div class="top-row">
+        <div>
+          <h1 id="pg-title">Privacy Notice &amp; Data Protection Policy</h1>
+          <div class="sub" id="pg-sub">Operation Prelims 2027 • Effective: December 2026 • Aligned with India's Digital Personal Data Protection (DPDP) Act, 2023 principles</div>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" id="btn-en">English</button>
+          <button type="button" class="lang-btn" id="btn-hi">हिंदी</button>
+        </div>
       </div>
 
-      <a class="back" href="index.html">← Back to Operation Prelims</a>
+      <!-- ENGLISH -->
+      <div id="lang-en">
+        <h2>1. What Data We Collect &amp; Why</h2>
+        <table>
+          <thead>
+            <tr><th>Data Item</th><th>Purpose (Why we ask)</th><th>Public Visibility</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Full Name &amp; @username</strong></td><td>Display your test profile, score, and leaderboard rank</td><td>Name only (no private details)</td></tr>
+            <tr><td><strong>10-digit Mobile Number</strong></td><td>Contact you for important test updates, schedule changes, or account support</td><td>Private (Admin only)</td></tr>
+            <tr><td><strong>Google Email, ID &amp; Photo</strong></td><td>Secure Sign in with Google, duplicate account prevention, password reset verification, and recovery if browser data is cleared</td><td>Private (Admin only)</td></tr>
+            <tr><td><strong>Profile Photo (Optional)</strong></td><td>Compressed thumbnail (160×160) displayed on your Profile page and Admin Panel</td><td>Private (Student &amp; Admin only)</td></tr>
+            <tr><td><strong>Gender &amp; State / UT</strong></td><td>Student analytics and regional participation understanding</td><td>Private (Admin only)</td></tr>
+            <tr><td><strong>Test Attempts &amp; Scores</strong></td><td>Calculate official ranks, accuracy, and practice history</td><td>Score / Rank only</td></tr>
+          </tbody>
+        </table>
+
+        <h2>2. What We Do NOT Do</h2>
+        <ul>
+          <li>We <strong>never sell, rent, or share</strong> your personal data with advertisers or third parties.</li>
+          <li>Your Mobile Number, Email, Gender, State, and Profile Photo are <strong>never shown</strong> on the public leaderboard.</li>
+          <li>We do not access your Google Drive, Contacts, Gmail messages, or Google password.</li>
+        </ul>
+
+        <h2>3. Your Data Rights (Correction, Withdrawal &amp; Deletion)</h2>
+        <p>You may request correction of your details, withdrawal of consent, or permanent deletion of your account and test data at any time by emailing:</p>
+        <div class="note"><strong>Contact Email:</strong> <a href="mailto:narishaktiacademy@gmail.com">narishaktiacademy@gmail.com</a> (please mention your registered email or @username).</div>
+
+        <a class="back" href="index.html">← Back to Operation Prelims</a>
+      </div>
+
+      <!-- HINDI -->
+      <div id="lang-hi" class="hidden">
+        <h2>1. हम कौन सा डेटा लेते हैं और क्यों?</h2>
+        <table>
+          <thead>
+            <tr><th>डेटा</th><th>उद्देश्य (क्यों लेते हैं)</th><th>पब्लिक में क्या दिखेगा</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>पूरा नाम और @username</strong></td><td>आपकी टेस्ट प्रोफ़ाइल, स्कोर और लीडरबोर्ड रैंक दिखाने के लिए</td><td>केवल नाम (निजी जानकारी नहीं)</td></tr>
+            <tr><td><strong>10-अंकों का मोबाइल नंबर</strong></td><td>जरूरी टेस्ट अपडेट, समय बदलाव या किसी तकनीकी सहायता के लिए संपर्क करने हेतु</td><td>निजी (केवल एडमिन)</td></tr>
+            <tr><td><strong>Google ईमेल, ID और फ़ोटो</strong></td><td>सुरक्षित Google लॉगिन, डुप्लीकेट अकाउंट रोकने, पासवर्ड रीसेट और ब्राउज़र डेटा हटने पर रिकवरी के लिए</td><td>निजी (केवल एडमिन)</td></tr>
+            <tr><td><strong>प्रोफ़ाइल फ़ोटो (वैकल्पिक)</strong></td><td>कंप्रेस्ड थंबनेल (160×160) आपकी प्रोफ़ाइल और एडमिन पैनल में दिखाने के लिए</td><td>निजी (छात्र और एडमिन)</td></tr>
+            <tr><td><strong>लिंग और राज्य / UT</strong></td><td>आंतरिक छात्र विश्लेषण और क्षेत्रीय भागीदारी समझने के लिए</td><td>निजी (केवल एडमिन)</td></tr>
+            <tr><td><strong>टेस्ट प्रयास और स्कोर</strong></td><td>आधिकारिक रैंक, सटीकता (accuracy) और प्रैक्टिस इतिहास बनाने के लिए</td><td>केवल स्कोर / रैंक</td></tr>
+          </tbody>
+        </table>
+
+        <h2>2. हम क्या नहीं करते हैं</h2>
+        <ul>
+          <li>हम आपका निजी डेटा किसी विज्ञापनदाता या तीसरे पक्ष को <strong>कभी बेचते या शेयर नहीं करते</strong>।</li>
+          <li>आपका मोबाइल नंबर, ईमेल, लिंग, राज्य और प्रोफ़ाइल फ़ोटो पब्लिक लीडरबोर्ड पर <strong>कभी नहीं दिखते</strong>।</li>
+          <li>हम आपके Google Drive, Contacts, Gmail संदेश या Google पासवर्ड तक कोई एक्सेस नहीं लेते।</li>
+        </ul>
+
+        <h2>3. आपके डेटा अधिकार (सुधार, सहमति वापसी और डिलीट)</h2>
+        <p>आप किसी भी समय अपने विवरण में सुधार, सहमति वापस लेने, या अपना अकाउंट व टेस्ट डेटा स्थायी रूप से हटाने के लिए नीचे दिए गए ईमेल पर संपर्क कर सकते हैं:</p>
+        <div class="note"><strong>संपर्क ईमेल:</strong> <a href="mailto:narishaktiacademy@gmail.com">narishaktiacademy@gmail.com</a> (कृपया अपना रजिस्टर्ड ईमेल या @username लिखें)।</div>
+
+        <a class="back" href="index.html">← Operation Prelims पर वापस जाएं</a>
+      </div>
     </div>
   </div>
+
+  <script>
+    const btnEn = document.getElementById("btn-en");
+    const btnHi = document.getElementById("btn-hi");
+    const secEn = document.getElementById("lang-en");
+    const secHi = document.getElementById("lang-hi");
+    const title = document.getElementById("pg-title");
+    const sub = document.getElementById("pg-sub");
+
+    function setLang(lang) {
+      const isHi = lang === "hi";
+      btnEn.classList.toggle("active", !isHi);
+      btnHi.classList.toggle("active", isHi);
+      secEn.classList.toggle("hidden", isHi);
+      secHi.classList.toggle("hidden", !isHi);
+      title.textContent = isHi
+        ? "गोपनीयता सूचना एवं डेटा सुरक्षा नीति (DPDP)"
+        : "Privacy Notice & Data Protection Policy";
+      sub.textContent = isHi
+        ? "Operation Prelims 2027 • प्रभावी: दिसंबर 2026 • भारत के DPDP अधिनियम, 2023 के सिद्धांतों के अनुरूप"
+        : "Operation Prelims 2027 • Effective: December 2026 • Aligned with India's Digital Personal Data Protection (DPDP) Act, 2023 principles";
+      try { localStorage.setItem("op_privacy_lang", lang); } catch {}
+    }
+
+    btnEn.onclick = () => setLang("en");
+    btnHi.onclick = () => setLang("hi");
+    try {
+      const saved = localStorage.getItem("op_privacy_lang");
+      if (saved === "hi") setLang("hi");
+    } catch {}
+  </script>
 </body>
 </html>
