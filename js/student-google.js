@@ -1,7 +1,7 @@
 // =========================================================
-// STUDENT GOOGLE SIGN-IN + 1-TIME PROFILE + STATE + LINKER
-// Plugs cleanly into existing test.html without breaking
-// any existing Mobile/Email login or Guest Mode flows!
+// STUDENT GOOGLE SIGN-IN + 1-TIME PROFILE + STATE (v12.1 FIX)
+// Reads Client ID ONLY from js/leaderboard-config.js!
+// Fixed: #lb-pretest-auth-modal, saveSession(), v7 token keys
 // =========================================================
 window.StudentGoogleUI = {
   getApiBase() {
@@ -12,14 +12,21 @@ window.StudentGoogleUI = {
     return String(window.LEADERBOARD_CONFIG?.studentGoogleClientId || "").trim();
   },
   getToken() {
-    return window.AppLeaderboard?.getToken?.() || localStorage.getItem("upsc_auth_token_v2") || "";
+    return (
+      window.AppLeaderboard?.getToken?.() ||
+      localStorage.getItem("upsc_auth_token_v7") ||
+      localStorage.getItem("upsc_auth_token_v2") ||
+      ""
+    );
   },
   saveAuth(token, student) {
-    if (window.AppLeaderboard?.saveAuth) {
+    if (window.AppLeaderboard?.saveSession) {
+      window.AppLeaderboard.saveSession(token, student);
+    } else if (window.AppLeaderboard?.saveAuth) {
       window.AppLeaderboard.saveAuth(token, student);
     } else {
-      localStorage.setItem("upsc_auth_token_v2", token);
-      localStorage.setItem("upsc_auth_student_v2", JSON.stringify(student));
+      localStorage.setItem("upsc_auth_token_v7", token);
+      localStorage.setItem("upsc_auth_student_v7", JSON.stringify(student));
     }
   },
   esc(s) {
@@ -29,24 +36,38 @@ window.StudentGoogleUI = {
   },
 
   injectIntoAuthModal() {
-    // Injects "Continue with Google" box cleanly at the top of existing login modal
-    const modal = document.getElementById("lb-auth-modal");
-    if (!modal || modal.querySelector("#sg-auth-mount")) return;
-    const form = modal.querySelector("form");
-    if (!form || !form.parentElement) return;
+    const modal =
+      document.getElementById("lb-pretest-auth-modal") ||
+      document.getElementById("lb-auth-modal");
+    if (!modal || modal.classList.contains("hidden")) return;
+    if (modal.querySelector("#sg-auth-mount")) return;
 
     const clientId = this.getClientId();
-    if (!clientId) return; // Hidden cleanly until user adds studentGoogleClientId
+    if (!clientId) return; // Set studentGoogleClientId in js/leaderboard-config.js
+
+    const body = modal.querySelector(".lb-gate-body");
+    const tabs = modal.querySelector(".lb-auth-tabs");
+    const form = modal.querySelector("form");
+    const mountParent = body || (form && form.parentElement);
+    if (!mountParent) return;
 
     const box = document.createElement("div");
     box.id = "sg-auth-mount";
-    box.style.cssText = "padding:12px 16px 4px;text-align:center;";
+    box.style.cssText = "padding:4px 0 10px;text-align:center;";
     box.innerHTML = `
       <div id="sg-btn-target" style="display:flex;justify-content:center;min-height:44px;"></div>
       <div id="sg-err" style="color:#dc2626;font-size:12px;font-weight:600;margin-top:6px;"></div>
-      <div style="font-size:11px;font-weight:700;color:#94a3b8;margin:10px 0 4px;">— YA PURANE ACCOUNT SE LOGIN —</div>
+      <div style="font-size:11px;font-weight:700;color:#94a3b8;margin:10px 0 2px;letter-spacing:0.3px;">— YA MANUAL DETAILS SE LOGIN / REGISTER —</div>
     `;
-    form.parentElement.insertBefore(box, form);
+
+    if (body && tabs) {
+      body.insertBefore(box, tabs);
+    } else if (form && form.parentElement) {
+      form.parentElement.insertBefore(box, form);
+    } else {
+      mountParent.prepend(box);
+    }
+
     this.renderGoogleBtn("sg-btn-target", (cred) => this.handleGoogleCredential(cred));
   },
 
@@ -54,18 +75,28 @@ window.StudentGoogleUI = {
     const clientId = this.getClientId();
     if (!clientId) return;
     if (!window.google?.accounts?.id) {
-      setTimeout(() => this.renderGoogleBtn(targetId, onCred), 350);
+      setTimeout(() => this.renderGoogleBtn(targetId, onCred), 300);
       return;
     }
     const target = document.getElementById(targetId);
     if (!target) return;
-    window.google.accounts.id.initialize({
-      client_id: clientId,
-      callback: (resp) => onCred(resp.credential),
-    });
-    window.google.accounts.id.renderButton(target, {
-      theme: "filled_blue", size: "large", text: "continue_with", shape: "pill", width: 290,
-    });
+    target.innerHTML = "";
+    try {
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: (resp) => onCred(resp.credential),
+      });
+      window.google.accounts.id.renderButton(target, {
+        theme: "filled_blue",
+        size: "large",
+        text: "continue_with",
+        shape: "pill",
+        width: 290,
+      });
+    } catch (e) {
+      const errEl = document.getElementById("sg-err");
+      if (errEl) errEl.textContent = "Google button load error. Refresh page.";
+    }
   },
 
   async handleGoogleCredential(idToken) {
@@ -89,6 +120,7 @@ window.StudentGoogleUI = {
       }
 
       this.saveAuth(data.token, data.student);
+      document.getElementById("lb-pretest-auth-modal")?.classList.add("hidden");
       document.getElementById("lb-auth-modal")?.classList.add("hidden");
 
       if (data.needsState) {
@@ -217,9 +249,8 @@ window.StudentGoogleUI = {
 
   init() {
     window.ensureIndiaStatesDatalist?.();
-    // Watch for login modal appearing dynamically
     const mo = new MutationObserver(() => this.injectIntoAuthModal());
-    mo.observe(document.body, { childList: true, subtree: true });
+    mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     this.injectIntoAuthModal();
   },
 };
