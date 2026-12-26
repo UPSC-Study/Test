@@ -9,6 +9,7 @@
 // =====================================================================
 window.StudentGoogleUI = {
   PENDING_KEY: "op_pending_google_profile_v13",
+  _tempPassword: "",
 
   getApiBase() {
     const raw = (window.LEADERBOARD_CONFIG && window.LEADERBOARD_CONFIG.apiBaseUrl) || "";
@@ -120,6 +121,10 @@ window.StudentGoogleUI = {
             </select>
           </div>
           <input id="sg-f-state" list="india-states-list" placeholder="Type or select State / UT *" autocomplete="off" style="padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13.5px;width:100%;" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input id="sg-f-pass" type="password" minlength="6" placeholder="Password (optional, min 6)" autocomplete="new-password" style="padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;width:100%;" />
+            <input id="sg-f-pass2" type="password" minlength="6" placeholder="Confirm Password" autocomplete="new-password" style="padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;width:100%;" />
+          </div>
           <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#334155;cursor:pointer;line-height:1.4;margin-top:2px;">
             <input id="sg-f-consent" type="checkbox" style="margin-top:2px;width:16px;height:16px;accent-color:#2563eb;flex-shrink:0;" />
             <span>
@@ -227,6 +232,13 @@ window.StudentGoogleUI = {
       if (state.length < 2) { fErr.textContent = "Apna State / UT select karein."; return; }
       if (!dpdp_consent) { fErr.textContent = "Aage badhne ke liye Privacy Notice consent box tick karein."; return; }
 
+      const pw1 = root.querySelector("#sg-f-pass")?.value || "";
+      const pw2 = root.querySelector("#sg-f-pass2")?.value || "";
+      if (pw1 || pw2) {
+        if (pw1.length < 6) { fErr.textContent = "Password kam se kam 6 characters ka rakhein (ya dono khaali chhodein)."; return; }
+        if (pw1 !== pw2) { fErr.textContent = "Dono password match nahi ho rahe."; return; }
+      }
+      this._tempPassword = pw1; // Memory only — NEVER saved in sessionStorage!
       this.savePending({ full_name, username, mobile, gender, state, dpdp_consent });
       step1.style.display = "none";
       step2.style.display = "block";
@@ -316,7 +328,7 @@ window.StudentGoogleUI = {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           id_token: idToken,
-          pending_profile: pending || undefined,
+          pending_profile: pending ? { ...pending, ...(this._tempPassword ? { password: this._tempPassword } : {}) } : undefined,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -331,6 +343,7 @@ window.StudentGoogleUI = {
         return;
       }
 
+      this._tempPassword = "";
       this.clearPending();
       this.saveAuth(data.token, data.student);
       document.getElementById("lb-pretest-auth-modal")?.classList.add("hidden");
