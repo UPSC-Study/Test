@@ -11,27 +11,27 @@
   <link rel="stylesheet" href="css/layout.css?v=6" />
   <link rel="stylesheet" href="css/components.css?v=6" />
   <link rel="stylesheet" href="css/home.css?v=17.2" />
-  <link rel="stylesheet" href="css/syllabus.css?v=17.3" />
+  <link rel="stylesheet" href="css/syllabus.css?v=18" />
 </head>
 <body>
-  <!-- Same Sticky Topbar as Home / Tests / Leaderboard / Profile -->
+  <!-- Same Sticky Navbar as Home / Tests / Leaderboard / Profile -->
   <header class="topbar">
     <div class="topbar-inner">
       <a href="index.html" class="brand">
         <div class="brand-icon">UP</div>
         <div class="brand-text">
-          <span class="brand-title" data-i18n="brandTitle">UPSC Prelims Test Series</span>
-          <span class="brand-subtitle" data-i18n="brandSubtitle">Operation Prelims 2027 • Bilingual Practice</span>
+          <span class="brand-title">UPSC Prelims Test Series</span>
+          <span class="brand-subtitle">Operation Prelims 2027 • Bilingual Practice</span>
         </div>
       </a>
 
       <nav class="home-nav" aria-label="Primary navigation">
-        <a href="index.html">🏠 <span data-i18n="navHome">Home</span></a>
-        <a href="tests.html">📋 <span data-i18n="navTests">Tests</span></a>
-        <a href="leaderboard.html">🏆 <span data-i18n="navLeaderboard">Leaderboard</span></a>
-        <a href="syllabus.html" class="active">📚 <span data-i18n="navSyllabus">Syllabus</span></a>
-        <a href="index.html#about-footer">ℹ️ <span data-i18n="navAbout">About</span></a>
-        <a href="profile.html">👤 <span data-i18n="navProfile">Profile</span></a>
+        <a href="index.html">🏠 <span>Home</span></a>
+        <a href="tests.html">📋 <span>Tests</span></a>
+        <a href="leaderboard.html">🏆 <span>Leaderboard</span></a>
+        <a href="syllabus.html" class="active">📚 <span>Syllabus</span></a>
+        <a href="index.html#about-footer">ℹ️ <span>About</span></a>
+        <a href="profile.html">👤 <span>Profile</span></a>
       </nav>
 
       <div class="topbar-actions" style="display:flex;align-items:center;gap:8px;">
@@ -42,1132 +42,146 @@
   </header>
 
   <main class="sy-shell">
-    <!-- Native Academic Navy-Indigo Hero with Live Progress Card -->
-    <section class="sy-hero">
-      <div class="sy-hero-grid">
-        <div>
-          <span class="sy-badge" data-i18n="heroEyebrow">🎯 Operation Prelims 2027 • Study Tracker</span>
-          <h1 data-i18n="heroTitle">UPSC CSE Syllabus Explorer</h1>
-          <p data-i18n="heroDesc">Navigate Prelims, Mains, and Interview stages with structured subject trees, bilingual English/हिंदी switching, and topic-by-topic completion tracking.</p>
-        </div>
+    <!-- Native Ashoka Stambh Hero Banner (head-safe object-position: right 14%) -->
+    <section class="upsc-hero sy-hero">
+      <img src="images/hero-upsc.png" alt="Ashoka Lion Capital and Parliament" class="upsc-hero-bg" />
+      <div class="upsc-hero-scrim"></div>
 
-        <div class="sy-prog-card">
-          <div class="sy-prog-top">
-            <span class="sy-prog-title" data-i18n="progressLabel">✅ Syllabus Completion</span>
-            <span class="sy-pct-pill" id="overallPercentBadge">0%</span>
-          </div>
-          <div class="sy-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallProgressBarWrap">
-            <div class="sy-bar-fill" id="overallProgressBar"></div>
-          </div>
-          <div class="sy-prog-foot">
-            <span id="overallCountText">0 of 0 topics completed</span>
-            <button type="button" class="sy-reset-btn" id="resetProgressBtn" data-i18n="resetBtn">Reset Progress</button>
-          </div>
-        </div>
+      <div class="hero-seal">
+        <span>UPSC</span>
+        <small>CSE</small>
+        <span>2027</span>
+      </div>
+
+      <div class="upsc-hero-content">
+        <span class="upsc-hero-badge" id="sy-hero-badge">🎯 Operation Prelims 2027</span>
+        <h1>UPSC CSE <span>Syllabus Explorer</span></h1>
+        <p id="sy-hero-desc">UPSC के आधिकारिक पाठ्यक्रम को Prelims, Mains, Optional और Interview के अनुसार विषयवार, उप-विषयवार और टॉपिकवार पढ़ें और ट्रैक करें।</p>
       </div>
     </section>
 
-    <!-- 3 Stage Quick-Jump Tiles -->
-    <section class="sy-stages-row" aria-label="Exam stages">
-      <a href="#prelims-section" class="sy-stage-tile sy-st-blue">
-        <div class="sy-st-left">
-          <div class="sy-st-ico">📋</div>
+    <!-- 3 Stage Selector Tabs -->
+    <section class="sy-stage-tabs" aria-label="Exam stages">
+      <button type="button" class="sy-stage-tab sy-tab-blue active" data-stage="prelims">
+        <div class="sy-tab-left">
+          <div class="sy-tab-ico">📋</div>
           <div>
-            <h2 data-i18n="stagePrelimsTitle">UPSC Prelims</h2>
-            <p data-i18n="stagePrelimsSub">2 Objective Papers • GS &amp; CSAT</p>
+            <span class="sy-tab-title">UPSC Prelims Syllabus</span>
+            <span class="sy-tab-sub">GS Paper-I &amp; CSAT (Paper-II)</span>
           </div>
         </div>
-        <span class="sy-st-arrow">↓</span>
-      </a>
-      <a href="#mains-section" class="sy-stage-tile sy-st-green">
-        <div class="sy-st-left">
-          <div class="sy-st-ico">✍️</div>
+        <span class="sy-tab-arrow">→</span>
+      </button>
+
+      <button type="button" class="sy-stage-tab sy-tab-purple" data-stage="mains">
+        <div class="sy-tab-left">
+          <div class="sy-tab-ico">📚</div>
           <div>
-            <h2 data-i18n="stageMainsTitle">UPSC Mains</h2>
-            <p data-i18n="stageMainsSub">Essay, GS I–IV, Optional &amp; Languages</p>
+            <span class="sy-tab-title">UPSC Mains Syllabus</span>
+            <span class="sy-tab-sub">Essay, GS I–IV, Optional &amp; Languages</span>
           </div>
         </div>
-        <span class="sy-st-arrow">↓</span>
-      </a>
-      <a href="#interview-section" class="sy-stage-tile sy-st-amber">
-        <div class="sy-st-left">
-          <div class="sy-st-ico">🎤</div>
+        <span class="sy-tab-arrow">→</span>
+      </button>
+
+      <button type="button" class="sy-stage-tab sy-tab-amber" data-stage="interview">
+        <div class="sy-tab-left">
+          <div class="sy-tab-ico">🤝</div>
           <div>
-            <h2 data-i18n="stageInterviewTitle">UPSC Interview</h2>
-            <p data-i18n="stageInterviewSub">Personality Test • 275 Marks</p>
+            <span class="sy-tab-title">UPSC Interview</span>
+            <span class="sy-tab-sub">Personality Test • 275 Marks</span>
           </div>
         </div>
-        <span class="sy-st-arrow">↓</span>
-      </a>
+        <span class="sy-tab-arrow">→</span>
+      </button>
     </section>
 
-    <!-- Toolbar: Search + EN/हिंदी Toggle + Expand/Collapse All -->
+    <!-- Overall Circular Progress Ring + Search + Language + Expand/Collapse -->
     <section class="sy-toolbar" aria-label="Syllabus controls">
-      <form class="sy-search-wrap" id="syllabusSearchForm" role="search">
-        <span class="sy-search-ico" aria-hidden="true">🔍</span>
-        <input type="search" class="sy-search-input" id="syllabusSearchInput" placeholder="Search any syllabus topic (e.g. Polity, CSAT, Ethics)..." aria-label="Search syllabus" />
-        <button type="button" class="sy-clear-btn hidden" id="clearSearchBtn" aria-label="Clear search">✕</button>
-      </form>
+      <div class="sy-overall-prog">
+        <div id="sy-overall-ring-slot"></div>
+        <div class="sy-prog-meta">
+          <div class="sy-prog-meta-top">
+            <span class="sy-prog-title" id="sy-overall-title">Syllabus Completion</span>
+            <span class="sy-prog-count" id="sy-overall-count">0 of 0 topics completed</span>
+          </div>
+          <div class="sy-bar-track">
+            <div class="sy-bar-fill" id="sy-overall-bar-fill"></div>
+          </div>
+        </div>
+      </div>
 
       <div class="sy-controls">
-        <div class="sy-lang-toggle" role="group" aria-label="Language switch">
-          <button type="button" class="sy-lang-btn active" id="langEnBtn" aria-pressed="true">English</button>
-          <button type="button" class="sy-lang-btn" id="langHiBtn" aria-pressed="false">हिंदी</button>
+        <div class="sy-search-wrap">
+          <span>🔍</span>
+          <input type="search" id="sy-search-input" class="sy-search" placeholder="Search topic (e.g. Polity, CSAT)..." />
         </div>
-        <button type="button" class="sy-btn-grad" id="expandAllBtn">↕ <span data-i18n="expandAll">Expand All</span></button>
-        <button type="button" class="sy-btn-outline" id="collapseAllBtn">⊟ <span data-i18n="collapseAll">Collapse All</span></button>
+
+        <div class="sy-lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="sy-lang-btn active" data-lang="both">Both</button>
+          <button type="button" class="sy-lang-btn" data-lang="en">EN</button>
+          <button type="button" class="sy-lang-btn" data-lang="hi">हिंदी</button>
+        </div>
+
+        <button type="button" class="sy-btn sy-btn-primary" id="sy-expand-all-btn">↕ <span id="sy-expand-label">Expand All</span></button>
+        <button type="button" class="sy-btn" id="sy-collapse-all-btn">⤡ <span id="sy-collapse-label">Collapse All</span></button>
+        <button type="button" class="sy-reset-link" id="sy-reset-btn" title="Reset all checked progress">Reset</button>
       </div>
     </section>
 
-    <!-- Empty Search State -->
-    <div id="emptySearchState" class="sy-empty hidden">
-      <div style="font-size:34px;">🔎</div>
-      <h3 data-i18n="noMatchTitle">No matching syllabus topics found</h3>
-      <p data-i18n="noMatchDesc">Try another keyword like Polity, Geography, Ethics, or CSAT.</p>
+    <!-- Active Stage 2-Column Interactive Tree View -->
+    <div id="sy-stage-panel-mount">
+      <div class="sy-stage-panel">
+        <div class="sy-state-box">⏳ Syllabus load ho raha hai...</div>
+      </div>
     </div>
 
-    <!-- Stage 1: Prelims -->
-    <section id="prelims-section" class="sy-section">
-      <div class="sy-sec-head">
-        <div>
-          <div class="sy-sec-tag" data-i18n="prelimsStageTag">Stage 1 • Objective Screening</div>
-          <h2 data-i18n="prelimsHeading">Prelims Syllabus</h2>
-        </div>
-        <span class="sy-sec-legend" data-i18n="hierarchyLegend">Paper → Subject → Topic (Checkboxes) → Subtopics</span>
+    <!-- 3 Overview Summary Cards -->
+    <section aria-label="UPSC CSE Overview">
+      <div class="sy-section-head">
+        <span>📘</span>
+        <h2 id="sy-overview-heading">UPSC CSE Syllabus – Overview</h2>
       </div>
-      <div class="sy-papers-stack" id="prelimsContainer"></div>
-    </section>
+      <div class="sy-overview-grid">
+        <div class="sy-ov-card sy-ov-blue" data-jump-stage="prelims" role="button" tabindex="0">
+          <div class="sy-ov-top">
+            <span class="sy-ov-title">🎯 Prelims (Objective)</span>
+            <span class="sy-ov-pill">2 Papers</span>
+          </div>
+          <ul class="sy-ov-list">
+            <li><span class="sy-ov-check">✔</span><span>General Studies (Paper-I) — 200 Marks</span></li>
+            <li><span class="sy-ov-check">✔</span><span>CSAT (Paper-II) — Qualifying (33%)</span></li>
+          </ul>
+        </div>
 
-    <!-- Stage 2: Mains -->
-    <section id="mains-section" class="sy-section">
-      <div class="sy-sec-head">
-        <div>
-          <div class="sy-sec-tag" data-i18n="mainsStageTag">Stage 2 • Written Examination</div>
-          <h2 data-i18n="mainsHeading">Mains Syllabus</h2>
+        <div class="sy-ov-card sy-ov-purple" data-jump-stage="mains" role="button" tabindex="0">
+          <div class="sy-ov-top">
+            <span class="sy-ov-title">📚 Mains (Written)</span>
+            <span class="sy-ov-pill">9 Papers</span>
+          </div>
+          <ul class="sy-ov-list">
+            <li><span class="sy-ov-check">✔</span><span>Essay (Paper I) — 250 Marks</span></li>
+            <li><span class="sy-ov-check">✔</span><span>GS Paper I, II, III &amp; IV — 1000 Marks</span></li>
+            <li><span class="sy-ov-check">✔</span><span>Optional Subject (2 Papers) — 500 Marks</span></li>
+            <li><span class="sy-ov-check">✔</span><span>2 Qualifying Language Papers — 300 Each</span></li>
+          </ul>
         </div>
-      </div>
-      <div class="sy-papers-stack" id="mainsContainer"></div>
-    </section>
 
-    <!-- Stage 3: Interview -->
-    <section id="interview-section" class="sy-section">
-      <div class="sy-sec-head">
-        <div>
-          <div class="sy-sec-tag" data-i18n="interviewStageTag">Stage 3 • Final Assessment</div>
-          <h2 data-i18n="interviewHeading">UPSC Interview (Personality Test)</h2>
+        <div class="sy-ov-card sy-ov-amber" data-jump-stage="interview" role="button" tabindex="0">
+          <div class="sy-ov-top">
+            <span class="sy-ov-title">🤝 Interview (Personality Test)</span>
+            <span class="sy-ov-pill">275 Marks</span>
+          </div>
+          <ul class="sy-ov-list">
+            <li><span class="sy-ov-check">✔</span><span>Personality Assessment &amp; Integrity</span></li>
+            <li><span class="sy-ov-check">✔</span><span>Communication &amp; Balanced Judgement</span></li>
+            <li><span class="sy-ov-check">✔</span><span>Decision Making &amp; Public Service Aptitude</span></li>
+          </ul>
         </div>
       </div>
-      <div class="sy-papers-stack" id="interviewContainer"></div>
     </section>
   </main>
 
-  <!-- Same Footer as Home Page -->
-  <footer class="upsc-footer" id="about-footer">
-    <div class="upsc-footer-inner">
-      <div class="brand">
-        <div class="brand-icon" style="background:linear-gradient(135deg,#2563eb,#4f46e5);">UP</div>
-        <div class="brand-text">
-          <span class="brand-title" style="color:#fff;" data-i18n="brandTitle">UPSC Prelims Test Series</span>
-          <span class="brand-subtitle" style="color:rgba(255,255,255,0.72);" data-i18n="brandSubtitle">Operation Prelims 2027 • Bilingual Practice</span>
-        </div>
-      </div>
-      <div class="footer-quote" data-i18n="footerQuote">
-        “नियमित अभ्यास, सटीक विश्लेषण और सही रणनीति ही सफलता की कुंजी है।”
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/utils.js?v=6"></script>
-  <script>
-    (function () {
-      window.AppUtils.initTheme();
-      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
-        window.AppUtils.toggleTheme();
-      });
-
-      const ICON_EMOJI = {
-        menu_book: "📖", history_edu: "🏛️", flag: "🇮🇳", public: "🌍",
-        account_balance: "⚖️", trending_up: "📈", eco: "🌿", science: "🔬",
-        newspaper: "📰", calculate: "🧮", psychology: "🧠", hub: "🧩",
-        alt_route: "🔀", extension: "🎯", percent: "➗", bar_chart: "📊",
-        edit_note: "📝", auto_awesome: "✨", domain: "🏢", temple_hindu: "🛕",
-        groups: "👥", gavel: "⚖️", admin_panel_settings: "🛡️", language: "🌐",
-        monitoring: "📉", agriculture: "🌾", security: "🔒", balance: "⚖️",
-        psychology_alt: "💡", cases: "📂", library_books: "📚", auto_stories: "📘",
-        insights: "🔍", translate: "🔤", spellcheck: "✅", record_voice_over: "🎤",
-        badge: "🪪", forum: "💬"
-      };
-      const ico = (name) => ICON_EMOJI[name] || "📘";
-
-      const UI_STRINGS = {
-        en: {
-          brandTitle: "UPSC Prelims Test Series",
-          brandSubtitle: "Operation Prelims 2027 • Bilingual Practice",
-          navHome: "Home",
-          navTests: "Tests",
-          navLeaderboard: "Leaderboard",
-          navSyllabus: "Syllabus",
-          navAbout: "About",
-          navProfile: "Profile",
-          heroEyebrow: "Operation Prelims 2027 • Study Tracker",
-          heroTitle: "UPSC CSE Syllabus Explorer",
-          heroDesc: "Navigate Prelims, Mains, and Interview stages with structured subject trees, bilingual English/हिंदी switching, and topic-by-topic completion tracking.",
-          progressLabel: "Syllabus Completion",
-          resetBtn: "Reset Progress",
-          stagePrelimsTitle: "UPSC Prelims",
-          stagePrelimsSub: "2 Objective Papers • GS & CSAT",
-          stageMainsTitle: "UPSC Mains",
-          stageMainsSub: "Essay, GS I–IV, Optional & Languages",
-          stageInterviewTitle: "UPSC Interview",
-          stageInterviewSub: "Personality Test • 275 Marks",
-          expandAll: "Expand All",
-          collapseAll: "Collapse All",
-          prelimsStageTag: "Stage 1 • Objective Screening",
-          prelimsHeading: "Prelims Syllabus",
-          mainsStageTag: "Stage 2 • Written Examination",
-          mainsHeading: "Mains Syllabus",
-          interviewStageTag: "Stage 3 • Final Assessment",
-          interviewHeading: "UPSC Interview (Personality Test)",
-          hierarchyLegend: "Paper → Subject → Topic (Checkboxes) → Subtopics",
-          noMatchTitle: "No matching syllabus topics found",
-          noMatchDesc: "Try another keyword like Polity, Geography, Ethics, or CSAT.",
-          footerQuote: "“Consistent practice, sharp analysis, and the right strategy are the keys to success.”",
-          searchPlaceholder: "Search any syllabus topic (e.g. Polity, CSAT, Ethics)...",
-          topicsSuffix: "topics",
-          completedOf: "of",
-          topicsCompleted: "topics completed"
-        },
-        hi: {
-          brandTitle: "यूपीएससी प्रीलिम्स टेस्ट सीरीज़",
-          brandSubtitle: "ऑपरेशन प्रीलिम्स 2027 • द्विभाषी अभ्यास",
-          navHome: "होम",
-          navTests: "टेस्ट",
-          navLeaderboard: "लीडरबोर्ड",
-          navSyllabus: "पाठ्यक्रम",
-          navAbout: "परिचय",
-          navProfile: "प्रोफ़ाइल",
-          heroEyebrow: "ऑपरेशन प्रीलिम्स 2027 • अध्ययन ट्रैकर",
-          heroTitle: "यूपीएससी सीएसई पाठ्यक्रम एक्सप्लोरर",
-          heroDesc: "विषयवार संरचना, English/हिंदी भाषा टॉगल और टॉपिक-वार पूर्णता ट्रैकिंग के साथ प्रीलिम्स, मेन्स और इंटरव्यू पाठ्यक्रम देखें।",
-          progressLabel: "पाठ्यक्रम पूर्णता",
-          resetBtn: "प्रगति रीसेट करें",
-          stagePrelimsTitle: "यूपीएससी प्रीलिम्स",
-          stagePrelimsSub: "2 वस्तुनिष्ठ पेपर • GS और CSAT",
-          stageMainsTitle: "यूपीएससी मेन्स",
-          stageMainsSub: "निबंध, GS I–IV, वैकल्पिक और भाषाएँ",
-          stageInterviewTitle: "यूपीएससी इंटरव्यू",
-          stageInterviewSub: "व्यक्तित्व परीक्षण • 275 अंक",
-          expandAll: "सभी खोलें",
-          collapseAll: "सभी बंद करें",
-          prelimsStageTag: "चरण 1 • प्रारंभिक परीक्षा",
-          prelimsHeading: "प्रीलिम्स पाठ्यक्रम",
-          mainsStageTag: "चरण 2 • मुख्य परीक्षा",
-          mainsHeading: "मेन्स पाठ्यक्रम",
-          interviewStageTag: "चरण 3 • अंतिम मूल्यांकन",
-          interviewHeading: "यूपीएससी इंटरव्यू (व्यक्तित्व परीक्षण)",
-          hierarchyLegend: "पेपर → विषय → टॉपिक (चेकबॉक्स) → उप-टॉपिक",
-          noMatchTitle: "कोई मिलता-जुलता टॉपिक नहीं मिला",
-          noMatchDesc: "कृपया राजव्यवस्था, भूगोल, नीतिशास्त्र या CSAT जैसे शब्द खोजें।",
-          footerQuote: "“नियमित अभ्यास, सटीक विश्लेषण और सही रणनीति ही सफलता की कुंजी है।”",
-          searchPlaceholder: "कोई भी पाठ्यक्रम टॉपिक खोजें (जैसे राजव्यवस्था, भूगोल, CSAT)...",
-          topicsSuffix: "टॉपिक",
-          completedOf: "में से",
-          topicsCompleted: "टॉपिक पूर्ण"
-        }
-      };
-      const SYLLABUS_DATA = {
-        prelims: [
-          {
-            id: "prelims-gs1",
-            badge: { en: "PRELIMS • PAPER I", hi: "प्रीलिम्स • पेपर I" },
-            title: { en: "Paper I – General Studies", hi: "पेपर I – सामान्य अध्ययन" },
-            meta: { en: "200 Marks • 100 Questions • 2 Hours", hi: "200 अंक • 100 प्रश्न • 2 घंटे" },
-            icon: "menu_book",
-            accent: "primary",
-            defaultOpen: true,
-            subjects: [
-              {
-                id: "p1-history",
-                icon: "history_edu",
-                title: { en: "History of India", hi: "भारत का इतिहास" },
-                topics: [
-                  {
-                    id: "p1-h-1",
-                    title: { en: "Ancient & Medieval India", hi: "प्राचीन एवं मध्यकालीन भारत" },
-                    subtopics: {
-                      en: ["Indus Valley & Vedic Age", "Mauryan & Gupta Empires", "Bhakti & Sufi Movements", "Mughal Administration & Architecture"],
-                      hi: ["सिंधु घाटी एवं वैदिक काल", "मौर्य एवं गुप्त साम्राज्य", "भक्ति एवं सूफी आंदोलन", "मुगल प्रशासन एवं स्थापत्य"]
-                    }
-                  },
-                  {
-                    id: "p1-h-2",
-                    title: { en: "Art, Culture & Heritage", hi: "कला, संस्कृति एवं विरासत" },
-                    subtopics: {
-                      en: ["Temple Architecture (Nagara, Dravida, Vesara)", "Classical Dances & Music", "Paintings & Cave Traditions"],
-                      hi: ["मंदिर स्थापत्य (नागर, द्रविड़, बेसर)", "शास्त्रीय नृत्य एवं संगीत", "चित्रकला एवं गुफा परंपराएँ"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p1-inm",
-                icon: "flag",
-                title: { en: "Indian National Movement", hi: "भारतीय राष्ट्रीय आंदोलन" },
-                topics: [
-                  {
-                    id: "p1-inm-1",
-                    title: { en: "1857 Revolt & Socio-Religious Reforms", hi: "1857 का विद्रोह एवं सामाजिक-धार्मिक सुधार" },
-                    subtopics: {
-                      en: ["Causes & Impact of 1857", "Brahmo Samaj, Arya Samaj & Satyashodhak Samaj", "Early Political Associations"],
-                      hi: ["1857 के कारण एवं प्रभाव", "ब्रह्म समाज, आर्य समाज एवं सत्यशोधक समाज", "प्रारंभिक राजनीतिक संगठन"]
-                    }
-                  },
-                  {
-                    id: "p1-inm-2",
-                    title: { en: "Gandhian Era & Independence", hi: "गांधीवादी युग एवं स्वतंत्रता" },
-                    subtopics: {
-                      en: ["Non-Cooperation, Civil Disobedience & Quit India", "Revolutionary Trends & Subhas Chandra Bose", "Constitutional Acts (1909, 1919, 1935)"],
-                      hi: ["असहयोग, सविनय अवज्ञा एवं भारत छोड़ो", "क्रांतिकारी धाराएँ एवं सुभाष चंद्र बोस", "संवैधानिक अधिनियम (1909, 1919, 1935)"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p1-geo",
-                icon: "public",
-                title: { en: "Indian and World Geography", hi: "भारत एवं विश्व का भूगोल" },
-                topics: [
-                  {
-                    id: "p1-geo-1",
-                    title: { en: "Physical Geography", hi: "भौतिक भूगोल" },
-                    subtopics: {
-                      en: ["Geomorphology & Plate Tectonics", "Climatology, Monsoons & El Nino", "Ocean Currents & Marine Resources"],
-                      hi: ["भू-आकृति विज्ञान एवं प्लेट विवर्तनिकी", "जलवायु विज्ञान, मानसून एवं अल नीनो", "महासागरीय धाराएँ एवं समुद्री संसाधन"]
-                    }
-                  },
-                  {
-                    id: "p1-geo-2",
-                    title: { en: "Indian Physical & Economic Geography", hi: "भारत का भौतिक एवं आर्थिक भूगोल" },
-                    subtopics: {
-                      en: ["Himalayan & Peninsular Drainage Systems", "Soils, Natural Vegetation & Cropping Patterns", "Minerals & Energy Corridors"],
-                      hi: ["हिमालयी एवं प्रायद्वीपीय अपवाह तंत्र", "मृदा, प्राकृतिक वनस्पति एवं फसल प्रतिरूप", "खनिज एवं ऊर्जा गलियारे"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p1-polity",
-                icon: "account_balance",
-                title: { en: "Indian Polity and Governance", hi: "भारतीय राजव्यवस्था एवं शासन" },
-                topics: [
-                  {
-                    id: "p1-pol-1",
-                    title: { en: "Constitutional Framework & Rights", hi: "संवैधानिक ढांचा एवं अधिकार" },
-                    subtopics: {
-                      en: ["Preamble & Salient Features", "Fundamental Rights, DPSPs & Fundamental Duties", "Amendment Procedure & Basic Structure"],
-                      hi: ["प्रस्तावना एवं प्रमुख विशेषताएँ", "मौलिक अधिकार, नीति निदेशक तत्व एवं मूल कर्तव्य", "संशोधन प्रक्रिया एवं मूल संरचना"]
-                    }
-                  },
-                  {
-                    id: "p1-pol-2",
-                    title: { en: "Union, States, Judiciary & Local Bodies", hi: "संघ, राज्य, न्यायपालिका एवं स्थानीय निकाय" },
-                    subtopics: {
-                      en: ["Parliament, State Legislatures & Anti-Defection", "Supreme Court, Judicial Review & PIL", "73rd & 74th Amendments (Panchayats & Municipalities)"],
-                      hi: ["संसद, राज्य विधानमंडल एवं दलबदल विरोधी कानून", "उच्चतम न्यायालय, न्यायिक पुनर्विलोकन एवं PIL", "73वाँ एवं 74वाँ संशोधन (पंचायतें एवं नगरपालिकाएँ)"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p1-econ",
-                icon: "trending_up",
-                title: { en: "Economic and Social Development", hi: "आर्थिक एवं सामाजिक विकास" },
-                topics: [
-                  {
-                    id: "p1-eco-1",
-                    title: { en: "Macroeconomics, Banking & Fiscal Policy", hi: "समष्टि अर्थशास्त्र, बैंकिंग एवं राजकोषीय नीति" },
-                    subtopics: {
-                      en: ["GDP, Inflation & RBI Monetary Policy Tools", "Union Budget, FRBM & GST Structure", "Balance of Payments & Exchange Rate"],
-                      hi: ["जीडीपी, मुद्रास्फीति एवं RBI मौद्रिक नीति", "केंद्रीय बजट, FRBM एवं GST संरचना", "भुगतान संतुलन एवं विनिमय दर"]
-                    }
-                  },
-                  {
-                    id: "p1-eco-2",
-                    title: { en: "Inclusive Growth & Social Sector", hi: "समावेशी विकास एवं सामाजिक क्षेत्र" },
-                    subtopics: {
-                      en: ["Poverty, Unemployment & Human Capital", "Financial Inclusion & Digital Public Infrastructure", "Sustainable Development Goals (SDGs)"],
-                      hi: ["गरीबी, बेरोजगारी एवं मानव पूंजी", "वित्तीय समावेशन एवं डिजिटल सार्वजनिक अवसंरचना", "सतत विकास लक्ष्य (SDGs)"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p1-env",
-                icon: "eco",
-                title: { en: "Environment and Ecology", hi: "पर्यावरण एवं पारिस्थितिकी" },
-                topics: [
-                  {
-                    id: "p1-env-1",
-                    title: { en: "Biodiversity & Conservation", hi: "जैव विविधता एवं संरक्षण" },
-                    subtopics: {
-                      en: ["National Parks, Biosphere Reserves & Ramsar Sites", "Wildlife Protection Act 1972 & Project Tiger", "IUCN Red List & Endemic Species"],
-                      hi: ["राष्ट्रीय उद्यान, बायोस्फीयर रिजर्व एवं रामसर स्थल", "वन्यजीव संरक्षण अधिनियम 1972 एवं प्रोजेक्ट टाइगर", "IUCN रेड लिस्ट एवं स्थानिक प्रजातियाँ"]
-                    }
-                  },
-                  {
-                    id: "p1-env-2",
-                    title: { en: "Climate Change & Environmental Governance", hi: "जलवायु परिवर्तन एवं पर्यावरणीय शासन" },
-                    subtopics: {
-                      en: ["UNFCCC COP Summits & Paris Agreement", "Carbon Markets, Green Hydrogen & Net Zero", "Environmental Impact Assessment (EIA)"],
-                      hi: ["UNFCCC COP शिखर सम्मेलन एवं पेरिस समझौता", "कार्बन बाजार, ग्रीन हाइड्रोजन एवं नेट ज़ीरो", "पर्यावरण प्रभाव आकलन (EIA)"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p1-sci",
-                icon: "science",
-                title: { en: "General Science", hi: "सामान्य विज्ञान" },
-                topics: [
-                  {
-                    id: "p1-sci-1",
-                    title: { en: "Everyday Science & Emerging Tech", hi: "दैनिक विज्ञान एवं उभरती तकनीक" },
-                    subtopics: {
-                      en: ["Space Missions (ISRO Gaganyaan, Aditya-L1)", "Biotechnology, CRISPR & Vaccines", "AI, Quantum Computing & 5G/6G"],
-                      hi: ["अंतरिक्ष मिशन (ISRO गगनयान, आदित्य-L1)", "जैव प्रौद्योगिकी, CRISPR एवं टीके", "कृत्रिम बुद्धिमत्ता, क्वांटम कंप्यूटिंग एवं 5G/6G"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p1-ca",
-                icon: "newspaper",
-                title: { en: "Current Affairs", hi: "समसामयिकी (करेंट अफेयर्स)" },
-                topics: [
-                  {
-                    id: "p1-ca-1",
-                    title: { en: "National & International Events", hi: "राष्ट्रीय एवं अंतर्राष्ट्रीय घटनाक्रम" },
-                    subtopics: {
-                      en: ["Government Schemes & Ministry Reports", "International Groupings (G20, BRICS, QUAD)", "Key Indices & Awards"],
-                      hi: ["सरकारी योजनाएँ एवं मंत्रालय रिपोर्ट", "अंतर्राष्ट्रीय समूह (G20, BRICS, QUAD)", "प्रमुख सूचकांक एवं पुरस्कार"]
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "prelims-csat",
-            badge: { en: "PRELIMS • PAPER II", hi: "प्रीलिम्स • पेपर II" },
-            title: { en: "Paper II – CSAT", hi: "पेपर II – सीसैट (CSAT)" },
-            meta: { en: "200 Marks • 80 Questions • Qualifying (33%)", hi: "200 अंक • 80 प्रश्न • अर्हक (33%)" },
-            icon: "calculate",
-            accent: "secondary",
-            defaultOpen: false,
-            subjects: [
-              {
-                id: "p2-comp",
-                icon: "menu_book",
-                title: { en: "Comprehension", hi: "बोधगम्यता (Comprehension)" },
-                topics: [
-                  {
-                    id: "p2-comp-1",
-                    title: { en: "Passage Inference & Assumption", hi: "गद्यांश निष्कर्ष एवं पूर्वधारणा" },
-                    subtopics: {
-                      en: ["Main Idea & Logical Corollary", "Author's Tone & Critical Message"],
-                      hi: ["मुख्य विचार एवं तार्किक उपप्रमेय", "लेखक का दृष्टिकोण एवं संदेश"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p2-logic",
-                icon: "psychology",
-                title: { en: "Logical Reasoning", hi: "तार्किक कौशल" },
-                topics: [
-                  {
-                    id: "p2-logic-1",
-                    title: { en: "Deduction, Syllogism & Statements", hi: "निगमन, न्यायवाक्य एवं कथन" },
-                    subtopics: {
-                      en: ["Venn Diagrams & Syllogisms", "Statement-Assumption & Course of Action"],
-                      hi: ["वेन आरेख एवं न्यायवाक्य", "कथन-पूर्वधारणा एवं कार्यवाही"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p2-analyt",
-                icon: "hub",
-                title: { en: "Analytical Ability", hi: "विश्लेषणात्मक क्षमता" },
-                topics: [
-                  {
-                    id: "p2-analyt-1",
-                    title: { en: "Puzzles, Seating & Blood Relations", hi: "पहेलियाँ, बैठक व्यवस्था एवं रक्त संबंध" },
-                    subtopics: {
-                      en: ["Linear & Circular Arrangements", "Direction Sense & Coding-Decoding"],
-                      hi: ["रेखीय एवं वृत्ताकार बैठक व्यवस्था", "दिशा ज्ञान एवं कोडिंग-डिकोडिंग"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p2-dec",
-                icon: "alt_route",
-                title: { en: "Decision Making", hi: "निर्णयन क्षमता" },
-                topics: [
-                  {
-                    id: "p2-dec-1",
-                    title: { en: "Administrative & Ethical Scenarios", hi: "प्रशासनिक एवं नैतिक परिदृश्य" },
-                    subtopics: {
-                      en: ["Stakeholder Balancing", "Conflict Resolution Under Constraints"],
-                      hi: ["हितधारक संतुलन", "सीमाओं के भीतर विवाद समाधान"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p2-gma",
-                icon: "extension",
-                title: { en: "General Mental Ability", hi: "सामान्य मानसिक योग्यता" },
-                topics: [
-                  {
-                    id: "p2-gma-1",
-                    title: { en: "Clocks, Calendars & Sequences", hi: "घड़ी, कैलेंडर एवं अनुक्रम" },
-                    subtopics: {
-                      en: ["Number & Letter Series", "Counting Figures & Cube Problems"],
-                      hi: ["संख्या एवं अक्षर श्रृंखला", "आकृति गणना एवं घन प्रश्न"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p2-num",
-                icon: "percent",
-                title: { en: "Basic Numeracy", hi: "आधारभूत संख्यात्मकता" },
-                topics: [
-                  {
-                    id: "p2-num-1",
-                    title: { en: "Arithmetic & Number System", hi: "अंकगणित एवं संख्या प्रणाली" },
-                    subtopics: {
-                      en: ["Divisibility, Remainders & LCM/HCF", "Percentages, Ratios, Time & Work", "Permutations, Combinations & Probability"],
-                      hi: ["विभाज्यता, शेषफल एवं ल.स./म.स.", "प्रतिशत, अनुपात, समय एवं कार्य", "क्रमचय, संचय एवं प्रायिकता"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "p2-di",
-                icon: "bar_chart",
-                title: { en: "Data Interpretation", hi: "आँकड़ों का निर्वचन (DI)" },
-                topics: [
-                  {
-                    id: "p2-di-1",
-                    title: { en: "Charts, Tables & Data Sufficiency", hi: "चार्ट, तालिकाएँ एवं आँकड़ा पर्याप्तता" },
-                    subtopics: {
-                      en: ["Bar, Pie & Line Graph Analysis", "Two-Statement Data Sufficiency"],
-                      hi: ["बार, पाई एवं लाइन ग्राफ विश्लेषण", "दो-कथन आँकड़ा पर्याप्तता"]
-                    }
-                  }
-                ]
-              }
-            ]
-          }
-        ],
-        mains: [
-          {
-            id: "mains-essay",
-            badge: { en: "MAINS • ESSAY", hi: "मेन्स • निबंध" },
-            title: { en: "Essay Paper", hi: "निबंध पेपर" },
-            meta: { en: "250 Marks • 2 Essays (1000–1200 words each)", hi: "250 अंक • 2 निबंध (प्रत्येक 1000–1200 शब्द)" },
-            icon: "edit_note",
-            accent: "primary",
-            defaultOpen: false,
-            subjects: [
-              {
-                id: "me-sec-a",
-                icon: "auto_awesome",
-                title: { en: "Section A – Philosophical & Reflective", hi: "खंड A – दार्शनिक एवं चिंतनशील" },
-                topics: [
-                  {
-                    id: "me-a-1",
-                    title: { en: "Abstract & Value-Based Themes", hi: "अमूर्त एवं मूल्य-आधारित विषय" },
-                    subtopics: {
-                      en: ["Ethical Leadership & Wisdom", "Individual vs Collective Progress", "Structuring Anecdotes & Quotes"],
-                      hi: ["नैतिक नेतृत्व एवं विवेक", "व्यक्तिगत बनाम सामूहिक प्रगति", "उदाहरण एवं उद्धरण संरचना"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "me-sec-b",
-                icon: "domain",
-                title: { en: "Section B – Socio-Economic & Governance", hi: "खंड B – सामाजिक-आर्थिक एवं शासन" },
-                topics: [
-                  {
-                    id: "me-b-1",
-                    title: { en: "Contemporary India & Global Order", hi: "समकालीन भारत एवं वैश्विक व्यवस्था" },
-                    subtopics: {
-                      en: ["Education, Health & Women Empowerment", "Climate Justice & Technology Ethics"],
-                      hi: ["शिक्षा, स्वास्थ्य एवं महिला सशक्तिकरण", "जलवायु न्याय एवं तकनीकी नैतिकता"]
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "mains-gs1",
-            badge: { en: "MAINS • GS I", hi: "मेन्स • GS I" },
-            title: { en: "GS Paper I", hi: "सामान्य अध्ययन पेपर I" },
-            meta: { en: "250 Marks • Heritage, History, Geography & Society", hi: "250 अंक • विरासत, इतिहास, भूगोल एवं समाज" },
-            icon: "public",
-            accent: "secondary",
-            defaultOpen: false,
-            subjects: [
-              {
-                id: "gs1-cult",
-                icon: "temple_hindu",
-                title: { en: "Indian Heritage & Culture", hi: "भारतीय विरासत एवं संस्कृति" },
-                topics: [
-                  {
-                    id: "gs1-c-1",
-                    title: { en: "Art Forms, Literature & Architecture", hi: "कला रूप, साहित्य एवं स्थापत्य" },
-                    subtopics: {
-                      en: ["Ancient to Modern Architectural Evolution", "Buddhist, Jain & Bhakti Literature"],
-                      hi: ["प्राचीन से आधुनिक स्थापत्य विकास", "बौद्ध, जैन एवं भक्ति साहित्य"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "gs1-hist",
-                icon: "history_edu",
-                title: { en: "Modern & World History", hi: "आधुनिक एवं विश्व इतिहास" },
-                topics: [
-                  {
-                    id: "gs1-h-1",
-                    title: { en: "Freedom Struggle & Post-Independence", hi: "स्वतंत्रता संग्राम एवं स्वातंत्र्योत्तर भारत" },
-                    subtopics: {
-                      en: ["Integration of Princely States & Reorganization", "Industrial Revolution & World Wars"],
-                      hi: ["रियासतों का एकीकरण एवं राज्यों का पुनर्गठन", "औद्योगिक क्रांति एवं विश्व युद्ध"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "gs1-soc",
-                icon: "groups",
-                title: { en: "Indian Society & Geography", hi: "भारतीय समाज एवं भूगोल" },
-                topics: [
-                  {
-                    id: "gs1-s-1",
-                    title: { en: "Diversity, Urbanization & Globalization", hi: "विविधता, शहरीकरण एवं वैश्वीकरण" },
-                    subtopics: {
-                      en: ["Role of Women & Women's Organizations", "Population, Urban Issues & Regionalism", "Distribution of Key Natural Resources"],
-                      hi: ["महिलाओं एवं महिला संगठनों की भूमिका", "जनसंख्या, शहरी समस्याएँ एवं क्षेत्रवाद", "प्रमुख प्राकृतिक संसाधनों का वितरण"]
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "mains-gs2",
-            badge: { en: "MAINS • GS II", hi: "मेन्स • GS II" },
-            title: { en: "GS Paper II", hi: "सामान्य अध्ययन पेपर II" },
-            meta: { en: "250 Marks • Polity, Governance, Social Justice & IR", hi: "250 अंक • राजव्यवस्था, शासन, सामाजिक न्याय एवं IR" },
-            icon: "gavel",
-            accent: "primary",
-            defaultOpen: false,
-            subjects: [
-              {
-                id: "gs2-pol",
-                icon: "account_balance",
-                title: { en: "Constitution & Polity", hi: "संविधान एवं राजव्यवस्था" },
-                topics: [
-                  {
-                    id: "gs2-p-1",
-                    title: { en: "Federalism & Separation of Powers", hi: "संघवाद एवं शक्तियों का पृथक्करण" },
-                    subtopics: {
-                      en: ["Centre-State Financial & Legislative Relations", "Parliamentary Committees & Constitutional Bodies"],
-                      hi: ["केंद्र-राज्य वित्तीय एवं विधायी संबंध", "संसदीय समितियाँ एवं संवैधानिक निकाय"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "gs2-gov",
-                icon: "admin_panel_settings",
-                title: { en: "Governance & Social Justice", hi: "शासन एवं सामाजिक न्याय" },
-                topics: [
-                  {
-                    id: "gs2-g-1",
-                    title: { en: "E-Governance, NGOs & Welfare Schemes", hi: "ई-गवर्नेंस, NGO एवं कल्याणकारी योजनाएँ" },
-                    subtopics: {
-                      en: ["Citizen Charters, RTI & Accountability", "Health, Education & Vulnerable Sections"],
-                      hi: ["नागरिक चार्टर, RTI एवं जवाबदेही", "स्वास्थ्य, शिक्षा एवं संवेदनशील वर्ग"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "gs2-ir",
-                icon: "language",
-                title: { en: "International Relations", hi: "अंतर्राष्ट्रीय संबंध" },
-                topics: [
-                  {
-                    id: "gs2-i-1",
-                    title: { en: "India & Neighbourhood / Global Groupings", hi: "भारत एवं पड़ोसी देश / वैश्विक समूह" },
-                    subtopics: {
-                      en: ["Bilateral Relations & Indian Diaspora", "UN Reforms, WTO & Indo-Pacific"],
-                      hi: ["द्विपक्षीय संबंध एवं प्रवासी भारतीय", "UN सुधार, WTO एवं इंडो-पैसिफिक"]
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "mains-gs3",
-            badge: { en: "MAINS • GS III", hi: "मेन्स • GS III" },
-            title: { en: "GS Paper III", hi: "सामान्य अध्ययन पेपर III" },
-            meta: { en: "250 Marks • Economy, Sci-Tech, Environment & Security", hi: "250 अंक • अर्थव्यवस्था, विज्ञान, पर्यावरण एवं सुरक्षा" },
-            icon: "monitoring",
-            accent: "secondary",
-            defaultOpen: false,
-            subjects: [
-              {
-                id: "gs3-eco",
-                icon: "agriculture",
-                title: { en: "Economy & Agriculture", hi: "अर्थव्यवस्था एवं कृषि" },
-                topics: [
-                  {
-                    id: "gs3-e-1",
-                    title: { en: "MSP, PDS, Infrastructure & Investment", hi: "MSP, PDS, अवसंरचना एवं निवेश" },
-                    subtopics: {
-                      en: ["Food Processing & Supply Chain", "PPP Models & Energy Infrastructure"],
-                      hi: ["खाद्य प्रसंस्करण एवं आपूर्ति श्रृंखला", "PPP मॉडल एवं ऊर्जा अवसंरचना"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "gs3-sec",
-                icon: "security",
-                title: { en: "Internal Security & Disaster Management", hi: "आंतरिक सुरक्षा एवं आपदा प्रबंधन" },
-                topics: [
-                  {
-                    id: "gs3-s-1",
-                    title: { en: "Cyber Security, Border & NDMA Framework", hi: "साइबर सुरक्षा, सीमा प्रबंधन एवं NDMA" },
-                    subtopics: {
-                      en: ["Money Laundering & Extremism", "Sendai Framework & Urban Flood Mitigation"],
-                      hi: ["मनी लॉन्ड्रिंग एवं उग्रवाद", "सेंडाई फ्रेमवर्क एवं शहरी बाढ़ शमन"]
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "mains-gs4",
-            badge: { en: "MAINS • GS IV", hi: "मेन्स • GS IV" },
-            title: { en: "GS Paper IV – Ethics", hi: "सामान्य अध्ययन पेपर IV – नीतिशास्त्र" },
-            meta: { en: "250 Marks • Ethics, Integrity, Aptitude & Case Studies", hi: "250 अंक • नीतिशास्त्र, सत्यनिष्ठा एवं केस स्टडी" },
-            icon: "balance",
-            accent: "primary",
-            defaultOpen: false,
-            subjects: [
-              {
-                id: "gs4-theory",
-                icon: "psychology_alt",
-                title: { en: "Foundational Ethics & Emotional Intelligence", hi: "आधारभूत नीतिशास्त्र एवं भावनात्मक बुद्धिमत्ता" },
-                topics: [
-                  {
-                    id: "gs4-t-1",
-                    title: { en: "Civil Service Values & Thinkers", hi: "सिविल सेवा मूल्य एवं विचारक" },
-                    subtopics: {
-                      en: ["Integrity, Impartiality & Empathy", "Contributions of Moral Thinkers", "Probity in Governance & Code of Conduct"],
-                      hi: ["सत्यनिष्ठा, निष्पक्षता एवं सहानुभूति", "नैतिक विचारकों का योगदान", "शासन में ईमानदारी एवं आचार संहिता"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "gs4-case",
-                icon: "cases",
-                title: { en: "Applied Case Studies", hi: "व्यावहारिक केस स्टडी" },
-                topics: [
-                  {
-                    id: "gs4-c-1",
-                    title: { en: "Ethical Dilemmas in Public Administration", hi: "लोक प्रशासन में नैतिक दुविधाएँ" },
-                    subtopics: {
-                      en: ["Conflict of Interest & Whistleblowing", "Disaster Relief & Resource Allocation"],
-                      hi: ["हितों का टकराव एवं व्हिसलब्लोइंग", "आपदा राहत एवं संसाधन आवंटन"]
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "mains-optional",
-            badge: { en: "MAINS • OPTIONAL", hi: "मेन्स • वैकल्पिक" },
-            title: { en: "Optional Subjects (Paper I & II)", hi: "वैकल्पिक विषय (पेपर I एवं II)" },
-            meta: { en: "500 Marks • 250 + 250 Marks", hi: "500 अंक • 250 + 250 अंक" },
-            icon: "library_books",
-            accent: "secondary",
-            defaultOpen: false,
-            subjects: [
-              {
-                id: "opt-p1",
-                icon: "auto_stories",
-                title: { en: "Paper I – Core Theory & Foundations", hi: "पेपर I – मूल सिद्धांत एवं अवधारणाएँ" },
-                topics: [
-                  {
-                    id: "opt-1-1",
-                    title: { en: "Conceptual Frameworks & Thinkers", hi: "वैचारिक ढांचा एवं प्रमुख विचारक" },
-                    subtopics: {
-                      en: ["Popular Choices: PSIR, Sociology, Geography, Anthropology, History, Literature", "Standard Textbook & PYQ Mapping"],
-                      hi: ["लोकप्रिय विषय: PSIR, समाजशास्त्र, भूगोल, मानवशास्त्र, इतिहास, साहित्य", "मानक पुस्तकें एवं PYQ मैपिंग"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "opt-p2",
-                icon: "insights",
-                title: { en: "Paper II – Indian Context & Application", hi: "पेपर II – भारतीय संदर्भ एवं अनुप्रयोग" },
-                topics: [
-                  {
-                    id: "opt-2-1",
-                    title: { en: "Contemporary Indian Case Studies", hi: "समकालीन भारतीय केस एवं विश्लेषण" },
-                    subtopics: {
-                      en: ["Linking Theory with Current Developments", "Interdisciplinary Answer Enrichment"],
-                      hi: ["सिद्धांत को समकालीन घटनाओं से जोड़ना", "अंतर-विषयक उत्तर संवर्धन"]
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            id: "mains-qualifying",
-            badge: { en: "MAINS • QUALIFYING", hi: "मेन्स • अर्हक" },
-            title: { en: "Qualifying Language Papers", hi: "अर्हक भाषा पेपर" },
-            meta: { en: "Paper A (Indian Language) & Paper B (English) • 300 Marks Each", hi: "पेपर A (भारतीय भाषा) एवं पेपर B (अंग्रेजी) • 300-300 अंक" },
-            icon: "translate",
-            accent: "primary",
-            defaultOpen: false,
-            subjects: [
-              {
-                id: "lang-ab",
-                icon: "spellcheck",
-                title: { en: "Comprehension, Precis & Translation", hi: "गद्यांश, संक्षेपण एवं अनुवाद" },
-                topics: [
-                  {
-                    id: "lang-1",
-                    title: { en: "Paper A (8th Schedule Language) & Paper B (English)", hi: "पेपर A (8वीं अनुसूची भाषा) एवं पेपर B (अंग्रेजी)" },
-                    subtopics: {
-                      en: ["Short Essay (100 Marks) & Reading Comprehension", "Precis Writing & Grammar Usage", "25% Minimum Qualifying Requirement"],
-                      hi: ["लघु निबंध (100 अंक) एवं अपठित गद्यांश", "संक्षेपण लेखन एवं व्याकरण", "न्यूनतम 25% अर्हक अंक आवश्यक"]
-                    }
-                  }
-                ]
-              }
-            ]
-          }
-        ],
-        interview: [
-          {
-            id: "interview-pt",
-            badge: { en: "STAGE 3 • PERSONALITY TEST", hi: "चरण 3 • व्यक्तित्व परीक्षण" },
-            title: { en: "UPSC Interview – Personality Test", hi: "यूपीएससी इंटरव्यू – व्यक्तित्व परीक्षण" },
-            meta: { en: "275 Marks • UPSC Board Assessment", hi: "275 अंक • यूपीएससी बोर्ड मूल्यांकन" },
-            icon: "record_voice_over",
-            accent: "primary",
-            defaultOpen: true,
-            subjects: [
-              {
-                id: "int-daf",
-                icon: "badge",
-                title: { en: "DAF (Detailed Application Form) Mastery", hi: "DAF (विस्तृत आवेदन पत्र) तैयारी" },
-                topics: [
-                  {
-                    id: "int-1",
-                    title: { en: "Background, Home State, Education & Hobbies", hi: "पृष्ठभूमि, गृह राज्य, शिक्षा एवं अभिरुचि" },
-                    subtopics: {
-                      en: ["Home District & State Socio-Economic Profile", "Academic Graduation & Work Experience Questions", "Service Preference & Cadre Rationale"],
-                      hi: ["गृह जनपद एवं राज्य की सामाजिक-आर्थिक स्थिति", "स्नातक विषय एवं कार्य अनुभव प्रश्न", "सेवा वरीयता एवं कैडर तर्क"]
-                    }
-                  }
-                ]
-              },
-              {
-                id: "int-opinions",
-                icon: "forum",
-                title: { en: "Balanced Opinion & Current Issues", hi: "संतुलित दृष्टिकोण एवं समकालीन मुद्दे" },
-                topics: [
-                  {
-                    id: "int-2",
-                    title: { en: "Situational Judgement & Board Etiquette", hi: "परिस्थितिजन्य निर्णय एवं बोर्ड शिष्टाचार" },
-                    subtopics: {
-                      en: ["Structured Diplomatic Responses", "Ethical Clarity & Calm Composure"],
-                      hi: ["संतुलित एवं कूटनीतिक उत्तर", "नैतिक स्पष्टता एवं धैर्य"]
-                    }
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      };
-
-      // Per-student progress key using existing Operation Prelims login session (ZERO D1 change)
-      function getSyllabusStorageKey() {
-        try {
-          const raw = localStorage.getItem("upsc_auth_student_v7");
-          if (raw) {
-            const st = JSON.parse(raw);
-            const uid = st && (st.id || st.student_id || st.username || st.email);
-            if (uid) return "upsc_syllabus_done_v1:" + String(uid);
-          }
-        } catch (e) {}
-        return "upsc_syllabus_done_v1:guest";
-      }
-      const SYLLABUS_KEY = getSyllabusStorageKey();
-
-      let completedTopics = new Set(["p1-h-1", "p1-pol-1", "p1-geo-1", "p2-comp-1", "me-a-1"]);
-      try {
-        const saved = localStorage.getItem(SYLLABUS_KEY);
-        if (saved) completedTopics = new Set(JSON.parse(saved));
-      } catch (e) {}
-
-      let currentLang = "en";
-      let searchQuery = "";
-
-      function saveProgress() {
-        try {
-          localStorage.setItem(SYLLABUS_KEY, JSON.stringify(Array.from(completedTopics)));
-        } catch (e) {}
-      }
-
-      function getAllTopicIds() {
-        const ids = [];
-        ["prelims", "mains", "interview"].forEach((s) => {
-          SYLLABUS_DATA[s].forEach((p) => p.subjects.forEach((sb) => sb.topics.forEach((t) => ids.push(t.id))));
-        });
-        return ids;
-      }
-
-      function updateProgressUI() {
-        const allIds = getAllTopicIds();
-        const total = allIds.length;
-        const done = allIds.filter((id) => completedTopics.has(id)).length;
-        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
-        document.getElementById("overallProgressBar").style.width = pct + "%";
-        document.getElementById("overallProgressBarWrap").setAttribute("aria-valuenow", String(pct));
-        document.getElementById("overallPercentBadge").textContent = pct + "%";
-        const s = UI_STRINGS[currentLang];
-        document.getElementById("overallCountText").textContent =
-          currentLang === "en"
-            ? `${done} ${s.completedOf} ${total} ${s.topicsCompleted}`
-            : `${total} ${s.completedOf} ${done} ${s.topicsCompleted}`;
-
-        document.querySelectorAll("[data-paper-progress]").forEach((el) => {
-          const pid = el.getAttribute("data-paper-progress");
-          let pT = 0, pD = 0;
-          ["prelims", "mains", "interview"].forEach((st) => {
-            const paper = SYLLABUS_DATA[st].find((p) => p.id === pid);
-            if (paper) paper.subjects.forEach((sb) => sb.topics.forEach((t) => { pT++; if (completedTopics.has(t.id)) pD++; }));
-          });
-          const pP = pT > 0 ? Math.round((pD / pT) * 100) : 0;
-          el.textContent = `${pD}/${pT} (${pP}%)`;
-        });
-      }
-
-      function topicMatches(topic, subj, paper, q) {
-        if (!q) return true;
-        return [
-          paper.title.en, paper.title.hi,
-          subj.title.en, subj.title.hi,
-          topic.title.en, topic.title.hi,
-          ...topic.subtopics.en, ...topic.subtopics.hi
-        ].join(" ").toLowerCase().includes(q);
-      }
-
-      function renderStage(stageKey, containerId) {
-        const container = document.getElementById(containerId);
-        const q = searchQuery.trim().toLowerCase();
-        let count = 0;
-        let html = "";
-
-        SYLLABUS_DATA[stageKey].forEach((paper) => {
-          const matchingSubjects = [];
-          paper.subjects.forEach((subj) => {
-            const matchingTopics = subj.topics.filter((t) => topicMatches(t, subj, paper, q));
-            if (matchingTopics.length) matchingSubjects.push({ ...subj, topics: matchingTopics });
-          });
-          if (!matchingSubjects.length) return;
-          count++;
-
-          const isOpen = q ? true : paper.defaultOpen;
-          html += `
-            <article class="sy-paper-card sy-acc" data-open="${isOpen ? "true" : "false"}">
-              <button type="button" class="sy-paper-trigger sy-acc-trig" aria-expanded="${isOpen ? "true" : "false"}">
-                <div class="sy-paper-left">
-                  <div class="sy-paper-ico ${paper.accent === "secondary" ? "is-indigo" : ""}">${ico(paper.icon)}</div>
-                  <div style="min-width:0;">
-                    <div class="sy-paper-meta-row">
-                      <span class="sy-paper-pill">${paper.badge[currentLang]}</span>
-                      <span class="sy-paper-meta">${paper.meta[currentLang]}</span>
-                    </div>
-                    <h3 class="sy-paper-title">${paper.title[currentLang]}</h3>
-                  </div>
-                </div>
-                <div class="sy-paper-right">
-                  <span class="sy-prog-pill" data-paper-progress="${paper.id}"></span>
-                  <span class="sy-chev" aria-hidden="true">▼</span>
-                </div>
-              </button>
-              <div class="sy-acc-body">
-                <div class="sy-acc-inner">
-                  <div class="sy-subjects-wrap">
-                    ${matchingSubjects.map((subj, idx) => {
-                      const sOpen = q ? true : (paper.defaultOpen && idx < 2);
-                      return `
-                        <div class="sy-subj-card sy-acc" data-open="${sOpen ? "true" : "false"}">
-                          <button type="button" class="sy-subj-trigger sy-acc-trig" aria-expanded="${sOpen ? "true" : "false"}">
-                            <span class="sy-subj-left"><span>${ico(subj.icon)}</span><span>${subj.title[currentLang]}</span></span>
-                            <span style="display:flex;align-items:center;gap:8px;">
-                              <span class="sy-subj-count">${subj.topics.length} ${UI_STRINGS[currentLang].topicsSuffix}</span>
-                              <span class="sy-chev" aria-hidden="true">▼</span>
-                            </span>
-                          </button>
-                          <div class="sy-acc-body">
-                            <div class="sy-acc-inner">
-                              <div class="sy-topics-wrap">
-                                ${subj.topics.map((topic) => {
-                                  const checked = completedTopics.has(topic.id);
-                                  return `
-                                    <div class="sy-topic-box">
-                                      <label class="sy-topic-label ${checked ? "is-done" : ""}">
-                                        <input type="checkbox" class="topic-checkbox" data-topic-id="${topic.id}" ${checked ? "checked" : ""} />
-                                        <span>${topic.title[currentLang]}</span>
-                                      </label>
-                                      <ul class="sy-subtopics">
-                                        ${topic.subtopics[currentLang].map((sub) => `<li>${sub}</li>`).join("")}
-                                      </ul>
-                                    </div>`;
-                                }).join("")}
-                              </div>
-                            </div>
-                          </div>
-                        </div>`;
-                    }).join("")}
-                  </div>
-                </div>
-              </div>
-            </article>`;
-        });
-
-        container.innerHTML = html;
-        return count;
-      }
-
-      function renderAll() {
-        const pC = renderStage("prelims", "prelimsContainer");
-        const mC = renderStage("mains", "mainsContainer");
-        const iC = renderStage("interview", "interviewContainer");
-        document.getElementById("prelims-section").classList.toggle("hidden", pC === 0);
-        document.getElementById("mains-section").classList.toggle("hidden", mC === 0);
-        document.getElementById("interview-section").classList.toggle("hidden", iC === 0);
-        document.getElementById("emptySearchState").classList.toggle("hidden", (pC + mC + iC) > 0);
-        updateProgressUI();
-      }
-
-      function applyLanguage(lang) {
-        currentLang = lang;
-        const dict = UI_STRINGS[lang];
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const k = el.getAttribute("data-i18n");
-          if (dict[k]) el.textContent = dict[k];
-        });
-        document.getElementById("syllabusSearchInput").placeholder = dict.searchPlaceholder;
-        document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
-        document.getElementById("langHiBtn").classList.toggle("active", lang === "hi");
-        document.getElementById("langEnBtn").setAttribute("aria-pressed", String(lang === "en"));
-        document.getElementById("langHiBtn").setAttribute("aria-pressed", String(lang === "hi"));
-        renderAll();
-      }
-
-      document.addEventListener("click", (e) => {
-        const trig = e.target.closest(".sy-acc-trig");
-        if (trig) {
-          const box = trig.closest(".sy-acc");
-          const open = box.getAttribute("data-open") === "true";
-          box.setAttribute("data-open", open ? "false" : "true");
-          trig.setAttribute("aria-expanded", open ? "false" : "true");
-        }
-      });
-
-      document.addEventListener("change", (e) => {
-        if (e.target.classList.contains("topic-checkbox")) {
-          const tid = e.target.getAttribute("data-topic-id");
-          const lbl = e.target.closest(".sy-topic-label");
-          if (e.target.checked) {
-            completedTopics.add(tid);
-            if (lbl) lbl.classList.add("is-done");
-          } else {
-            completedTopics.delete(tid);
-            if (lbl) lbl.classList.remove("is-done");
-          }
-          saveProgress();
-          updateProgressUI();
-        }
-      });
-
-      document.getElementById("expandAllBtn").addEventListener("click", () => {
-        document.querySelectorAll(".sy-acc").forEach((el) => {
-          el.setAttribute("data-open", "true");
-          const tr = el.querySelector(":scope > .sy-acc-trig");
-          if (tr) tr.setAttribute("aria-expanded", "true");
-        });
-      });
-      document.getElementById("collapseAllBtn").addEventListener("click", () => {
-        document.querySelectorAll(".sy-acc").forEach((el) => {
-          el.setAttribute("data-open", "false");
-          const tr = el.querySelector(":scope > .sy-acc-trig");
-          if (tr) tr.setAttribute("aria-expanded", "false");
-        });
-      });
-
-      const sIn = document.getElementById("syllabusSearchInput");
-      const cBtn = document.getElementById("clearSearchBtn");
-      document.getElementById("syllabusSearchForm").addEventListener("submit", (e) => e.preventDefault());
-      sIn.addEventListener("input", () => {
-        searchQuery = sIn.value;
-        cBtn.classList.toggle("hidden", !searchQuery);
-        renderAll();
-      });
-      cBtn.addEventListener("click", () => {
-        searchQuery = "";
-        sIn.value = "";
-        cBtn.classList.add("hidden");
-        renderAll();
-      });
-
-      document.getElementById("resetProgressBtn").addEventListener("click", () => {
-        completedTopics.clear();
-        saveProgress();
-        renderAll();
-      });
-
-      document.getElementById("langEnBtn").addEventListener("click", () => applyLanguage("en"));
-      document.getElementById("langHiBtn").addEventListener("click", () => applyLanguage("hi"));
-
-      renderAll();
-    })();
-  </script>
+  <script src="js/syllabus.js?v=18"></script>
 </body>
 </html>
