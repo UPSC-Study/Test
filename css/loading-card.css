@@ -1,0 +1,179 @@
+/* =====================================================================
+ * AVAILABLE TESTS — PREMIUM LOADING CARD, EMPTY & ERROR STATES (v16.2)
+ * Zero external libraries • Indeterminate progress bar (no fake %)
+ * Respects prefers-reduced-motion • Dark-mode friendly
+ * ===================================================================== */
+
+.op-load-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.12);
+}
+.op-load-pill.is-done {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+.op-load-pill.is-err {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+.op-pill-spin {
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid #c7d2fe;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: opSpin 0.8s linear infinite;
+}
+
+.op-loading-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 28px 22px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 256px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(196, 181, 253, 0.45), transparent 48%),
+    radial-gradient(circle at 90% 15%, rgba(191, 219, 254, 0.52), transparent 46%),
+    linear-gradient(135deg, #f5f3ff 0%, #eef2ff 52%, #f8fafc 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 18px 36px -18px rgba(79, 70, 229, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.op-loading-visual {
+  width: 112px;
+  height: 92px;
+  margin-bottom: 10px;
+  animation: opFloat 2.8s ease-in-out infinite;
+}
+.op-hg-glass {
+  transform-origin: 84px 56px;
+  animation: opHourglassRock 2.6s ease-in-out infinite;
+}
+
+.op-loading-title {
+  margin: 0 0 5px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.2px;
+}
+.op-loading-sub {
+  margin: 0 0 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  max-width: 390px;
+  line-height: 1.45;
+}
+
+/* Indeterminate purple gradient progress bar (no fake percentage) */
+.op-progress-track {
+  position: relative;
+  width: min(330px, 88%);
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(199, 210, 254, 0.65);
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+.op-progress-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4f46e5 0%, #7c3aed 55%, #a855f7 100%);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.45);
+  animation: opIndeterminate 1.65s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* 3 animated dots */
+.op-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.op-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6d28d9;
+  opacity: 0.35;
+  animation: opDotPulse 1.3s ease-in-out infinite;
+}
+.op-dots span:nth-child(2) { animation-delay: 0.2s; }
+.op-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* Error & Empty variants */
+.op-loading-card.is-error {
+  background: linear-gradient(135deg, #fff1f2 0%, #fef2f2 60%, #ffffff 100%);
+  border-color: #fecaca;
+}
+.op-loading-card.is-empty {
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+  border-color: #e2e8f0;
+}
+.op-retry-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.5);
+}
+.op-retry-btn:hover { transform: translateY(-1px); }
+
+@keyframes opSpin { to { transform: rotate(360deg); } }
+@keyframes opFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes opHourglassRock {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes opIndeterminate {
+  0% { left: -46%; }
+  100% { left: 104%; }
+}
+@keyframes opDotPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+@media (max-width: 560px) {
+  .op-loading-card { padding: 22px 14px 20px; min-height: 226px; }
+  .op-loading-title { font-size: 17.5px; }
+  .op-loading-sub { font-size: 12.2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-pill-spin, .op-loading-visual, .op-hg-glass, .op-progress-bar, .op-dots span {
+    animation: none !important;
+  }
+  .op-progress-bar { left: 0; width: 62%; }
+}
