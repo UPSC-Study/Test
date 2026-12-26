@@ -227,3 +227,52 @@ a { color: inherit; text-decoration: none; }
   .pf-actions { grid-template-columns: repeat(2, 1fr); }
   .pf-pills { display: none; }
 }
+
+/* v16 Laurel Wreath + Camera Button + Add Profile Photo Pill */
+.pf-laurel-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px auto 8px;
+}
+.pf-laurel {
+  width: 34px;
+  height: 112px;
+  opacity: 0.92;
+  pointer-events: none;
+}
+.pf-cam-btn {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(124,58,237,.45);
+  transition: transform 0.15s ease;
+}
+.pf-cam-btn:hover { transform: scale(1.08); }
+.pf-add-photo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 auto 10px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #facc15, #eab308);
+  color: #422006;
+  font-size: 12px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(234,179,8,.35);
+}
