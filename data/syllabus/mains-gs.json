@@ -1,0 +1,550 @@
+{
+  "stage": "mains",
+  "title": {
+    "en": "UPSC Mains Syllabus",
+    "hi": "UPSC मुख्य परीक्षा (Mains) पाठ्यक्रम"
+  },
+  "badge": {
+    "en": "Written (Descriptive) Examination",
+    "hi": "लिखित (वर्णनात्मक) परीक्षा"
+  },
+  "meta": {
+    "papers": 9,
+    "meritMarks": 1750,
+    "qualifyingMarks": 600,
+    "duration": {
+      "en": "3 Hours (Each)",
+      "hi": "3 घंटे (प्रत्येक पेपर)"
+    }
+  },
+  "papers": [
+    {
+      "id": "mains-qual",
+      "code": "Qualifying",
+      "title": {
+        "en": "Qualifying Language Papers (A & B)",
+        "hi": "अर्हक भाषा पेपर (A एवं B)"
+      },
+      "marks": "300 Marks Each",
+      "duration": "3 Hours",
+      "note": {
+        "en": "Minimum 25% required; marks NOT counted in final merit",
+        "hi": "न्यूनतम 25% आवश्यक; अंतिम मेरिट में अंक नहीं जुड़ते"
+      },
+      "icon": "🔤",
+      "color": "slate",
+      "subjects": [
+        {
+          "id": "mq-lang-a",
+          "icon": "🇮🇳",
+          "tint": "#f1f5f9",
+          "title": {
+            "en": "Paper A : Indian Language (8th Schedule)",
+            "hi": "पेपर A : भारतीय भाषा (आठवीं अनुसूची)"
+          },
+          "topics": [
+            {
+              "id": "m-qa-1",
+              "en": "Comprehension of given passages",
+              "hi": "दिए गए गद्यांशों का अवबोधन"
+            },
+            {
+              "id": "m-qa-2",
+              "en": "Précis writing & Usage / Vocabulary",
+              "hi": "संक्षेपण (Précis), प्रयोग एवं शब्दावली"
+            },
+            {
+              "id": "m-qa-3",
+              "en": "Short Essay & Translation (English ↔ Indian Language)",
+              "hi": "लघु निबंध एवं अनुवाद (अंग्रेजी ↔ भारतीय भाषा)"
+            }
+          ]
+        },
+        {
+          "id": "mq-lang-b",
+          "icon": "📝",
+          "tint": "#eff6ff",
+          "title": {
+            "en": "Paper B : English (Qualifying)",
+            "hi": "पेपर B : अंग्रेजी (अर्हक)"
+          },
+          "topics": [
+            {
+              "id": "m-qb-1",
+              "en": "Comprehension of given passages",
+              "hi": "दिए गए गद्यांशों का अवबोधन"
+            },
+            {
+              "id": "m-qb-2",
+              "en": "Précis writing, Usage & Vocabulary",
+              "hi": "संक्षेपण, व्याकरण प्रयोग एवं शब्दावली"
+            },
+            {
+              "id": "m-qb-3",
+              "en": "Short Essay (English)",
+              "hi": "लघु निबंध (अंग्रेजी)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mains-essay",
+      "code": "Paper – I",
+      "title": {
+        "en": "Paper I : Essay",
+        "hi": "पेपर I : निबंध (Essay)"
+      },
+      "marks": "250 Marks",
+      "duration": "3 Hours",
+      "note": {
+        "en": "Write 2 essays (1000–1200 words each) — Section A & Section B",
+        "hi": "2 निबंध लिखने होंगे (प्रत्येक 1000–1200 शब्द) — खंड A एवं B"
+      },
+      "icon": "✍️",
+      "color": "purple",
+      "subjects": [
+        {
+          "id": "me-core",
+          "icon": "🖊️",
+          "tint": "#f5f3ff",
+          "title": {
+            "en": "Essay Themes & Structure",
+            "hi": "निबंध विषय एवं संरचना"
+          },
+          "topics": [
+            {
+              "id": "m-es-1",
+              "en": "Philosophical & Abstract Topics (Ethics, Life, Wisdom)",
+              "hi": "दार्शनिक एवं अमूर्त विषय (नैतिकता, जीवन, विवेक)"
+            },
+            {
+              "id": "m-es-2",
+              "en": "Polity, Governance, Social Justice & Education",
+              "hi": "राजव्यवस्था, शासन, सामाजिक न्याय एवं शिक्षा"
+            },
+            {
+              "id": "m-es-3",
+              "en": "Economy, Environment, Technology & International Issues",
+              "hi": "अर्थव्यवस्था, पर्यावरण, प्रौद्योगिकी एवं अंतर्राष्ट्रीय मुद्दे"
+            },
+            {
+              "id": "m-es-4",
+              "en": "Coherence, Originality, Balanced View & Effective Expression",
+              "hi": "संबद्धता, मौलिकता, संतुलित दृष्टिकोण एवं प्रभावी अभिव्यक्ति"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mains-gs1",
+      "code": "Paper – II",
+      "title": {
+        "en": "Paper II : General Studies – I",
+        "hi": "पेपर II : सामान्य अध्ययन – I"
+      },
+      "marks": "250 Marks",
+      "duration": "3 Hours",
+      "note": {
+        "en": "Indian Heritage & Culture, History and Geography of the World & Society",
+        "hi": "भारतीय विरासत और संस्कृति, विश्व का इतिहास एवं भूगोल तथा समाज"
+      },
+      "icon": "🏛️",
+      "color": "blue",
+      "subjects": [
+        {
+          "id": "m-gs1-hist",
+          "icon": "🏺",
+          "tint": "#fef2f2",
+          "title": {
+            "en": "Indian Heritage, Culture & History",
+            "hi": "भारतीय विरासत, संस्कृति एवं इतिहास"
+          },
+          "topics": [
+            {
+              "id": "m1-h-1",
+              "en": "Indian Art Forms, Literature & Architecture (Ancient to Modern)",
+              "hi": "भारतीय कला रूप, साहित्य एवं वास्तुकला (प्राचीन से आधुनिक)"
+            },
+            {
+              "id": "m1-h-2",
+              "en": "Modern Indian History (Mid-18th Century to Present)",
+              "hi": "आधुनिक भारतीय इतिहास (18वीं सदी के मध्य से वर्तमान तक)"
+            },
+            {
+              "id": "m1-h-3",
+              "en": "The Freedom Struggle: Stages & Key Contributors",
+              "hi": "स्वतंत्रता संग्राम: विभिन्न चरण एवं महत्वपूर्ण योगदानकर्ता"
+            },
+            {
+              "id": "m1-h-4",
+              "en": "Post-Independence Consolidation & Reorganization of India",
+              "hi": "स्वतंत्रता के पश्चात देश के भीतर एकीकरण एवं पुनर्गठन"
+            },
+            {
+              "id": "m1-h-5",
+              "en": "World History (18th Century: Industrial Rev., World Wars, Decolonization, Ideologies)",
+              "hi": "विश्व इतिहास (औद्योगिक क्रांति, विश्व युद्ध, उपनिवेशवाद समाप्ति, राजनीतिक दर्शन)"
+            }
+          ]
+        },
+        {
+          "id": "m-gs1-soc",
+          "icon": "👨‍👩‍👧‍👦",
+          "tint": "#fdf4ff",
+          "title": {
+            "en": "Indian Society",
+            "hi": "भारतीय समाज"
+          },
+          "topics": [
+            {
+              "id": "m1-s-1",
+              "en": "Salient Features of Indian Society & Diversity of India",
+              "hi": "भारतीय समाज की मुख्य विशेषताएँ एवं भारत की विविधता"
+            },
+            {
+              "id": "m1-s-2",
+              "en": "Role of Women & Women's Organizations, Population & Urbanization",
+              "hi": "महिलाओं एवं महिला संगठनों की भूमिका, जनसंख्या एवं शहरीकरण"
+            },
+            {
+              "id": "m1-s-3",
+              "en": "Effects of Globalization on Indian Society",
+              "hi": "भारतीय समाज पर भूमंडलीकरण का प्रभाव"
+            },
+            {
+              "id": "m1-s-4",
+              "en": "Social Empowerment, Communalism, Regionalism & Secularism",
+              "hi": "सामाजिक सशक्तिकरण, संप्रदायवाद, क्षेत्रवाद एवं धर्मनिरपेक्षता"
+            }
+          ]
+        },
+        {
+          "id": "m-gs1-geo",
+          "icon": "🌋",
+          "tint": "#ecfeff",
+          "title": {
+            "en": "Geography of the World & India",
+            "hi": "विश्व एवं भारत का भूगोल"
+          },
+          "topics": [
+            {
+              "id": "m1-g-1",
+              "en": "Salient Features of World's Physical Geography",
+              "hi": "विश्व के भौतिक भूगोल की मुख्य विशेषताएँ"
+            },
+            {
+              "id": "m1-g-2",
+              "en": "Distribution of Key Natural Resources & Industrial Location Factors",
+              "hi": "प्रमुख प्राकृतिक संसाधनों का वितरण एवं उद्योगों की स्थिति के कारक"
+            },
+            {
+              "id": "m1-g-3",
+              "en": "Geophysical Phenomena: Earthquakes, Tsunami, Volcanoes, Cyclones",
+              "hi": "भू-भौतिकीय घटनाएँ: भूकंप, सुनामी, ज्वालामुखी, चक्रवात एवं जलवायु परिवर्तन"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mains-gs2",
+      "code": "Paper – III",
+      "title": {
+        "en": "Paper III : General Studies – II",
+        "hi": "पेपर III : सामान्य अध्ययन – II"
+      },
+      "marks": "250 Marks",
+      "duration": "3 Hours",
+      "note": {
+        "en": "Governance, Constitution, Polity, Social Justice & International Relations",
+        "hi": "शासन व्यवस्था, संविधान, राजव्यवस्था, सामाजिक न्याय एवं अंतर्राष्ट्रीय संबंध"
+      },
+      "icon": "⚖️",
+      "color": "indigo",
+      "subjects": [
+        {
+          "id": "m-gs2-pol",
+          "icon": "📜",
+          "tint": "#eef2ff",
+          "title": {
+            "en": "Constitution & Indian Polity",
+            "hi": "संविधान एवं भारतीय राजव्यवस्था"
+          },
+          "topics": [
+            {
+              "id": "m2-p-1",
+              "en": "Indian Constitution: Evolution, Features, Amendments & Basic Structure",
+              "hi": "भारतीय संविधान: विकास, विशेषताएँ, संशोधन एवं मूल संरचना"
+            },
+            {
+              "id": "m2-p-2",
+              "en": "Federalism, Centre-State Relations & Devolution to Local Bodies",
+              "hi": "संघवाद, केंद्र-राज्य संबंध एवं स्थानीय स्तर पर शक्तियों का हस्तांतरण"
+            },
+            {
+              "id": "m2-p-3",
+              "en": "Separation of Powers, Parliament, State Legislatures & Judiciary",
+              "hi": "शक्तियों का पृथक्करण, संसद, राज्य विधायिका एवं न्यायपालिका"
+            },
+            {
+              "id": "m2-p-4",
+              "en": "Representation of People's Act & Constitutional / Statutory Bodies",
+              "hi": "जनप्रतिनिधित्व अधिनियम एवं संवैधानिक / वैधानिक निकाय"
+            }
+          ]
+        },
+        {
+          "id": "m-gs2-gov",
+          "icon": "🏛️",
+          "tint": "#f0fdf4",
+          "title": {
+            "en": "Governance & Social Justice",
+            "hi": "शासन एवं सामाजिक न्याय"
+          },
+          "topics": [
+            {
+              "id": "m2-g-1",
+              "en": "Government Policies, Welfare Schemes for Vulnerable Sections",
+              "hi": "सरकारी नीतियाँ एवं कमजोर वर्गों के लिए कल्याणकारी योजनाएँ"
+            },
+            {
+              "id": "m2-g-2",
+              "en": "Health, Education, Human Resources, Poverty & Hunger Issues",
+              "hi": "स्वास्थ्य, शिक्षा, मानव संसाधन, गरीबी एवं भुखमरी के मुद्दे"
+            },
+            {
+              "id": "m2-g-3",
+              "en": "Transparency, E-Governance, Citizen Charters & Civil Services Role",
+              "hi": "पारदर्शिता, ई-गवर्नेंस, नागरिक चार्टर एवं लोक सेवाओं की भूमिका"
+            }
+          ]
+        },
+        {
+          "id": "m-gs2-ir",
+          "icon": "🌐",
+          "tint": "#eff6ff",
+          "title": {
+            "en": "International Relations (IR)",
+            "hi": "अंतर्राष्ट्रीय संबंध (IR)"
+          },
+          "topics": [
+            {
+              "id": "m2-ir-1",
+              "en": "India and its Neighborhood Relations",
+              "hi": "भारत एवं इसके पड़ोसी देशों से संबंध"
+            },
+            {
+              "id": "m2-ir-2",
+              "en": "Bilateral, Regional & Global Groupings & Agreements",
+              "hi": "द्विपक्षीय, क्षेत्रीय एवं वैश्विक समूह तथा समझौते"
+            },
+            {
+              "id": "m2-ir-3",
+              "en": "Effect of Global Policies on India & Indian Diaspora",
+              "hi": "भारत के हितों पर विकसित/विकासशील देशों की नीतियों का प्रभाव एवं प्रवासी भारतीय"
+            },
+            {
+              "id": "m2-ir-4",
+              "en": "Important International Institutions, Agencies & Fora",
+              "hi": "महत्वपूर्ण अंतर्राष्ट्रीय संस्थान, एजेंसियाँ एवं मंच"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mains-gs3",
+      "code": "Paper – IV",
+      "title": {
+        "en": "Paper IV : General Studies – III",
+        "hi": "पेपर IV : सामान्य अध्ययन – III"
+      },
+      "marks": "250 Marks",
+      "duration": "3 Hours",
+      "note": {
+        "en": "Technology, Economic Development, Biodiversity, Environment, Security & Disaster Management",
+        "hi": "प्रौद्योगिकी, आर्थिक विकास, जैव-विविधता, पर्यावरण, सुरक्षा एवं आपदा प्रबंधन"
+      },
+      "icon": "📈",
+      "color": "emerald",
+      "subjects": [
+        {
+          "id": "m-gs3-eco",
+          "icon": "💹",
+          "tint": "#fef3c7",
+          "title": {
+            "en": "Indian Economy & Agriculture",
+            "hi": "भारतीय अर्थव्यवस्था एवं कृषि"
+          },
+          "topics": [
+            {
+              "id": "m3-e-1",
+              "en": "Planning, Inclusive Growth, Budgeting & Mobilization of Resources",
+              "hi": "योजना, समावेशी विकास, सरकारी बजट एवं संसाधनों का जुटाव"
+            },
+            {
+              "id": "m3-e-2",
+              "en": "Major Crops, Irrigation, MSP, PDS & Food Processing Industries",
+              "hi": "प्रमुख फसलें, सिंचाई, MSP, PDS एवं खाद्य प्रसंस्करण उद्योग"
+            },
+            {
+              "id": "m3-e-3",
+              "en": "Land Reforms, Liberalization, Infrastructure & Investment Models",
+              "hi": "भूमि सुधार, उदारीकरण, बुनियादी ढाँचा एवं निवेश मॉडल"
+            }
+          ]
+        },
+        {
+          "id": "m-gs3-sci",
+          "icon": "🚀",
+          "tint": "#f5f3ff",
+          "title": {
+            "en": "Science & Technology",
+            "hi": "विज्ञान एवं प्रौद्योगिकी"
+          },
+          "topics": [
+            {
+              "id": "m3-s-1",
+              "en": "Developments & Applications in Everyday Life, Indigenization",
+              "hi": "दैनिक जीवन में अनुप्रयोग एवं स्वदेशी प्रौद्योगिकी विकास"
+            },
+            {
+              "id": "m3-s-2",
+              "en": "IT, Space, Computers, Robotics, Nano-tech, Biotech & IPR",
+              "hi": "आईटी, अंतरिक्ष, कंप्यूटर, रोबोटिक्स, नैनो-टेक, बायोटेक एवं IPR"
+            }
+          ]
+        },
+        {
+          "id": "m-gs3-env",
+          "icon": "🌱",
+          "tint": "#ecfdf5",
+          "title": {
+            "en": "Environment & Disaster Management",
+            "hi": "पर्यावरण एवं आपदा प्रबंधन"
+          },
+          "topics": [
+            {
+              "id": "m3-v-1",
+              "en": "Conservation, Environmental Pollution, Degradation & EIA",
+              "hi": "संरक्षण, पर्यावरण प्रदूषण, क्षरण एवं पर्यावरण प्रभाव आकलन (EIA)"
+            },
+            {
+              "id": "m3-v-2",
+              "en": "Disaster & Disaster Management (NDMA, Framework & Mitigation)",
+              "hi": "आपदा एवं आपदा प्रबंधन (NDMA, फ्रेमवर्क एवं न्यूनीकरण)"
+            }
+          ]
+        },
+        {
+          "id": "m-gs3-sec",
+          "icon": "🛡️",
+          "tint": "#fef2f2",
+          "title": {
+            "en": "Internal Security",
+            "hi": "आंतरिक सुरक्षा"
+          },
+          "topics": [
+            {
+              "id": "m3-sec-1",
+              "en": "Extremism, External State & Non-State Actors",
+              "hi": "उग्रवाद, बाह्य राज्य एवं गैर-राज्य तत्वों की चुनौतियाँ"
+            },
+            {
+              "id": "m3-sec-2",
+              "en": "Cyber Security, Media & Social Networking Threats, Money Laundering",
+              "hi": "साइबर सुरक्षा, सोशल मीडिया चुनौतियाँ एवं मनी लॉन्ड्रिंग"
+            },
+            {
+              "id": "m3-sec-3",
+              "en": "Border Area Management, Organized Crime & Security Forces",
+              "hi": "सीमावर्ती क्षेत्रों का प्रबंधन, संगठित अपराध एवं सुरक्षा बल"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mains-gs4",
+      "code": "Paper – V",
+      "title": {
+        "en": "Paper V : General Studies – IV (Ethics)",
+        "hi": "पेपर V : सामान्य अध्ययन – IV (नीतिशास्त्र)"
+      },
+      "marks": "250 Marks",
+      "duration": "3 Hours",
+      "note": {
+        "en": "Ethics, Integrity & Aptitude + Applied Case Studies",
+        "hi": "नीतिशास्त्र, सत्यनिष्ठा एवं अभिरुचि + व्यावहारिक केस स्टडीज़"
+      },
+      "icon": "🧭",
+      "color": "amber",
+      "subjects": [
+        {
+          "id": "m-gs4-core",
+          "icon": "✨",
+          "tint": "#fff7ed",
+          "title": {
+            "en": "Core Ethics, Attitude & Thinkers",
+            "hi": "मूल नीतिशास्त्र, अभिवृत्ति एवं विचारक"
+          },
+          "topics": [
+            {
+              "id": "m4-1",
+              "en": "Ethics & Human Interface: Essence, Determinants & Consequences",
+              "hi": "नीतिशास्त्र एवं मानवीय सह-संबंध: सार तत्व, निर्धारक एवं परिणाम"
+            },
+            {
+              "id": "m4-2",
+              "en": "Attitude: Content, Structure, Moral & Political Attitudes",
+              "hi": "अभिवृत्ति: संरचना, नैतिक एवं राजनीतिक अभिवृत्ति"
+            },
+            {
+              "id": "m4-3",
+              "en": "Aptitude & Foundational Values for Civil Service (Integrity, Neutrality, Empathy)",
+              "hi": "सिविल सेवा के लिए अभिरुचि एवं बुनियादी मूल्य (सत्यनिष्ठा, निष्पक्षता, समानुभूति)"
+            },
+            {
+              "id": "m4-4",
+              "en": "Emotional Intelligence: Concepts & Utilities in Administration",
+              "hi": "भावनात्मक समझ: अवधारणाएँ एवं प्रशासन में उपयोग"
+            },
+            {
+              "id": "m4-5",
+              "en": "Contributions of Moral Thinkers & Philosophers (India & World)",
+              "hi": "भारत एवं विश्व के नैतिक विचारकों व दार्शनिकों का योगदान"
+            }
+          ]
+        },
+        {
+          "id": "m-gs4-prob",
+          "icon": "🏛️",
+          "tint": "#fefce8",
+          "title": {
+            "en": "Probity in Governance & Case Studies",
+            "hi": "शासन में ईमानदारी एवं केस स्टडीज़"
+          },
+          "topics": [
+            {
+              "id": "m4-6",
+              "en": "Public / Civil Service Values & Ethics in Public Administration",
+              "hi": "लोक सेवा मूल्य एवं लोक प्रशासन में नैतिकता"
+            },
+            {
+              "id": "m4-7",
+              "en": "Probity in Governance: RTI, Codes of Conduct, Citizen Charters, Corruption",
+              "hi": "शासन में ईमानदारी: RTI, आचरण संहिता, नागरिक चार्टर एवं भ्रष्टाचार की चुनौतियाँ"
+            },
+            {
+              "id": "m4-8",
+              "en": "Applied Case Studies on Ethical Dilemmas & Decision Making",
+              "hi": "नैतिक दुविधाओं एवं निर्णय निर्माण पर आधारित व्यावहारिक केस स्टडीज़"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "updated": "2026-12-26",
+  "note": {
+    "en": "Each optional subject has 2 papers (Paper I & Paper II) of 250 marks each (Total: 500 Marks). Drop any subject JSON inside data/syllabus/optionals/ and set status to \"ready\".",
+    "hi": "प्रत्येक वैकल्पिक विषय में 2 पेपर (पेपर I एवं पेपर II) होते हैं — प्रत्येक 250 अंक (कुल 500 अंक)। किसी भी विषय की JSON फ़ाइल data/syllabus/optionals/ में जोड़कर status \"ready\" कर दें।"
+  },
+  "subjects": [
+    {
+      "id": "agriculture",
+      "en": "Agriculture",
+      "hi": "कृषि विज्ञान",
+      "status": "coming_soon",
+      "file": "optionals/agriculture.json"
+    },
+    {
+      "id": "animal-husbandry",
+      "en": "Animal Husbandry & Veterinary Science",
+      "hi": "पशुपालन एवं पशु चिकित्सा विज्ञान",
+      "status": "coming_soon",
+      "file": "optionals/animal-husbandry.json"
+    },
+    {
+      "id": "anthropology",
+      "en": "Anthropology",
+      "hi": "मानव विज्ञान",
+      "status": "coming_soon",
+      "file": "optionals/anthropology.json"
+    },
+    {
+      "id": "botany",
+      "en": "Botany",
+      "hi": "वनस्पति विज्ञान",
+      "status": "coming_soon",
+      "file": "optionals/botany.json"
+    },
+    {
+      "id": "chemistry",
+      "en": "Chemistry",
+      "hi": "रसायन विज्ञान",
+      "status": "coming_soon",
+      "file": "optionals/chemistry.json"
+    },
+    {
+      "id": "civil-engineering",
+      "en": "Civil Engineering",
+      "hi": "सिविल अभियांत्रिकी",
+      "status": "coming_soon",
+      "file": "optionals/civil-engineering.json"
+    },
+    {
+      "id": "commerce",
+      "en": "Commerce & Accountancy",
+      "hi": "वाणिज्य एवं लेखाशास्त्र",
+      "status": "coming_soon",
+      "file": "optionals/commerce.json"
+    },
+    {
+      "id": "economics",
+      "en": "Economics",
+      "hi": "अर्थशास्त्र",
+      "status": "coming_soon",
+      "file": "optionals/economics.json"
+    },
+    {
+      "id": "electrical-engineering",
+      "en": "Electrical Engineering",
+      "hi": "विद्युत अभियांत्रिकी",
+      "status": "coming_soon",
+      "file": "optionals/electrical-engineering.json"
+    },
+    {
+      "id": "geography",
+      "en": "Geography",
+      "hi": "भूगोल",
+      "status": "coming_soon",
+      "file": "optionals/geography.json"
+    },
+    {
+      "id": "geology",
+      "en": "Geology",
+      "hi": "भूविज्ञान",
+      "status": "coming_soon",
+      "file": "optionals/geology.json"
+    },
+    {
+      "id": "history",
+      "en": "History",
+      "hi": "इतिहास",
+      "status": "coming_soon",
+      "file": "optionals/history.json"
+    },
+    {
+      "id": "law",
+      "en": "Law",
+      "hi": "विधि (Law)",
+      "status": "coming_soon",
+      "file": "optionals/law.json"
+    },
+    {
+      "id": "management",
+      "en": "Management",
+      "hi": "प्रबंधन",
+      "status": "coming_soon",
+      "file": "optionals/management.json"
+    },
+    {
+      "id": "mathematics",
+      "en": "Mathematics",
+      "hi": "गणित",
+      "status": "coming_soon",
+      "file": "optionals/mathematics.json"
+    },
+    {
+      "id": "mechanical-engineering",
+      "en": "Mechanical Engineering",
+      "hi": "यांत्रिक अभियांत्रिकी",
+      "status": "coming_soon",
+      "file": "optionals/mechanical-engineering.json"
+    },
+    {
+      "id": "medical-science",
+      "en": "Medical Science",
+      "hi": "चिकित्सा विज्ञान",
+      "status": "coming_soon",
+      "file": "optionals/medical-science.json"
+    },
+    {
+      "id": "philosophy",
+      "en": "Philosophy",
+      "hi": "दर्शनशास्त्र",
+      "status": "coming_soon",
+      "file": "optionals/philosophy.json"
+    },
+    {
+      "id": "physics",
+      "en": "Physics",
+      "hi": "भौतिकी",
+      "status": "coming_soon",
+      "file": "optionals/physics.json"
+    },
+    {
+      "id": "psir",
+      "en": "Political Science & International Relations (PSIR)",
+      "hi": "राजनीति विज्ञान एवं अंतर्राष्ट्रीय संबंध",
+      "status": "coming_soon",
+      "file": "optionals/psir.json"
+    },
+    {
+      "id": "psychology",
+      "en": "Psychology",
+      "hi": "मनोविज्ञान",
+      "status": "coming_soon",
+      "file": "optionals/psychology.json"
+    },
+    {
+      "id": "public-administration",
+      "en": "Public Administration",
+      "hi": "लोक प्रशासन",
+      "status": "coming_soon",
+      "file": "optionals/public-administration.json"
+    },
+    {
+      "id": "sociology",
+      "en": "Sociology",
+      "hi": "समाजशास्त्र",
+      "status": "coming_soon",
+      "file": "optionals/sociology.json"
+    },
+    {
+      "id": "statistics",
+      "en": "Statistics",
+      "hi": "सांख्यिकी",
+      "status": "coming_soon",
+      "file": "optionals/statistics.json"
+    },
+    {
+      "id": "zoology",
+      "en": "Zoology",
+      "hi": "प्राणी विज्ञान",
+      "status": "coming_soon",
+      "file": "optionals/zoology.json"
+    },
+    {
+      "id": "hindi-literature",
+      "en": "Literature of Hindi (or 22 other 8th Schedule Languages / English)",
+      "hi": "हिंदी साहित्य (या आठवीं अनुसूची की अन्य भाषाएँ / अंग्रेजी)",
+      "status": "coming_soon",
+      "file": "optionals/hindi-literature.json"
+    }
+  ]
+}

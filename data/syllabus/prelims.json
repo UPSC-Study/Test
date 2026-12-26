@@ -1,0 +1,516 @@
+{
+  "stage": "prelims",
+  "title": {
+    "en": "UPSC Prelims Syllabus",
+    "hi": "UPSC प्रारंभिक परीक्षा (Prelims) पाठ्यक्रम"
+  },
+  "badge": {
+    "en": "Objective Type Examination",
+    "hi": "वस्तुनिष्ठ (Objective) परीक्षा"
+  },
+  "meta": {
+    "papers": 2,
+    "totalMarks": 400,
+    "duration": {
+      "en": "2 Hours (Each)",
+      "hi": "2 घंटे (प्रत्येक पेपर)"
+    },
+    "negativeMarking": {
+      "en": "1/3rd negative marking per wrong answer",
+      "hi": "प्रत्येक गलत उत्तर पर 1/3 नकारात्मक अंकन"
+    }
+  },
+  "papers": [
+    {
+      "id": "pre-gs",
+      "code": "Paper – I",
+      "title": {
+        "en": "Paper – I : General Studies (GS)",
+        "hi": "पेपर – I : सामान्य अध्ययन (GS)"
+      },
+      "marks": "200 Marks",
+      "duration": "2 Hours",
+      "note": {
+        "en": "Merit-based paper for qualifying to Mains (100 MCQs)",
+        "hi": "मुख्य परीक्षा में चयन हेतु मेरिट आधारित पेपर (100 प्रश्न)"
+      },
+      "icon": "📘",
+      "color": "blue",
+      "subjects": [
+        {
+          "id": "pre-gs-his",
+          "icon": "🏛️",
+          "tint": "#fef2f2",
+          "title": {
+            "en": "History of India",
+            "hi": "भारतीय इतिहास"
+          },
+          "topics": [
+            {
+              "id": "p-his-1",
+              "en": "Ancient India: Prehistoric cultures & Indus Valley Civilization",
+              "hi": "प्राचीन भारत: प्रागैतिहासिक संस्कृतियाँ एवं सिंधु घाटी सभ्यता"
+            },
+            {
+              "id": "p-his-2",
+              "en": "Vedic Period, Buddhism, Jainism & Mahajanapadas",
+              "hi": "वैदिक काल, बौद्ध धर्म, जैन धर्म एवं महाजनपद"
+            },
+            {
+              "id": "p-his-3",
+              "en": "Mauryan Empire, Post-Mauryan, Gupta & Sangam Age",
+              "hi": "मौर्य साम्राज्य, मौर्योत्तर काल, गुप्त काल एवं संगम युग"
+            },
+            {
+              "id": "p-his-4",
+              "en": "Medieval India: Delhi Sultanate, Vijayanagara & Bahmani Kingdoms",
+              "hi": "मध्यकालीन भारत: दिल्ली सल्तनत, विजयनगर एवं बहमनी साम्राज्य"
+            },
+            {
+              "id": "p-his-5",
+              "en": "Mughal Empire, Bhakti & Sufi Movements, Marathas",
+              "hi": "मुगल साम्राज्य, भक्ति एवं सूफी आंदोलन, मराठा"
+            },
+            {
+              "id": "p-his-6",
+              "en": "Art, Architecture, Literature, Dance & Heritage of India",
+              "hi": "भारतीय कला, स्थापत्य, साहित्य, नृत्य एवं सांस्कृतिक विरासत"
+            }
+          ]
+        },
+        {
+          "id": "pre-gs-inm",
+          "icon": "🇮🇳",
+          "tint": "#fff7ed",
+          "title": {
+            "en": "Indian National Movement",
+            "hi": "भारतीय राष्ट्रीय आंदोलन"
+          },
+          "topics": [
+            {
+              "id": "p-inm-1",
+              "en": "British Expansion, Economic Impact & Revolt of 1857",
+              "hi": "ब्रिटिश विस्तार, आर्थिक प्रभाव एवं 1857 का विद्रोह"
+            },
+            {
+              "id": "p-inm-2",
+              "en": "Socio-Religious Reform Movements (19th Century)",
+              "hi": "सामाजिक-धार्मिक सुधार आंदोलन (19वीं सदी)"
+            },
+            {
+              "id": "p-inm-3",
+              "en": "Indian National Congress: Moderates, Extremists & Swadeshi",
+              "hi": "भारतीय राष्ट्रीय कांग्रेस: उदारवादी, उग्रवादी एवं स्वदेशी आंदोलन"
+            },
+            {
+              "id": "p-inm-4",
+              "en": "Gandhian Era: Non-Cooperation, Civil Disobedience & Quit India",
+              "hi": "गांधीवादी युग: असहयोग, सविनय अवज्ञा एवं भारत छोड़ो आंदोलन"
+            },
+            {
+              "id": "p-inm-5",
+              "en": "Revolutionary Movements, Constitutional Acts & Independence (1947)",
+              "hi": "क्रांतिकारी आंदोलन, संवैधानिक अधिनियम एवं स्वतंत्रता (1947)"
+            }
+          ]
+        },
+        {
+          "id": "pre-gs-geo",
+          "icon": "🌍",
+          "tint": "#ecfeff",
+          "title": {
+            "en": "Indian & World Geography",
+            "hi": "भारतीय एवं विश्व का भूगोल"
+          },
+          "topics": [
+            {
+              "id": "p-geo-1",
+              "en": "Physical Geography: Geomorphology, Climatology & Oceanography",
+              "hi": "भौतिक भूगोल: भू-आकृति विज्ञान, जलवायु विज्ञान एवं समुद्र विज्ञान"
+            },
+            {
+              "id": "p-geo-2",
+              "en": "World Geography: Continents, Mountains, Rivers, Deserts & Maps",
+              "hi": "विश्व भूगोल: महाद्वीप, पर्वत, नदियाँ, मरुस्थल एवं मानचित्रण"
+            },
+            {
+              "id": "p-geo-3",
+              "en": "Indian Physiography: Himalayas, Plains, Plateau, Coasts & Islands",
+              "hi": "भारत की भू-आकृति: हिमालय, मैदान, पठार, तट एवं द्वीप"
+            },
+            {
+              "id": "p-geo-4",
+              "en": "Drainage System, Indian Monsoon, Soils & Natural Vegetation",
+              "hi": "अपवाह तंत्र, भारतीय मानसून, मृदाएँ एवं प्राकृतिक वनस्पति"
+            },
+            {
+              "id": "p-geo-5",
+              "en": "Social & Economic Geography: Agriculture, Minerals, Industries & Transport",
+              "hi": "सामाजिक एवं आर्थिक भूगोल: कृषि, खनिज, उद्योग एवं परिवहन"
+            }
+          ]
+        },
+        {
+          "id": "pre-gs-pol",
+          "icon": "⚖️",
+          "tint": "#eef2ff",
+          "title": {
+            "en": "Indian Polity & Governance",
+            "hi": "भारतीय राजव्यवस्था एवं शासन"
+          },
+          "topics": [
+            {
+              "id": "p-pol-1",
+              "en": "Constitution: Historical Underpinnings, Preamble & Salient Features",
+              "hi": "संविधान: ऐतिहासिक पृष्ठभूमि, प्रस्तावना एवं मुख्य विशेषताएँ"
+            },
+            {
+              "id": "p-pol-2",
+              "en": "Fundamental Rights, DPSPs, Fundamental Duties & Amendments",
+              "hi": "मौलिक अधिकार, नीति निदेशक तत्व (DPSP), मूल कर्तव्य एवं संशोधन"
+            },
+            {
+              "id": "p-pol-3",
+              "en": "Union & State Executives, Parliament & State Legislatures",
+              "hi": "संघ एवं राज्य कार्यपालिका, संसद एवं राज्य विधानमंडल"
+            },
+            {
+              "id": "p-pol-4",
+              "en": "Judiciary: Supreme Court, High Courts, Judicial Review & Tribunals",
+              "hi": "न्यायपालिका: उच्चतम न्यायालय, उच्च न्यायालय, न्यायिक समीक्षा एवं अधिकरण"
+            },
+            {
+              "id": "p-pol-5",
+              "en": "Federalism, Panchayati Raj, Constitutional & Statutory Bodies",
+              "hi": "संघवाद, पंचायती राज, संवैधानिक एवं वैधानिक निकाय"
+            },
+            {
+              "id": "p-pol-6",
+              "en": "Public Policy, Rights Issues & Governance Reforms",
+              "hi": "लोक नीति, अधिकार संबंधी मुद्दे एवं शासन सुधार"
+            }
+          ]
+        },
+        {
+          "id": "pre-gs-eco",
+          "icon": "📈",
+          "tint": "#fef3c7",
+          "title": {
+            "en": "Economic & Social Development",
+            "hi": "आर्थिक एवं सामाजिक विकास"
+          },
+          "topics": [
+            {
+              "id": "p-eco-1",
+              "en": "National Income, Growth, Sustainable Development & Inclusive Growth",
+              "hi": "राष्ट्रीय आय, संवृद्धि, सतत विकास एवं समावेशी विकास"
+            },
+            {
+              "id": "p-eco-2",
+              "en": "Money, Banking, Monetary Policy, RBI & Inflation",
+              "hi": "मुद्रा, बैंकिंग, मौद्रिक नीति, RBI एवं मुद्रास्फीति"
+            },
+            {
+              "id": "p-eco-3",
+              "en": "Fiscal Policy, Union Budget, Taxation & Government Schemes",
+              "hi": "राजकोषीय नीति, केंद्रीय बजट, कराधान एवं सरकारी योजनाएँ"
+            },
+            {
+              "id": "p-eco-4",
+              "en": "Balance of Payments, Trade, WTO, IMF & External Sector",
+              "hi": "भुगतान संतुलन, व्यापार, WTO, IMF एवं बाह्य क्षेत्र"
+            },
+            {
+              "id": "p-eco-5",
+              "en": "Poverty, Demographics, Social Sector Initiatives & Infrastructure",
+              "hi": "गरीबी, जनसांख्यिकी, सामाजिक क्षेत्र की पहल एवं अवसंरचना"
+            }
+          ]
+        },
+        {
+          "id": "pre-gs-env",
+          "icon": "🌿",
+          "tint": "#ecfdf5",
+          "title": {
+            "en": "Environment, Ecology & Biodiversity",
+            "hi": "पर्यावरण, पारिस्थितिकी एवं जैव-विविधता"
+          },
+          "topics": [
+            {
+              "id": "p-env-1",
+              "en": "Ecology, Ecosystems, Food Webs, Biomes & Biogeochemical Cycles",
+              "hi": "पारिस्थितिकी, पारिस्थितिकी तंत्र, खाद्य जाल एवं बायोम"
+            },
+            {
+              "id": "p-env-2",
+              "en": "Biodiversity Conservation: National Parks, Sanctuaries, Ramsar & Biosphere",
+              "hi": "जैव-विविधता संरक्षण: राष्ट्रीय उद्यान, अभयारण्य, रामसर एवं बायोस्फीयर"
+            },
+            {
+              "id": "p-env-3",
+              "en": "Climate Change, Greenhouse Effect, Global Conventions & COP Summits",
+              "hi": "जलवायु परिवर्तन, हरितगृह प्रभाव, वैश्विक सम्मेलन एवं COP शिखर वार्ता"
+            },
+            {
+              "id": "p-env-4",
+              "en": "Environmental Laws, EIA, Pollution Control & Wildlife Acts",
+              "hi": "पर्यावरण कानून, EIA, प्रदूषण नियंत्रण एवं वन्यजीव संरक्षण अधिनियम"
+            }
+          ]
+        },
+        {
+          "id": "pre-gs-sci",
+          "icon": "🧪",
+          "tint": "#f5f3ff",
+          "title": {
+            "en": "General Science & Technology",
+            "hi": "सामान्य विज्ञान एवं प्रौद्योगिकी"
+          },
+          "topics": [
+            {
+              "id": "p-sci-1",
+              "en": "Everyday Physics, Chemistry & Human Biology",
+              "hi": "दैनिक जीवन में भौतिकी, रसायन एवं मानव जीवविज्ञान"
+            },
+            {
+              "id": "p-sci-2",
+              "en": "Space Technology (ISRO), Defence Tech & Nuclear Energy",
+              "hi": "अंतरिक्ष प्रौद्योगिकी (ISRO), रक्षा तकनीक एवं परमाणु ऊर्जा"
+            },
+            {
+              "id": "p-sci-3",
+              "en": "Biotechnology, Genetics, Health, Vaccines & Diseases",
+              "hi": "जैव-प्रौद्योगिकी, आनुवंशिकी, स्वास्थ्य, टीके एवं रोग"
+            },
+            {
+              "id": "p-sci-4",
+              "en": "IT, Artificial Intelligence, Cyber Security & Emerging Tech",
+              "hi": "आईटी, कृत्रिम बुद्धिमत्ता (AI), साइबर सुरक्षा एवं उभरती तकनीक"
+            }
+          ]
+        },
+        {
+          "id": "pre-gs-ca",
+          "icon": "📰",
+          "tint": "#f1f5f9",
+          "title": {
+            "en": "Current Affairs (National & International)",
+            "hi": "समसामयिकी (राष्ट्रीय एवं अंतर्राष्ट्रीय महत्व की घटनाएँ)"
+          },
+          "topics": [
+            {
+              "id": "p-ca-1",
+              "en": "National Events, Policies, Reports & Indices",
+              "hi": "राष्ट्रीय घटनाएँ, नीतियाँ, रिपोर्ट एवं सूचकांक"
+            },
+            {
+              "id": "p-ca-2",
+              "en": "International Relations, Treaties, Summits & Places in News",
+              "hi": "अंतर्राष्ट्रीय संबंध, संधियाँ, शिखर सम्मेलन एवं चर्चित स्थान"
+            },
+            {
+              "id": "p-ca-3",
+              "en": "Environment, Science, Economy & Sports Current Updates",
+              "hi": "पर्यावरण, विज्ञान, अर्थव्यवस्था एवं खेल समसामयिकी"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pre-csat",
+      "code": "Paper – II",
+      "title": {
+        "en": "Paper – II : CSAT (Civil Services Aptitude Test)",
+        "hi": "पेपर – II : CSAT (सिविल सेवा अभिक्षमता परीक्षा)"
+      },
+      "marks": "200 Marks",
+      "duration": "2 Hours",
+      "note": {
+        "en": "Qualifying paper — minimum 33% (66 marks) required (80 MCQs)",
+        "hi": "अर्हक (Qualifying) पेपर — न्यूनतम 33% (66 अंक) अनिवार्य (80 प्रश्न)"
+      },
+      "icon": "🧠",
+      "color": "indigo",
+      "subjects": [
+        {
+          "id": "pre-csat-comp",
+          "icon": "📖",
+          "tint": "#eff6ff",
+          "title": {
+            "en": "Comprehension",
+            "hi": "पठन अवबोधन (Comprehension)"
+          },
+          "topics": [
+            {
+              "id": "c-comp-1",
+              "en": "Main Idea, Central Theme & Author's Tone",
+              "hi": "मुख्य विचार, केंद्रीय विषय एवं लेखक का दृष्टिकोण"
+            },
+            {
+              "id": "c-comp-2",
+              "en": "Logical Inference, Corollary & Assumptions",
+              "hi": "तार्किक निष्कर्ष, उपनिगमन एवं पूर्वधारणाएँ"
+            },
+            {
+              "id": "c-comp-3",
+              "en": "Strengthening / Weakening Arguments & Passage Reading Speed",
+              "hi": "तर्क को मजबूत/कमजोर करना एवं गद्यांश पठन अभ्यास"
+            }
+          ]
+        },
+        {
+          "id": "pre-csat-inter",
+          "icon": "🤝",
+          "tint": "#f0fdf4",
+          "title": {
+            "en": "Interpersonal & Communication Skills",
+            "hi": "अंतरवैयक्तिक एवं संचार कौशल"
+          },
+          "topics": [
+            {
+              "id": "c-int-1",
+              "en": "Effective Communication & Conflict Resolution Basics",
+              "hi": "प्रभावी संचार एवं संघर्ष समाधान के मूल तत्व"
+            }
+          ]
+        },
+        {
+          "id": "pre-csat-log",
+          "icon": "🧩",
+          "tint": "#fdf2f8",
+          "title": {
+            "en": "Logical Reasoning & Analytical Ability",
+            "hi": "तार्किक तर्कशक्ति एवं विश्लेषणात्मक क्षमता"
+          },
+          "topics": [
+            {
+              "id": "c-log-1",
+              "en": "Syllogisms, Statement-Conclusion & Critical Reasoning",
+              "hi": "न्याय निगमन (Syllogism), कथन-निष्कर्ष एवं आलोचनात्मक तर्क"
+            },
+            {
+              "id": "c-log-2",
+              "en": "Coding-Decoding, Blood Relations & Direction Sense",
+              "hi": "कोडिंग-डिकोडिंग, रक्त संबंध एवं दिशा ज्ञान"
+            },
+            {
+              "id": "c-log-3",
+              "en": "Seating Arrangement, Puzzles, Ranking & Order",
+              "hi": "बैठक व्यवस्था, पहेलियाँ, क्रम एवं श्रेणी"
+            },
+            {
+              "id": "c-log-4",
+              "en": "Clock, Calendar, Series & Analogy",
+              "hi": "घड़ी, कैलेंडर, श्रृंखला एवं सादृश्यता"
+            }
+          ]
+        },
+        {
+          "id": "pre-csat-dm",
+          "icon": "🧭",
+          "tint": "#fff7ed",
+          "title": {
+            "en": "Decision Making & Problem Solving",
+            "hi": "निर्णय क्षमता एवं समस्या समाधान"
+          },
+          "topics": [
+            {
+              "id": "c-dm-1",
+              "en": "Administrative & Ethical Situation Analysis",
+              "hi": "प्रशासनिक एवं नैतिक स्थिति विश्लेषण"
+            },
+            {
+              "id": "c-dm-2",
+              "en": "Evaluating Options & Stakeholder Impact",
+              "hi": "विकल्पों का मूल्यांकन एवं हितधारक प्रभाव"
+            }
+          ]
+        },
+        {
+          "id": "pre-csat-gma",
+          "icon": "💡",
+          "tint": "#fefce8",
+          "title": {
+            "en": "General Mental Ability",
+            "hi": "सामान्य मानसिक योग्यता"
+          },
+          "topics": [
+            {
+              "id": "c-gma-1",
+              "en": "Venn Diagrams, Cubes, Dice & Visual Patterns",
+              "hi": "वेन आरेख, घन, पासा एवं दृश्य पैटर्न"
+            },
+            {
+              "id": "c-gma-2",
+              "en": "Counting Figures & Logical Deductions",
+              "hi": "आकृतियों की गणना एवं तार्किक निगमन"
+            }
+          ]
+        },
+        {
+          "id": "pre-csat-num",
+          "icon": "🧮",
+          "tint": "#f5f3ff",
+          "title": {
+            "en": "Basic Numeracy (Class X Level)",
+            "hi": "बुनियादी संख्यात्मक योग्यता (कक्षा X स्तर)"
+          },
+          "topics": [
+            {
+              "id": "c-num-1",
+              "en": "Number System, Divisibility, LCM & HCF, Remainders",
+              "hi": "संख्या पद्धति, विभाज्यता, LCM एवं HCF, शेषफल प्रमेय"
+            },
+            {
+              "id": "c-num-2",
+              "en": "Percentage, Ratio & Proportion, Averages & Mixtures",
+              "hi": "प्रतिशत, अनुपात एवं समानुपात, औसत एवं मिश्रण"
+            },
+            {
+              "id": "c-num-3",
+              "en": "Profit-Loss, Simple & Compound Interest",
+              "hi": "लाभ-हानि, साधारण एवं चक्रवृद्धि ब्याज"
+            },
+            {
+              "id": "c-num-4",
+              "en": "Time-Work, Pipes, Time-Speed-Distance & Trains",
+              "hi": "समय-कार्य, नल-टंकी, समय-चाल-दूरी एवं रेलगाड़ी"
+            },
+            {
+              "id": "c-num-5",
+              "en": "Permutations, Combinations & Probability",
+              "hi": "क्रमचय, संचय एवं प्रायिकता"
+            },
+            {
+              "id": "c-num-6",
+              "en": "Basic Algebra, Mensuration & Equations",
+              "hi": "बीजगणित, क्षेत्रमिति एवं समीकरण"
+            }
+          ]
+        },
+        {
+          "id": "pre-csat-di",
+          "icon": "📊",
+          "tint": "#ecfdf5",
+          "title": {
+            "en": "Data Interpretation (Class X Level)",
+            "hi": "डेटा व्याख्या (कक्षा X स्तर)"
+          },
+          "topics": [
+            {
+              "id": "c-di-1",
+              "en": "Charts, Graphs, Tables & Pie Charts",
+              "hi": "चार्ट, ग्राफ, तालिकाएँ एवं पाई चार्ट"
+            },
+            {
+              "id": "c-di-2",
+              "en": "Data Sufficiency & Quantitative Comparisons",
+              "hi": "डेटा पर्याप्तता एवं मात्रात्मक तुलना"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
