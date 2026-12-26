@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tests &amp; Subject Folders — Operation Prelims 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css?v=6" />
+  <link rel="stylesheet" href="css/layout.css?v=6" />
+  <link rel="stylesheet" href="css/components.css?v=6" />
+  <link rel="stylesheet" href="css/home.css?v=6" />
+  <link rel="stylesheet" href="css/loading-card.css?v=16.3" />
+  <link rel="stylesheet" href="css/tests-folders.css?v=17" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">UP</div>
+        <div class="brand-text">
+          <span class="brand-title">UPSC Prelims Test Series</span>
+          <span class="brand-subtitle">Operation Prelims 2027 • Bilingual Practice</span>
+        </div>
+      </a>
+
+      <nav class="home-nav" aria-label="Primary navigation">
+        <a href="index.html">🏠 Home</a>
+        <a href="tests.html" class="active">📋 Tests</a>
+        <a href="leaderboard.html">🏆 Leaderboard</a>
+        <a href="index.html#features">📚 Syllabus</a>
+        <a href="index.html#about-footer">ℹ️ About</a>
+        <a href="profile.html">👤 Profile</a>
+      </nav>
+
+      <div class="topbar-actions" style="display:flex;align-items:center;gap:8px;">
+        <button class="icon-btn" id="theme-toggle-btn" aria-label="Toggle theme" title="Toggle Dark/Light Mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tf-shell">
+    <section class="tf-header-card">
+      <div class="tf-head-left">
+        <div class="tf-head-ico" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="4" width="16" height="17" rx="3" fill="#fff" stroke="#4f46e5" stroke-width="2"/>
+            <rect x="8" y="2" width="8" height="4" rx="1.5" fill="#4f46e5"/>
+            <path d="M8 10h8M8 14h8M8 18h5" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Tests</h1>
+          <p>Subject-wise folders, subfolders and mock tests</p>
+        </div>
+      </div>
+
+      <div class="tf-head-right">
+        <div class="tf-search-box">
+          <span class="tf-search-ico" aria-hidden="true">🔍</span>
+          <input type="search" id="tf-search-input" placeholder="Search tests or folders..." aria-label="Search tests or folders" />
+        </div>
+        <select id="tf-subject-filter" class="tf-subject-select hidden" aria-label="Filter by subject">
+          <option value="">All Subjects</option>
+        </select>
+        <div class="tf-toggle-group" role="tablist" aria-label="View mode">
+          <button type="button" class="tf-toggle-btn active" id="tf-btn-folders">📁 Folders</button>
+          <button type="button" class="tf-toggle-btn" id="tf-btn-all">⊞ All Tests</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="tf-loading-state">
+      <div class="op-loading-card" role="status" aria-live="polite">
+        <svg class="op-loading-visual" viewBox="0 0 118 96" fill="none" aria-hidden="true">
+          <circle cx="58" cy="48" r="42" fill="#e0e7ff" opacity="0.65"/>
+          <g transform="rotate(-7 46 48)">
+            <rect x="20" y="10" width="52" height="68" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+            <rect x="28" y="18" width="36" height="10" rx="4" fill="#6366f1"/>
+            <text x="46" y="26" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="800" font-family="system-ui">TEST</text>
+            <rect x="29" y="36" width="8" height="8" rx="2" fill="#22c55e"/>
+            <rect x="41" y="38" width="22" height="4" rx="2" fill="#cbd5e1"/>
+            <rect x="29" y="49" width="8" height="8" rx="2" fill="#22c55e"/>
+            <rect x="41" y="51" width="18" height="4" rx="2" fill="#cbd5e1"/>
+          </g>
+          <g class="op-hg-glass">
+            <rect x="70" y="32" width="28" height="5" rx="2.5" fill="#4f46e5"/>
+            <rect x="70" y="75" width="28" height="5" rx="2.5" fill="#4f46e5"/>
+            <path d="M74 37h20c0 9-5 15-10 19 5 4 10 10 10 19H74c0-9 5-15 10-19-5-4-10-10-10-19z" fill="#eff6ff" stroke="#6366f1" stroke-width="2"/>
+            <path d="M77 41h14c0 5-3.5 9-7 12-3.5-3-7-7-7-12z" fill="#a855f7" opacity="0.85"/>
+          </g>
+        </svg>
+        <h3 class="op-loading-title">Folders &amp; Tests Load Ho Rahe Hain...</h3>
+        <p class="op-loading-sub">GitHub se real subject folders, subfolders aur tests ki soochi taiyar ki ja rahi hai.</p>
+        <div class="op-progress-track" aria-hidden="true"><div class="op-progress-bar"></div></div>
+        <div class="op-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+    <div id="tf-content" class="hidden">
+      <div id="tf-folders-wrap">
+        <div class="tf-section-title">📂 Test Folders (Subjects)</div>
+        <div class="tf-folders-grid" id="tf-folders-grid"></div>
+      </div>
+
+      <div class="tf-split" id="tf-split">
+        <aside class="tf-tree-card" id="tf-tree-card"></aside>
+        <section class="tf-right-panel" id="tf-right-panel"></section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js?v=6"></script>
+  <script src="js/utils.js?v=6"></script>
+  <script src="js/leaderboard-config.js?v=14"></script>
+  <script src="js/tests-browser.js?v=17"></script>
+</body>
+</html>
