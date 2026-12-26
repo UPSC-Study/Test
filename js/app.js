@@ -120,7 +120,7 @@ window.AppController = {
   },
 
   setView(viewId) {
-    ["setup-view", "runner-view", "result-view", "error-view"].forEach((id) => {
+    ["test-loading-view", "setup-view", "runner-view", "result-view", "error-view"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.classList.toggle("hidden", id !== viewId);
     });
