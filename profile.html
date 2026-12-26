@@ -6,7 +6,8 @@
   <title>My Profile — Operation Prelims 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/profile.css?v=14" />
+  <link rel="stylesheet" href="css/profile.css?v=16" />
+  <link rel="stylesheet" href="css/google-attention.css?v=16" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
       </a>
       <nav class="pf-pills">
         <a href="index.html">🏠 Home</a>
-        <a href="index.html#tests">📋 Tests</a>
+        <a href="index.html#available-tests">📋 Tests</a>
         <a href="leaderboard.html">🏆 Leaderboard</a>
         <a href="privacy.html">🔒 Privacy</a>
         <a href="profile.html" class="active">👤 Profile</a>
@@ -38,18 +39,58 @@
       </div>
     </section>
 
+    <!-- Logged-Out Screen with Direct Animated Google Login Button -->
     <div id="pf-guest" class="pf-card pf-guest-box" style="display:none;">
       <h2 style="margin-top:0;">Aap abhi logged in nahi hain</h2>
-      <p style="color:var(--muted);">Apni profile, test progress aur rank dekhne ke liye pehle login karein.</p>
-      <a href="index.html" class="pf-btn-primary" style="display:inline-block;width:auto;padding:12px 26px;">← Home / Login Karein</a>
+      <p style="color:var(--muted);margin-bottom:14px;">Apni profile, test progress aur rank dekhne ke liye neeche se login karein.</p>
+      <div class="sg-gbtn-stage" id="pf-guest-stage">
+        <span class="sg-spark-l" aria-hidden="true">✨</span>
+        <span class="sg-spark-r" aria-hidden="true">✨</span>
+        <div class="sg-gbtn-shell">
+          <div class="sg-gbtn-inner" id="pf-guest-gbtn"></div>
+          <span class="sg-gbtn-sheen" aria-hidden="true"></span>
+        </div>
+        <div class="sg-hint-row" aria-hidden="true">☝️ यहाँ क्लिक करें</div>
+        <div class="sg-loading-badge" aria-live="polite"><span class="sg-spin"></span> Google verify ho raha hai...</div>
+      </div>
+      <div id="pf-guest-err" style="color:#dc2626;font-size:13px;font-weight:700;margin:8px 0;"></div>
+      <div style="margin-top:12px;">
+        <a href="index.html" style="color:#4338ca;font-weight:700;font-size:13.5px;text-decoration:underline;">← Home / New Student Registration</a>
+      </div>
     </div>
 
     <div id="pf-content" class="pf-grid" style="display:none;">
-      <!-- Left Card -->
+      <!-- Left Identity Card -->
       <aside class="pf-card pf-id-card">
-        <div class="pf-avatar-ring">
-          <div class="pf-avatar-inner" id="pf-avatar">U</div>
+        <div class="pf-laurel-wrap">
+          <svg class="pf-laurel" viewBox="0 0 36 112" fill="none" aria-hidden="true">
+            <path d="M28 104C14 86 10 56 26 10" stroke="#e5b869" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="17" cy="92" rx="7" ry="3.5" transform="rotate(-38 17 92)" fill="#f3d28f"/>
+            <ellipse cx="12" cy="76" rx="7.5" ry="3.6" transform="rotate(-24 12 76)" fill="#e8be70"/>
+            <ellipse cx="10" cy="59" rx="7.5" ry="3.6" transform="rotate(-6 10 59)" fill="#f3d28f"/>
+            <ellipse cx="12" cy="42" rx="7.5" ry="3.6" transform="rotate(14 12 42)" fill="#e8be70"/>
+            <ellipse cx="17" cy="26" rx="7" ry="3.5" transform="rotate(32 17 26)" fill="#f3d28f"/>
+          </svg>
+          <div class="pf-avatar-ring" style="margin:0;">
+            <div class="pf-avatar-inner" id="pf-avatar">U</div>
+            <button type="button" class="pf-cam-btn" id="pf-cam-btn" title="Upload Profile Photo (D1 Compressed)">📷</button>
+          </div>
+          <svg class="pf-laurel" viewBox="0 0 36 112" fill="none" aria-hidden="true" style="transform:scaleX(-1);">
+            <path d="M28 104C14 86 10 56 26 10" stroke="#e5b869" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="17" cy="92" rx="7" ry="3.5" transform="rotate(-38 17 92)" fill="#f3d28f"/>
+            <ellipse cx="12" cy="76" rx="7.5" ry="3.6" transform="rotate(-24 12 76)" fill="#e8be70"/>
+            <ellipse cx="10" cy="59" rx="7.5" ry="3.6" transform="rotate(-6 10 59)" fill="#f3d28f"/>
+            <ellipse cx="12" cy="42" rx="7.5" ry="3.6" transform="rotate(14 12 42)" fill="#e8be70"/>
+            <ellipse cx="17" cy="26" rx="7" ry="3.5" transform="rotate(32 17 26)" fill="#f3d28f"/>
+          </svg>
         </div>
+
+        <input type="file" id="pf-avatar-file" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+        <div>
+          <button type="button" class="pf-add-photo-pill" id="pf-add-photo-pill" style="display:none;">📤 Add Profile Photo</button>
+        </div>
+        <div id="pf-avatar-msg" style="font-size:11.5px;font-weight:700;min-height:14px;margin-bottom:4px;"></div>
+
         <div class="pf-name-row">
           <span id="pf-name">Student</span>
           <span class="pf-verified" title="Verified Account">✓</span>
@@ -62,7 +103,7 @@
           <div class="pf-info-row"><span class="ico">📍</span><span id="pf-state">-</span></div>
         </div>
 
-        <button type="button" class="pf-btn-primary" id="pf-edit-btn">✏️ Update State / Mobile</button>
+        <button type="button" class="pf-btn-primary" id="pf-edit-btn">✏️ Edit Profile</button>
       </aside>
 
       <!-- Right Column -->
@@ -92,42 +133,42 @@
         <section class="pf-card">
           <h2 class="pf-sec-title">⚡ Quick Actions</h2>
           <div class="pf-actions">
-            <a class="pf-act blue" href="index.html#tests"><span class="big">📋</span>My Tests</a>
+            <a class="pf-act blue" href="index.html#available-tests"><span class="big">📋</span>My Tests</a>
             <a class="pf-act green" href="leaderboard.html"><span class="big">📈</span>My Results</a>
             <a class="pf-act amber" href="leaderboard.html"><span class="big">🏆</span>Leaderboard</a>
-            <a class="pf-act violet" href="privacy.html"><span class="big">🛡️</span>Privacy &amp; Data</a>
-            <button type="button" class="pf-act red" id="pf-logout-card"><span class="big">🚪</span>Logout</button>
+            <button type="button" class="pf-act violet" id="pf-qa-edit"><span class="big">👤</span>Update Profile</button>
+            <button type="button" class="pf-act red" id="pf-open-pw-btn"><span class="big">🔒</span>Change Password</button>
           </div>
         </section>
 
         <section class="pf-card">
           <h2 class="pf-sec-title">⚙️ Account Details</h2>
           <div class="pf-acc-row">
-            <span class="pf-acc-lbl">✉️ Login Method</span>
-            <span class="pf-acc-val"><span id="pf-login-method">Account</span> <span class="pf-pill ok">✓ Active</span></span>
+            <span class="pf-acc-lbl">✉️ Email</span>
+            <span class="pf-acc-val"><span id="pf-email">—</span> <span class="pf-pill ok">✓ Verified</span></span>
+          </div>
+          <div class="pf-acc-row">
+            <span class="pf-acc-lbl">📅 Member Since</span>
+            <span class="pf-acc-val" id="pf-member-since">—</span>
           </div>
           <div class="pf-acc-row">
             <span class="pf-acc-lbl">👤 Account Type</span>
             <span class="pf-acc-val"><span class="pf-pill stu">Student</span></span>
           </div>
           <div class="pf-acc-row">
-            <span class="pf-acc-lbl">📍 State / UT</span>
-            <span class="pf-acc-val" id="pf-acc-state">—</span>
-          </div>
-          <div class="pf-acc-row">
-            <span class="pf-acc-lbl">🔑 Backup Password</span>
-            <span class="pf-acc-val"><button type="button" id="pf-open-pw-btn" style="border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;padding:6px 12px;border-radius:9px;font-weight:800;font-size:12.5px;cursor:pointer;">Set / Reset via Google</button></span>
-          </div>
-          <div class="pf-acc-row">
             <span class="pf-acc-lbl">🔒 Data Control (DPDP)</span>
             <span class="pf-acc-val"><a href="privacy.html" style="color:var(--primary);">View Policy &amp; Delete Request →</a></span>
+          </div>
+          <div class="pf-acc-row">
+            <span class="pf-acc-lbl">🚪 Session</span>
+            <span class="pf-acc-val"><button type="button" id="pf-logout-card" style="border:1px solid #fecaca;background:#fef2f2;color:#dc2626;padding:6px 14px;border-radius:9px;font-weight:800;font-size:12.5px;cursor:pointer;">Logout</button></span>
           </div>
         </section>
       </div>
     </div>
   </main>
 
-  <!-- Inline Edit State / Mobile Modal -->
+  <!-- Edit State / Mobile Modal -->
   <div id="pf-edit-modal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.68);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
     <form id="pf-edit-form" style="background:#fff;border-radius:18px;padding:22px;width:100%;max-width:390px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -135,17 +176,17 @@
         <button type="button" id="pf-edit-close" style="border:none;background:#f1f5f9;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
       </div>
       <input id="pf-in-state" list="india-states-list" placeholder="Type or select State / UT *" required autocomplete="off" style="padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;" />
-      <input id="pf-in-mobile" type="tel" maxlength="10" placeholder="10-digit Mobile (optional if already set)" style="padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;" />
+      <input id="pf-in-mobile" type="tel" maxlength="10" placeholder="10-digit Mobile (if blank)" style="padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;" />
       <div id="pf-edit-err" style="color:#dc2626;font-size:12.5px;font-weight:600;min-height:14px;"></div>
       <button type="submit" class="pf-btn-primary">Save Changes</button>
     </form>
   </div>
 
-  <!-- Google-Verified Set / Reset Password Modal (Step-Up Auth) -->
+  <!-- Google-Verified Change / Reset Password Modal (Step-Up Auth) -->
   <div id="pf-pw-modal" style="display:none;position:fixed;inset:0;z-index:210;background:rgba(15,23,42,.72);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
     <form id="pf-pw-form" style="background:#fff;border-radius:18px;padding:22px;width:100%;max-width:400px;box-shadow:0 24px 60px rgba(0,0,0,.32);display:flex;flex-direction:column;gap:11px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="margin:0;font-size:17.5px;font-weight:800;">🔑 Set / Reset Backup Password</h3>
+        <h3 style="margin:0;font-size:17.5px;font-weight:800;">🔒 Change / Reset Password</h3>
         <button type="button" id="pf-pw-close" style="border:none;background:#f1f5f9;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
       </div>
       <small style="color:#64748b;">Security ke liye naya password save karne se pehle <strong>ek baar fresh Google verify</strong> hoga. Purane dusre devices auto-logout ho jayenge.</small>
@@ -163,40 +204,166 @@
       const TOKEN_KEY = "upsc_auth_token_v7";
       const STUDENT_KEY = "upsc_auth_student_v7";
       const apiBase = String(window.LEADERBOARD_CONFIG?.apiBaseUrl || "").replace(/\/$/, "");
+      const clientId = String(window.LEADERBOARD_CONFIG?.studentGoogleClientId || "").trim();
       const token = localStorage.getItem(TOKEN_KEY) || "";
       let student = null;
       try { student = JSON.parse(localStorage.getItem(STUDENT_KEY) || "null"); } catch {}
 
+      const isSafeImg = (url) => /^(https:\/\/|data:image\/(webp|jpeg|png);base64,)/i.test(String(url || ""));
+
+      // Render direct animated Google login button if logged out
       if (!token || !student) {
         document.getElementById("pf-guest").style.display = "block";
         document.getElementById("pf-top-logout").style.display = "none";
+
+        const renderGuestGoogle = () => {
+          if (!clientId) return;
+          if (!window.google?.accounts?.id) { setTimeout(renderGuestGoogle, 300); return; }
+          const target = document.getElementById("pf-guest-gbtn");
+          window.google.accounts.id.initialize({
+            client_id: clientId,
+            callback: async (resp) => {
+              const stage = document.getElementById("pf-guest-stage");
+              const errEl = document.getElementById("pf-guest-err");
+              errEl.textContent = "";
+              stage.classList.add("is-loading");
+              try {
+                const r = await fetch(`${apiBase}/api/auth/google`, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ id_token: resp.credential }),
+                });
+                const d = await r.json().catch(() => ({}));
+                if (!r.ok || !d.ok || d.needProfile) {
+                  stage.classList.remove("is-loading");
+                  errEl.textContent = d.needProfile
+                    ? "Naye student hain? Home se koi test open karke New Student form bharein."
+                    : (d.error || "Login failed.");
+                  return;
+                }
+                localStorage.setItem(TOKEN_KEY, d.token);
+                localStorage.setItem(STUDENT_KEY, JSON.stringify(d.student));
+                window.location.reload();
+              } catch {
+                stage.classList.remove("is-loading");
+                errEl.textContent = "Network error. Please retry.";
+              }
+            },
+          });
+          window.google.accounts.id.renderButton(target, {
+            theme: "filled_blue", size: "large", text: "continue_with", shape: "pill", width: 280,
+          });
+        };
+        renderGuestGoogle();
         return;
       }
 
       document.getElementById("pf-content").style.display = "grid";
       window.ensureIndiaStatesDatalist?.();
 
+      const initials = (name) => {
+        const parts = String(name || "S").trim().split(/\s+/);
+        return ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "S";
+      };
+
       const fill = (s) => {
         const name = s.name || s.full_name || "Student";
         document.getElementById("pf-name").textContent = name;
         document.getElementById("pf-username").textContent = s.username ? "@" + s.username : "@student";
-        document.getElementById("pf-mobile").textContent = s.mobile || "Saved securely (Private)";
+        document.getElementById("pf-mobile").textContent = s.mobile || "Saved securely";
         document.getElementById("pf-gender").textContent = s.gender || "Not Specified";
         document.getElementById("pf-state").textContent = s.state || "Not set yet";
-        document.getElementById("pf-acc-state").textContent = s.state || "Not set yet";
-        document.getElementById("pf-login-method").textContent = s.has_google ? "Google Verified (Passwordless)" : "Registered Account";
+        document.getElementById("pf-email").textContent = s.email || (s.has_google ? "Google Verified" : "Registered");
+        if (s.created_at) {
+          const dt = new Date(String(s.created_at).replace(" ", "T") + (String(s.created_at).includes("T") ? "" : "Z"));
+          if (!isNaN(dt)) {
+            document.getElementById("pf-member-since").textContent = dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+          }
+        }
 
         const av = document.getElementById("pf-avatar");
-        if (s.picture && /^https:\/\//i.test(s.picture)) {
-          av.innerHTML = `<img src="${s.picture}" alt="" referrerpolicy="no-referrer" />`;
+        const addPill = document.getElementById("pf-add-photo-pill");
+        if (isSafeImg(s.picture)) {
+          av.innerHTML = `<img src="${s.picture}" alt="Profile Photo" referrerpolicy="no-referrer" />`;
+          addPill.style.display = "none";
         } else {
-          av.textContent = (name.trim()[0] || "S").toUpperCase();
+          av.textContent = initials(name);
+          addPill.style.display = "inline-flex";
         }
       };
 
       fill(student);
 
-      // Load live Overall Leaderboard stats for this student
+      // Compress image to 160x160 WebP/JPEG (~10-15 KB) and save straight into D1 students.picture
+      const compressToDataUrl = (file) =>
+        new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("File read failed"));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Invalid image"));
+            img.onload = () => {
+              const size = 160;
+              const canvas = document.createElement("canvas");
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext("2d");
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              let dataUrl = canvas.toDataURL("image/webp", 0.78);
+              if (!dataUrl.startsWith("data:image/webp")) {
+                dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+              }
+              if (dataUrl.length > 50000) {
+                dataUrl = canvas.toDataURL("image/jpeg", 0.62);
+              }
+              resolve(dataUrl);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+      const fileInput = document.getElementById("pf-avatar-file");
+      const avMsg = document.getElementById("pf-avatar-msg");
+      const openPicker = () => fileInput.click();
+      document.getElementById("pf-cam-btn").onclick = openPicker;
+      document.getElementById("pf-add-photo-pill").onclick = openPicker;
+
+      fileInput.addEventListener("change", async () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        avMsg.style.color = "#2563eb";
+        avMsg.textContent = "Compressing & uploading...";
+        try {
+          const dataUrl = await compressToDataUrl(file);
+          const r = await fetch(`${apiBase}/api/auth/update-avatar`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ picture: dataUrl }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.ok) {
+            avMsg.style.color = "#dc2626";
+            avMsg.textContent = d.error || "Upload failed.";
+            return;
+          }
+          student = { ...student, picture: d.picture };
+          localStorage.setItem(STUDENT_KEY, JSON.stringify(student));
+          fill(student);
+          avMsg.style.color = "#15803d";
+          avMsg.textContent = "✅ Photo updated!";
+          setTimeout(() => { avMsg.textContent = ""; }, 2200);
+        } catch {
+          avMsg.style.color = "#dc2626";
+          avMsg.textContent = "Could not compress image.";
+        }
+        fileInput.value = "";
+      });
+
+      // Live Overall Leaderboard stats
       try {
         const lbRes = await fetch(`${apiBase}/api/leaderboard/overall?limit=200`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -213,7 +380,7 @@
         }
       } catch {}
 
-      // Refresh /api/auth/me silently
+      // Refresh /api/auth/me
       try {
         const meRes = await fetch(`${apiBase}/api/auth/me`, {
           headers: { Authorization: `Bearer ${token}` },
@@ -233,14 +400,16 @@
       } catch {}
 
       // Edit State / Mobile modal
-      const modal = document.getElementById("pf-edit-modal");
-      document.getElementById("pf-edit-btn").onclick = () => {
+      const editModal = document.getElementById("pf-edit-modal");
+      const openEdit = () => {
         document.getElementById("pf-in-state").value = student.state || "";
         document.getElementById("pf-in-mobile").value = "";
         document.getElementById("pf-edit-err").textContent = "";
-        modal.style.display = "flex";
+        editModal.style.display = "flex";
       };
-      document.getElementById("pf-edit-close").onclick = () => { modal.style.display = "none"; };
+      document.getElementById("pf-edit-btn").onclick = openEdit;
+      document.getElementById("pf-qa-edit").onclick = openEdit;
+      document.getElementById("pf-edit-close").onclick = () => { editModal.style.display = "none"; };
       document.getElementById("pf-edit-form").onsubmit = async (e) => {
         e.preventDefault();
         const err = document.getElementById("pf-edit-err");
@@ -259,24 +428,22 @@
           student = { ...student, state: d.state, ...(d.mobile ? { mobile: d.mobile } : {}) };
           localStorage.setItem(STUDENT_KEY, JSON.stringify(student));
           fill(student);
-          modal.style.display = "none";
+          editModal.style.display = "none";
         } catch {
           err.textContent = "Network error.";
         }
       };
 
-
-      // Google-verified Set / Reset Password (Step-Up Auth)
+      // Google-verified Change / Reset Password modal
       const pwModal = document.getElementById("pf-pw-modal");
       const pwMsg = document.getElementById("pf-pw-msg");
       const renderPwGoogle = () => {
-        const cid = String(window.LEADERBOARD_CONFIG?.studentGoogleClientId || "").trim();
         const box = document.getElementById("pf-pw-gbox");
-        if (!cid) { pwMsg.style.color = "#dc2626"; pwMsg.textContent = "Google Client ID missing."; return; }
+        if (!clientId) { pwMsg.style.color = "#dc2626"; pwMsg.textContent = "Google Client ID missing."; return; }
         if (!window.google?.accounts?.id) { setTimeout(renderPwGoogle, 300); return; }
         box.innerHTML = "";
         window.google.accounts.id.initialize({
-          client_id: cid,
+          client_id: clientId,
           callback: async (resp) => {
             pwMsg.textContent = "";
             const p1 = document.getElementById("pf-pw-new").value;
@@ -315,7 +482,7 @@
       };
       document.getElementById("pf-pw-close").onclick = () => { pwModal.style.display = "none"; };
 
-      // Logout inside Profile page
+      // Logout
       const doLogout = async () => {
         if (!confirm("Kya aap logout karna chahte hain?")) return;
         try {
