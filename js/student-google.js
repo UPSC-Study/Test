@@ -170,7 +170,7 @@ window.StudentGoogleUI = {
           <div class="sg-loading-badge" aria-live="polite"><span class="sg-spin"></span> Google verify ho raha hai...</div>
         </div>
         <div id="sg-login-gerr" style="color:#dc2626;font-size:12px;font-weight:600;margin-top:6px;"></div>
-        <button type="button" id="sg-toggle-pw-login" style="margin:10px auto 4px;background:#f8fafc;border:1px solid #cbd5e1;color:#475569;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;">Purane account (bina Google) se login karein ▾</button>
+        <div style="font-size:11px;font-weight:700;color:#94a3b8;margin:10px 0 4px;">— YA PASSWORD SE LOGIN —</div>
       </div>
     `;
 
@@ -264,18 +264,7 @@ window.StudentGoogleUI = {
       if (isLogin) {
         newPanel.style.display = "none";
         loginPanel.style.display = "block";
-        form.style.display = form.dataset.sgOpen === "1" ? "" : "none";
-        if (pwToggle && !pwToggle.dataset.bound) {
-          pwToggle.dataset.bound = "1";
-          pwToggle.addEventListener("click", () => {
-            const open = form.dataset.sgOpen !== "1";
-            form.dataset.sgOpen = open ? "1" : "0";
-            form.style.display = open ? "" : "none";
-            pwToggle.textContent = open
-              ? "Password box chhupayein ▴"
-              : "Purane account (bina Google) se login karein ▾";
-          });
-        }
+        form.style.display = "";
         this.renderGoogleBtn("sg-login-gbtn", (cred) => this.handleGoogleCredential(cred, false, "sg-login-gerr"));
       } else {
         newPanel.style.display = "flex";
