@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Operation Prelims 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/profile.css?v=14" />
+</head>
+<body>
+  <header class="pf-nav">
+    <div class="pf-nav-inner">
+      <a class="pf-brand" href="index.html">
+        <span class="pf-logo">UP</span>
+        <span>UPSC Prelims Test Series<small>Operation Prelims 2027 • Bilingual Practice</small></span>
+      </a>
+      <nav class="pf-pills">
+        <a href="index.html">🏠 Home</a>
+        <a href="index.html#tests">📋 Tests</a>
+        <a href="leaderboard.html">🏆 Leaderboard</a>
+        <a href="privacy.html">🔒 Privacy</a>
+        <a href="profile.html" class="active">👤 Profile</a>
+      </nav>
+      <button type="button" class="pf-logout-top" id="pf-top-logout">🚪 Logout</button>
+    </div>
+  </header>
+
+  <main class="pf-wrap">
+    <section class="pf-banner">
+      <div class="pf-banner-left">
+        <div class="pf-banner-ico">👤</div>
+        <div>
+          <h1>My Profile</h1>
+          <p>Manage your account, view your progress and track your test performance.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="pf-guest" class="pf-card pf-guest-box" style="display:none;">
+      <h2 style="margin-top:0;">Aap abhi logged in nahi hain</h2>
+      <p style="color:var(--muted);">Apni profile, test progress aur rank dekhne ke liye pehle login karein.</p>
+      <a href="index.html" class="pf-btn-primary" style="display:inline-block;width:auto;padding:12px 26px;">← Home / Login Karein</a>
+    </div>
+
+    <div id="pf-content" class="pf-grid" style="display:none;">
+      <!-- Left Card -->
+      <aside class="pf-card pf-id-card">
+        <div class="pf-avatar-ring">
+          <div class="pf-avatar-inner" id="pf-avatar">U</div>
+        </div>
+        <div class="pf-name-row">
+          <span id="pf-name">Student</span>
+          <span class="pf-verified" title="Verified Account">✓</span>
+        </div>
+        <div class="pf-user-pill" id="pf-username">@student</div>
+
+        <div class="pf-info-list">
+          <div class="pf-info-row"><span class="ico">📱</span><span id="pf-mobile">-</span></div>
+          <div class="pf-info-row"><span class="ico">⚧️</span><span id="pf-gender">-</span></div>
+          <div class="pf-info-row"><span class="ico">📍</span><span id="pf-state">-</span></div>
+        </div>
+
+        <button type="button" class="pf-btn-primary" id="pf-edit-btn">✏️ Update State / Mobile</button>
+      </aside>
+
+      <!-- Right Column -->
+      <div class="pf-right">
+        <section class="pf-card">
+          <h2 class="pf-sec-title">🏆 Your Test Overview</h2>
+          <div class="pf-kpis">
+            <div class="pf-kpi blue">
+              <div class="pf-kpi-ico">📋</div>
+              <div><div class="pf-kpi-val" id="kpi-tests">0</div><div class="pf-kpi-lbl">Tests Ranked</div></div>
+            </div>
+            <div class="pf-kpi green">
+              <div class="pf-kpi-ico">✅</div>
+              <div><div class="pf-kpi-val" id="kpi-correct">0</div><div class="pf-kpi-lbl">Total Correct</div></div>
+            </div>
+            <div class="pf-kpi amber">
+              <div class="pf-kpi-ico">📊</div>
+              <div><div class="pf-kpi-val" id="kpi-acc">0%</div><div class="pf-kpi-lbl">Avg Accuracy</div></div>
+            </div>
+            <div class="pf-kpi violet">
+              <div class="pf-kpi-ico">🏅</div>
+              <div><div class="pf-kpi-val" id="kpi-rank">—</div><div class="pf-kpi-lbl">Overall Rank</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="pf-card">
+          <h2 class="pf-sec-title">⚡ Quick Actions</h2>
+          <div class="pf-actions">
+            <a class="pf-act blue" href="index.html#tests"><span class="big">📋</span>My Tests</a>
+            <a class="pf-act green" href="leaderboard.html"><span class="big">📈</span>My Results</a>
+            <a class="pf-act amber" href="leaderboard.html"><span class="big">🏆</span>Leaderboard</a>
+            <a class="pf-act violet" href="privacy.html"><span class="big">🛡️</span>Privacy &amp; Data</a>
+            <button type="button" class="pf-act red" id="pf-logout-card"><span class="big">🚪</span>Logout</button>
+          </div>
+        </section>
+
+        <section class="pf-card">
+          <h2 class="pf-sec-title">⚙️ Account Details</h2>
+          <div class="pf-acc-row">
+            <span class="pf-acc-lbl">✉️ Login Method</span>
+            <span class="pf-acc-val"><span id="pf-login-method">Account</span> <span class="pf-pill ok">✓ Active</span></span>
+          </div>
+          <div class="pf-acc-row">
+            <span class="pf-acc-lbl">👤 Account Type</span>
+            <span class="pf-acc-val"><span class="pf-pill stu">Student</span></span>
+          </div>
+          <div class="pf-acc-row">
+            <span class="pf-acc-lbl">📍 State / UT</span>
+            <span class="pf-acc-val" id="pf-acc-state">—</span>
+          </div>
+          <div class="pf-acc-row">
+            <span class="pf-acc-lbl">🔒 Data Control (DPDP)</span>
+            <span class="pf-acc-val"><a href="privacy.html" style="color:var(--primary);">View Policy &amp; Delete Request →</a></span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Inline Edit State / Mobile Modal -->
+  <div id="pf-edit-modal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.68);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+    <form id="pf-edit-form" style="background:#fff;border-radius:18px;padding:22px;width:100%;max-width:390px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:18px;font-weight:800;">Update State / Mobile</h3>
+        <button type="button" id="pf-edit-close" style="border:none;background:#f1f5f9;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
+      </div>
+      <input id="pf-in-state" list="india-states-list" placeholder="Type or select State / UT *" required autocomplete="off" style="padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;" />
+      <input id="pf-in-mobile" type="tel" maxlength="10" placeholder="10-digit Mobile (optional if already set)" style="padding:11px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;" />
+      <div id="pf-edit-err" style="color:#dc2626;font-size:12.5px;font-weight:600;min-height:14px;"></div>
+      <button type="submit" class="pf-btn-primary">Save Changes</button>
+    </form>
+  </div>
+
+  <script src="js/leaderboard-config.js?v=14"></script>
+  <script src="js/india-states.js?v=12"></script>
+  <script>
+    (async function () {
+      const TOKEN_KEY = "upsc_auth_token_v7";
+      const STUDENT_KEY = "upsc_auth_student_v7";
+      const apiBase = String(window.LEADERBOARD_CONFIG?.apiBaseUrl || "").replace(/\/$/, "");
+      const token = localStorage.getItem(TOKEN_KEY) || "";
+      let student = null;
+      try { student = JSON.parse(localStorage.getItem(STUDENT_KEY) || "null"); } catch {}
+
+      if (!token || !student) {
+        document.getElementById("pf-guest").style.display = "block";
+        document.getElementById("pf-top-logout").style.display = "none";
+        return;
+      }
+
+      document.getElementById("pf-content").style.display = "grid";
+      window.ensureIndiaStatesDatalist?.();
+
+      const fill = (s) => {
+        const name = s.name || s.full_name || "Student";
+        document.getElementById("pf-name").textContent = name;
+        document.getElementById("pf-username").textContent = s.username ? "@" + s.username : "@student";
+        document.getElementById("pf-mobile").textContent = s.mobile || "Saved securely (Private)";
+        document.getElementById("pf-gender").textContent = s.gender || "Not Specified";
+        document.getElementById("pf-state").textContent = s.state || "Not set yet";
+        document.getElementById("pf-acc-state").textContent = s.state || "Not set yet";
+        document.getElementById("pf-login-method").textContent = s.has_google ? "Google Verified (Passwordless)" : "Registered Account";
+
+        const av = document.getElementById("pf-avatar");
+        if (s.picture && /^https:\/\//i.test(s.picture)) {
+          av.innerHTML = `<img src="${s.picture}" alt="" referrerpolicy="no-referrer" />`;
+        } else {
+          av.textContent = (name.trim()[0] || "S").toUpperCase();
+        }
+      };
+
+      fill(student);
+
+      // Load live Overall Leaderboard stats for this student
+      try {
+        const lbRes = await fetch(`${apiBase}/api/leaderboard/overall?limit=200`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const lbData = await lbRes.json().catch(() => ({}));
+        if (lbRes.ok && Array.isArray(lbData.leaderboard)) {
+          const me = lbData.leaderboard.find((r) => r.is_me);
+          if (me) {
+            document.getElementById("kpi-tests").textContent = me.tests_taken || 0;
+            document.getElementById("kpi-correct").textContent = me.total_correct || 0;
+            document.getElementById("kpi-acc").textContent = (me.avg_accuracy ?? 0) + "%";
+            document.getElementById("kpi-rank").textContent = "#" + me.rank;
+          }
+        }
+      } catch {}
+
+      // Refresh /api/auth/me silently
+      try {
+        const meRes = await fetch(`${apiBase}/api/auth/me`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (meRes.status === 401) {
+          localStorage.removeItem(TOKEN_KEY);
+          localStorage.removeItem(STUDENT_KEY);
+          window.location.reload();
+          return;
+        }
+        const meData = await meRes.json().catch(() => ({}));
+        if (meRes.ok && meData.student) {
+          student = { ...student, ...meData.student };
+          localStorage.setItem(STUDENT_KEY, JSON.stringify(student));
+          fill(student);
+        }
+      } catch {}
+
+      // Edit State / Mobile modal
+      const modal = document.getElementById("pf-edit-modal");
+      document.getElementById("pf-edit-btn").onclick = () => {
+        document.getElementById("pf-in-state").value = student.state || "";
+        document.getElementById("pf-in-mobile").value = "";
+        document.getElementById("pf-edit-err").textContent = "";
+        modal.style.display = "flex";
+      };
+      document.getElementById("pf-edit-close").onclick = () => { modal.style.display = "none"; };
+      document.getElementById("pf-edit-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const err = document.getElementById("pf-edit-err");
+        err.textContent = "";
+        try {
+          const payload = { state: document.getElementById("pf-in-state").value.trim() };
+          const m = document.getElementById("pf-in-mobile").value.trim();
+          if (m) payload.mobile = m;
+          const r = await fetch(`${apiBase}/api/auth/update-state`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+            body: JSON.stringify(payload),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok || !d.ok) { err.textContent = d.error || "Update failed."; return; }
+          student = { ...student, state: d.state, ...(d.mobile ? { mobile: d.mobile } : {}) };
+          localStorage.setItem(STUDENT_KEY, JSON.stringify(student));
+          fill(student);
+          modal.style.display = "none";
+        } catch {
+          err.textContent = "Network error.";
+        }
+      };
+
+      // Logout inside Profile page
+      const doLogout = async () => {
+        if (!confirm("Kya aap logout karna chahte hain?")) return;
+        try {
+          await fetch(`${apiBase}/api/auth/logout`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+          });
+        } catch {}
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(STUDENT_KEY);
+        window.location.href = "index.html";
+      };
+      document.getElementById("pf-top-logout").onclick = doLogout;
+      document.getElementById("pf-logout-card").onclick = doLogout;
+    })();
+  </script>
+</body>
+</html>
