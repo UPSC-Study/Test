@@ -1,0 +1,248 @@
+/* =====================================================================
+ * GOOGLE SIGN-IN ATTENTION ANIMATION (v14)
+ * Pure CSS decorations placed around/over container with pointer-events: none
+ * so Google's real iframe button always stays 100% clickable & accessible.
+ * Respects prefers-reduced-motion.
+ * ===================================================================== */
+
+.sg-gbtn-stage {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto 6px;
+  padding: 6px;
+  max-width: 100%;
+}
+
+/* Expanding golden ripple rings every 2.5s */
+.sg-gbtn-stage::before,
+.sg-gbtn-stage::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2.5px solid rgba(250, 204, 21, 0.85);
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+  pointer-events: none;
+  opacity: 0;
+  animation: sgGoldenRipple 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.sg-gbtn-stage::after {
+  animation-delay: 1.25s;
+}
+
+/* 3D Blue Gradient + Golden Glowing Shell around Google iframe */
+.sg-gbtn-shell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #3b82f6 100%);
+  border: 2.5px solid #facc15;
+  box-shadow:
+    0 10px 24px -6px rgba(37, 99, 235, 0.55),
+    0 0 0 3px rgba(250, 204, 21, 0.35),
+    0 0 22px rgba(250, 204, 21, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: sgGentlePulse 2.4s ease-in-out infinite;
+  max-width: 100%;
+}
+
+/* Subtle left-to-right moving light sheen (non-blocking) */
+.sg-gbtn-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(255, 251, 235, 0.65) 52%,
+    transparent 78%
+  );
+  transform: translateX(-120%);
+  animation: sgLightSheen 3.2s ease-in-out infinite;
+}
+
+/* Hover elevation + stronger glow */
+.sg-gbtn-stage:hover .sg-gbtn-shell {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 16px 32px -6px rgba(37, 99, 235, 0.68),
+    0 0 0 4px rgba(250, 204, 21, 0.55),
+    0 0 28px rgba(250, 204, 21, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Short press animation on click */
+.sg-gbtn-stage:active .sg-gbtn-shell {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* Google's real iframe button sits cleanly inside, fully clickable */
+.sg-gbtn-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 240px;
+}
+
+/* Small Hindi hint + animated pointing hand cursor */
+.sg-hint-row {
+  margin-top: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fef9c3;
+  border: 1.5px solid #facc15;
+  color: #854d0e;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.25);
+  pointer-events: none;
+  animation: sgHandBounce 1.3s ease-in-out infinite;
+}
+
+/* Decorative sparkles left/right (non-blocking) */
+.sg-spark-l,
+.sg-spark-r {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-68%);
+  font-size: 16px;
+  pointer-events: none;
+  animation: sgSparkTwinkle 1.8s ease-in-out infinite;
+}
+.sg-spark-l { left: -24px; }
+.sg-spark-r { right: -24px; animation-delay: 0.9s; }
+
+/* Loading state: stop all attention animations & show spinner */
+.sg-gbtn-stage.is-loading::before,
+.sg-gbtn-stage.is-loading::after,
+.sg-gbtn-stage.is-loading .sg-gbtn-shell,
+.sg-gbtn-stage.is-loading .sg-gbtn-sheen,
+.sg-gbtn-stage.is-loading .sg-hint-row,
+.sg-gbtn-stage.is-loading .sg-spark-l,
+.sg-gbtn-stage.is-loading .sg-spark-r {
+  animation: none !important;
+}
+.sg-gbtn-stage.is-loading::before,
+.sg-gbtn-stage.is-loading::after,
+.sg-gbtn-stage.is-loading .sg-spark-l,
+.sg-gbtn-stage.is-loading .sg-spark-r,
+.sg-gbtn-stage.is-loading .sg-hint-row {
+  opacity: 0;
+}
+.sg-loading-badge {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.sg-gbtn-stage.is-loading .sg-loading-badge {
+  display: inline-flex;
+}
+.sg-spin {
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid #93c5fd;
+  border-top-color: #1d4ed8;
+  border-radius: 50%;
+  animation: sgSpin 0.7s linear infinite;
+}
+
+/* Complete Profile Modal Polish (matches v14 mockup) */
+.sg-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.sg-input-wrap .sg-ico {
+  position: absolute;
+  left: 11px;
+  font-size: 15px;
+  pointer-events: none;
+  opacity: 0.75;
+}
+.sg-input-wrap input,
+.sg-input-wrap select {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 11px;
+  font-size: 13.5px;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sg-input-wrap input:focus,
+.sg-input-wrap select:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+@keyframes sgGoldenRipple {
+  0% { transform: scale(0.96); opacity: 0.85; }
+  75% { transform: scale(1.16, 1.48); opacity: 0; }
+  100% { transform: scale(1.16, 1.48); opacity: 0; }
+}
+@keyframes sgGentlePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+@keyframes sgLightSheen {
+  0% { transform: translateX(-125%); }
+  45%, 100% { transform: translateX(135%); }
+}
+@keyframes sgHandBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes sgSparkTwinkle {
+  0%, 100% { opacity: 0.45; transform: translateY(-68%) scale(0.9); }
+  50% { opacity: 1; transform: translateY(-68%) scale(1.15); }
+}
+@keyframes sgSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+  .sg-spark-l, .sg-spark-r { display: none; }
+  .sg-gbtn-inner { min-width: 210px; }
+  .sg-gbtn-shell { padding: 4px 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-gbtn-stage::before,
+  .sg-gbtn-stage::after,
+  .sg-gbtn-shell,
+  .sg-gbtn-sheen,
+  .sg-hint-row,
+  .sg-spark-l,
+  .sg-spark-r {
+    animation: none !important;
+  }
+  .sg-gbtn-stage::before,
+  .sg-gbtn-stage::after { display: none; }
+}
