@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="css/components.css?v=6" />
   <link rel="stylesheet" href="css/home.css?v=6" />
   <link rel="stylesheet" href="css/loading-card.css?v=16.3" />
+  <link rel="stylesheet" href="css/home-latest4.css?v=17.1" />
 </head>
 <body>
-  <!-- Sticky Topbar -->
   <header class="topbar">
     <div class="topbar-inner">
       <a href="index.html" class="brand">
@@ -79,14 +79,17 @@
       </div>
     </section>
 
-    <!-- Available Tests Section -->
+    <!-- Latest Tests (4) Section -->
     <section id="available-tests">
-      <div class="section-head">
-        <h2>📖 Available Tests</h2>
-        <span class="op-load-pill" id="tests-count-badge"><span class="op-pill-spin" aria-hidden="true"></span><span>Loading...</span></span>
+      <div class="hl-head-row">
+        <div class="hl-head-left">
+          <h2>📅 Latest Tests (4)</h2>
+          <span class="hl-hi-pill">नवीनतम टेस्ट</span>
+        </div>
+        <span class="hl-latest-pill" id="tests-count-badge">🔥 Latest Uploads</span>
       </div>
 
-      <div class="showcase-grid" id="showcase-grid">
+      <div id="latest-tests-container">
         <div class="op-loading-card" id="tests-loading-card" role="status" aria-live="polite">
           <svg class="op-loading-visual" viewBox="0 0 118 96" fill="none" aria-hidden="true">
             <circle cx="58" cy="48" r="42" fill="#e0e7ff" opacity="0.65"/>
@@ -120,20 +123,13 @@
             <span></span><span></span><span></span>
           </div>
         </div>
-
-        <aside class="highlights-card" id="highlights-card">
-          <img src="images/upsc-books.png" alt="UPSC Preparation Books and Checklist" class="highlights-img" />
-          <ul class="highlights-list">
-            <li><span class="chk-dot">✔</span><span>Bilingual (English + हिंदी) प्रश्न</span></li>
-            <li><span class="chk-dot">✔</span><span>UPSC Prelims Pattern</span></li>
-            <li><span class="chk-dot">✔</span><span>Negative Marking (+2 / −0.67)</span></li>
-            <li><span class="chk-dot">✔</span><span>Live All-India Leaderboard</span></li>
-            <li><span class="chk-dot">✔</span><span>Detailed Explanation &amp; PDF</span></li>
-          </ul>
-        </aside>
       </div>
 
-      <div class="extra-tests-grid hidden" id="extra-tests-grid"></div>
+      <div class="hl-more-wrap">
+        <span class="hl-burst" aria-hidden="true">彡</span>
+        <a href="tests.html" class="hl-more-btn">⊞ More Tests (All Subjects) &nbsp;→</a>
+        <span class="hl-burst" style="transform:scaleX(-1);" aria-hidden="true">彡</span>
+      </div>
     </section>
 
     <!-- 4 Pastel Feature Tiles -->
@@ -161,7 +157,6 @@
     </section>
   </main>
 
-  <!-- Deep Navy Quote Footer -->
   <footer class="upsc-footer" id="about-footer">
     <div class="upsc-footer-inner">
       <div class="brand">
@@ -179,93 +174,134 @@
 
   <script src="js/config.js?v=6"></script>
   <script src="js/utils.js?v=6"></script>
-  <script src="js/leaderboard-config.js?v=6"></script>
+  <script src="js/leaderboard-config.js?v=14"></script>
   <script src="js/loader.js?v=6"></script>
   <script>
-    (async function () {
+    (function () {
+      const CACHE_KEY = "op_catalog_tree_cache_v17";
+      const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes — saves free Worker & GitHub API limits!
+
       window.AppUtils.initTheme();
       document.getElementById("theme-toggle-btn").addEventListener("click", () => {
         window.AppUtils.toggleTheme();
       });
 
-      const showcaseGrid = document.getElementById("showcase-grid");
-      const extraGrid = document.getElementById("extra-tests-grid");
-      const loadingCard = document.getElementById("tests-loading-card");
-      const highlightsCard = document.getElementById("highlights-card");
-      const badge = document.getElementById("tests-count-badge");
+      const container = document.getElementById("latest-tests-container");
+      const esc = (s) => window.AppUtils.escapeHtml(String(s ?? ""));
+      const apiBase = () => (window.LEADERBOARD_CONFIG?.apiBaseUrl || "").replace(/\/+$/, "");
 
-      const buildCardHtml = (t) => `
-        <article class="showcase-test-card">
-          <div>
-            <div class="test-card-top">
-              <span class="card-day-pill">📅 ${window.AppUtils.escapeHtml(t.day || "Test")}</span>
-              <span class="card-subj-pill">${window.AppUtils.escapeHtml(t.subject || "GS")}</span>
-            </div>
-            <h3 class="test-card-title">${window.AppUtils.escapeHtml(t.title)}</h3>
-            <div class="showcase-meta-row">
-              <span>📋 ${t.questionsCount || "?"} Qs</span>
-              <span>⏱ ${t.durationMinutes || "?"} Min</span>
-              <span>🎯 ${(t.questionsCount || 0) * window.APP_CONFIG.scoring.correctMarks} Marks</span>
-            </div>
-          </div>
-          <div class="test-card-actions">
-            <a class="btn btn-exam-solid" href="test.html?test=${encodeURIComponent(t.id)}&mode=exam">📝 Exam Mode</a>
-            <a class="btn btn-instant-soft" href="test.html?test=${encodeURIComponent(t.id)}&mode=instant">⚡ Hathohath</a>
-          </div>
-        </article>
-      `;
+      function extractDayNum(t) {
+        const str = `${t.day || ""} ${t.id || ""}`;
+        const m = str.match(/day\s*[-_]?\s*(\d+)/i);
+        return m ? parseInt(m[1], 10) : -1;
+      }
 
-      const loadingMarkup = loadingCard ? loadingCard.outerHTML : "";
-      async function fetchAndRenderTests() {
-        let curLoading = document.getElementById("tests-loading-card");
-        if (!curLoading && loadingMarkup) {
-          highlightsCard.insertAdjacentHTML("beforebegin", loadingMarkup);
-          curLoading = document.getElementById("tests-loading-card");
+      function sortNewestFirst(tests) {
+        return tests.slice().sort((a, b) => {
+          const da = extractDayNum(a);
+          const db = extractDayNum(b);
+          if (da !== db) return db - da; // Highest Day N first (e.g. Day 18 -> 17 -> 16)
+          return String(b.day || b.id || "").localeCompare(String(a.day || a.id || ""), undefined, { numeric: true });
+        });
+      }
+
+      function renderLatest4(allTests) {
+        const sorted = sortNewestFirst(allTests);
+        const latest4 = sorted.slice(0, 4);
+        if (!latest4.length) {
+          container.innerHTML = `
+            <div class="op-loading-card is-empty">
+              <div style="font-size:38px;margin-bottom:8px;">📭</div>
+              <h3 class="op-loading-title">अभी कोई नया Test उपलब्ध नहीं है</h3>
+              <p class="op-loading-sub">Naye mock tests jald hi yahan upload kiye jayenge.</p>
+            </div>`;
+          return;
         }
-        badge.className = "op-load-pill";
-        badge.innerHTML = `<span class="op-pill-spin" aria-hidden="true"></span><span>Loading...</span>`;
+        const marksPos = Number(window.APP_CONFIG?.scoring?.correctMarks || 2);
+        container.innerHTML = `<div class="hl-grid-4">${latest4.map((t) => {
+          const qCount = Number(t.questionsCount || 0);
+          const mins = Number(t.durationMinutes || 0);
+          const totalMarks = qCount * Number(t.marksPerCorrect || marksPos);
+          return `
+            <article class="hl-card">
+              <div>
+                <div class="hl-card-top">
+                  <span class="hl-day-pill">📅 ${esc(t.day || "Test")}</span>
+                  <span class="hl-subj-pill" title="${esc(t.subject || "GS")}">${esc(t.subject || "GS")}</span>
+                </div>
+                <h3 class="hl-title">${esc(t.title || t.id)}</h3>
+                <div class="hl-meta">
+                  <span>📋 ${qCount} Qs</span>
+                  <span>⏱️ ${mins} Min</span>
+                  <span>🎯 ${totalMarks} Marks</span>
+                </div>
+              </div>
+              <div class="hl-actions">
+                <a class="hl-btn-exam" href="test.html?test=${encodeURIComponent(t.id)}&mode=exam">▶ Exam Mode</a>
+                <a class="hl-btn-inst" href="test.html?test=${encodeURIComponent(t.id)}&mode=instant">⚡ Hathohath</a>
+              </div>
+            </article>`;
+        }).join("")}</div>`;
+      }
 
+      function readCache() {
         try {
-          const tests = await window.AppLoader.discoverTests();
-          badge.className = "op-load-pill is-done";
-          badge.textContent = `${tests.length} Test${tests.length === 1 ? "" : "s"}`;
-          if (curLoading) curLoading.remove();
+          const raw = sessionStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.data || !Array.isArray(parsed.data.tests)) return null;
+          return parsed;
+        } catch {
+          return null;
+        }
+      }
 
-          if (tests.length === 0) {
-            showcaseGrid.insertAdjacentHTML(
-              "afterbegin",
-              `<div class="op-loading-card is-empty" id="tests-loading-card">
-                <div style="font-size:38px;margin-bottom:8px;">📭</div>
-                <h3 class="op-loading-title">अभी कोई नया Test उपलब्ध नहीं है</h3>
-                <p class="op-loading-sub">Naye mock tests jald hi yahan upload kiye jayenge.</p>
-              </div>`
-            );
-            return;
+      function writeCache(data) {
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+        } catch {}
+      }
+
+      async function fetchFresh(hasRenderedCache) {
+        const base = apiBase();
+        try {
+          let res = await fetch(`${base}/api/catalog/tree`);
+          let data = null;
+          if (res.ok) {
+            data = await res.json();
+          } else {
+            const tests = await window.AppLoader.discoverTests();
+            data = { ok: true, tests, folders: [] };
           }
-
-          highlightsCard.insertAdjacentHTML("beforebegin", buildCardHtml(tests[0]));
-
-          if (tests.length > 1) {
-            extraGrid.innerHTML = tests.slice(1).map(buildCardHtml).join("");
-            extraGrid.classList.remove("hidden");
+          if (data && Array.isArray(data.tests)) {
+            writeCache(data);
+            renderLatest4(data.tests);
           }
         } catch (err) {
-          badge.className = "op-load-pill is-err";
-          badge.textContent = "Error";
-          if (curLoading) {
-            curLoading.className = "op-loading-card is-error";
-            curLoading.innerHTML = `
-              <div style="font-size:38px;margin-bottom:8px;">⚠️</div>
-              <h3 class="op-loading-title">Tests load nahi ho paye</h3>
-              <p class="op-loading-sub">${window.AppUtils.escapeHtml(err.message || "Internet ya server connection check karke dobara koshish karein.")}</p>
-              <button type="button" class="op-retry-btn" id="op-retry-tests">↻ Retry</button>
-            `;
+          if (!hasRenderedCache) {
+            container.innerHTML = `
+              <div class="op-loading-card is-error">
+                <div style="font-size:38px;margin-bottom:8px;">⚠️</div>
+                <h3 class="op-loading-title">Tests load nahi ho paye</h3>
+                <p class="op-loading-sub">${esc(err.message || "Internet ya server connection check karke dobara koshish karein.")}</p>
+                <button type="button" class="op-retry-btn" id="op-retry-tests">↻ Retry</button>
+              </div>`;
             const rb = document.getElementById("op-retry-tests");
-            if (rb) rb.onclick = () => { curLoading.remove(); fetchAndRenderTests(); };
+            if (rb) rb.onclick = () => location.reload();
           }
         }
       }
-      await fetchAndRenderTests();
+
+      // Instant render from 5-min shared cache (ZERO loading flash, ZERO wasted API calls!)
+      const cached = readCache();
+      if (cached) {
+        renderLatest4(cached.data.tests);
+        if (Date.now() - cached.ts > CACHE_TTL_MS) {
+          fetchFresh(true); // silent background refresh only after 5 mins
+        }
+      } else {
+        fetchFresh(false);
+      }
     })();
   </script>
 </body>
