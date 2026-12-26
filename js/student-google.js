@@ -137,7 +137,16 @@ window.StudentGoogleUI = {
           <div style="font-size:12.5px;color:#1e3a8a;font-weight:700;margin-bottom:8px;">
             ✅ Details saved! Ab apna Google account verify karein (Password nahi lagega):
           </div>
-          <div id="sg-new-gbtn" style="display:flex;justify-content:center;min-height:44px;"></div>
+          <div class="sg-gbtn-stage" id="sg-new-stage">
+            <span class="sg-spark-l" aria-hidden="true">✨</span>
+            <span class="sg-spark-r" aria-hidden="true">✨</span>
+            <div class="sg-gbtn-shell">
+              <div class="sg-gbtn-inner" id="sg-new-gbtn"></div>
+              <span class="sg-gbtn-sheen" aria-hidden="true"></span>
+            </div>
+            <div class="sg-hint-row" aria-hidden="true">☝️ यहाँ क्लिक करें</div>
+            <div class="sg-loading-badge" aria-live="polite"><span class="sg-spin"></span> Google verify ho raha hai...</div>
+          </div>
           <div id="sg-new-gerr" style="color:#dc2626;font-size:12px;font-weight:600;margin-top:6px;"></div>
           <button type="button" id="sg-edit-details" style="margin-top:8px;background:none;border:none;color:#475569;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;">← Edit Details</button>
         </div>
@@ -145,7 +154,16 @@ window.StudentGoogleUI = {
 
       <!-- Panel B: Already Registered -> Direct 1-click Google button -->
       <div id="sg-login-panel" style="display:none;text-align:center;padding:8px 0 4px;">
-        <div id="sg-login-gbtn" style="display:flex;justify-content:center;min-height:44px;"></div>
+        <div class="sg-gbtn-stage" id="sg-login-stage">
+          <span class="sg-spark-l" aria-hidden="true">✨</span>
+          <span class="sg-spark-r" aria-hidden="true">✨</span>
+          <div class="sg-gbtn-shell">
+            <div class="sg-gbtn-inner" id="sg-login-gbtn"></div>
+            <span class="sg-gbtn-sheen" aria-hidden="true"></span>
+          </div>
+          <div class="sg-hint-row" aria-hidden="true">☝️ यहाँ क्लिक करें</div>
+          <div class="sg-loading-badge" aria-live="polite"><span class="sg-spin"></span> Google verify ho raha hai...</div>
+        </div>
         <div id="sg-login-gerr" style="color:#dc2626;font-size:12px;font-weight:600;margin-top:6px;"></div>
         <div style="font-size:11px;font-weight:700;color:#94a3b8;margin:10px 0 2px;">— YA PURANE PASSWORD SE LOGIN —</div>
       </div>
@@ -272,6 +290,8 @@ window.StudentGoogleUI = {
   async handleGoogleCredential(idToken, usePending, errId) {
     const errEl = document.getElementById(errId);
     if (errEl) errEl.textContent = "";
+    const stage = document.getElementById(usePending ? "sg-new-stage" : "sg-login-stage");
+    if (stage) stage.classList.add("is-loading");
     const pending = usePending ? this.loadPending() : null;
 
     try {
@@ -285,6 +305,7 @@ window.StudentGoogleUI = {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
+        if (stage) stage.classList.remove("is-loading");
         if (errEl) errEl.textContent = data.error || "Google verification failed.";
         return;
       }
@@ -304,6 +325,7 @@ window.StudentGoogleUI = {
         window.location.reload();
       }
     } catch {
+      if (stage) stage.classList.remove("is-loading");
       if (errEl) errEl.textContent = "Network error. Please retry.";
     }
   },
